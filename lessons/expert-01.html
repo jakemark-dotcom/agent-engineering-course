@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E1: Layered Checks — Agent Engineering Course</title>
+  <meta name="description" content="Explore all 7 layers of defense from codebase shape and static analysis through testing, formal methods, runtime checks, feedback loops, and agent judgment.">
+  <script>(function(){try{var t=localStorage.getItem('aec-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231a569b'/%3E%3Ctext%20x='32'%20y='42'%20text-anchor='middle'%20font-family='system-ui,sans-serif'%20font-size='30'%20font-weight='800'%20fill='%23ffffff'%3EAE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>Agent Engineering</span>
+      </a>
+      <div class="header-controls">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../glossary.html">Glossary</a></li>
+            <li><a href="../templates.html">Templates</a></li>
+            <li><a href="../assessment.html">Assessment</a></li>
+            <li><a href="../sources.html">Sources</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" data-lesson-id="e1">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a> / Expert / E1
+    </nav>
+
+    <div class="lesson-meta">
+      <span class="level-badge level-expert">Expert</span>
+      <span>Lesson E1 · 14 of 15</span>
+    </div>
+    <h1>Layered Checks: Pushing Agent Judgment into Determinism</h1>
+
+    <div class="goal-box">
+      <strong>Lesson goal</strong>
+      <p>Understand the full seven-layer safety stack from Lauren Tan's Dec 7, 2026 summary post — in plain English — and know which layers to actually use on a small hobby or IT project versus a high-stakes system.</p>
+    </div>
+
+    <div class="prose">
+      <h2>The big picture: a codebase that governs itself</h2>
+      <p>In Level 3 you saw the 4-tier inverse pyramid. On Dec 7, 2026, Lauren Tan zoomed in and published a complete 7-layer map (summarizing her talk; note we rely on her X summary post rather than a talk transcript):</p>
+
+      <figure class="quote-card">
+        <blockquote>most of these techniques push agent judgment into determinism, leading to more predictable results, and much more token efficiency as your codebase governs itself.
+there is a tiny sliver of things that require agent judgment in the form of rules or skills. these need to be eval-ed so you can rigorously confirm if they actually improve outcomes or not.</blockquote>
+        <figcaption>Lauren Tan (@poteto), Dec 7, 2026 — <a href="https://x.com/poteto/status/2130046873268334977">source on X</a></figcaption>
+      </figure>
+
+      <figure class="quote-card">
+        <blockquote>rules and skills and unstructured text should be reserved only for things that actually require agent judgment</blockquote>
+        <figcaption>Lauren Tan (@poteto), Dec 7, 2026 — <a href="https://x.com/poteto/status/2130043464859476063">source on X</a></figcaption>
+      </figure>
+
+      <h2>The 7 layers, decoded in plain English</h2>
+      <p>The list below paraphrases the seven layers from her <a href="https://x.com/poteto/status/2130046873268334977">Dec 7, 2026 post</a>, explaining every specialist term on the spot (tap any term to jump to the Glossary).</p>
+
+      <ol class="layers-stack">
+        <li class="layer-item">
+          <div class="layer-item-head"><span>Layer 1 · Codebase shape</span><span class="muted small">Right thing = easy thing</span></div>
+          <p>Strong <a href="../glossary.html#type">types</a>, making <a href="../glossary.html#illegal-states-unrepresentable">illegal states unrepresentable</a>, and <a href="../glossary.html#refinement-type"><strong>refinement types</strong></a> (types with extra rules like "positive integer" or "non-empty string"). Deep, simple modules with clear borders. Automated <a href="../glossary.html#codemod"><strong>codemods</strong></a> (scripts that rewrite old code patterns cleanly everywhere at once) and deleting dead code so agents cannot copy legacy APIs.</p>
+        </li>
+        <li class="layer-item">
+          <div class="layer-item-head"><span>Layer 2 · Static analysis</span><span class="muted small">Before anything runs</span></div>
+          <p>Type checking, custom <a href="../glossary.html#lint">lint</a> rules, code formatters, import-boundary checks (so UI code cannot reach straight into database internals), and dead-code detectors.</p>
+        </li>
+        <li class="layer-item">
+          <div class="layer-item-head"><span>Layer 3 · Testing</span><span class="muted small">Behavior on examples</span></div>
+          <p>Prefer <a href="../glossary.html#end-to-end-test">end-to-end</a> and integration tests over brittle tiny tests; <a href="../glossary.html#snapshot-test"><strong>snapshot tests</strong></a> (saving a "golden" expected output and flagging any unexpected change); <a href="../glossary.html#property-based-test">property-based tests</a>; <a href="../glossary.html#fuzzing"><strong>fuzzing</strong></a> (bombarding an app with random malformed inputs to trigger crashes); <a href="../glossary.html#differential-test"><strong>differential tests</strong></a> (running old and new code on identical inputs to verify identical results); and <a href="../glossary.html#mutation-testing"><strong>mutation testing</strong></a> (deliberately injecting tiny bugs to check whether your tests actually catch them!).</p>
+        </li>
+        <li class="layer-item">
+          <div class="layer-item-head"><span>Layer 4 · Formal methods</span><span class="muted small">Proves across ALL inputs</span></div>
+          <p><a href="../glossary.html#formal-verification"><strong>Formal verification</strong></a> uses math to explore every possible step — not just a few examples. Tools mentioned in her post include <a href="../glossary.html#tla-plus"><strong>TLA+</strong></a> (a modeling tool for checking state machines and workflows for impossible bugs or deadlocks), proof assistants like Lean or Coq, and <a href="../glossary.html#smt-solver"><strong>SMT solvers</strong></a> like Z3 (automated math engines that check if any rule-breaking input can exist).</p>
+        </li>
+        <li class="layer-item">
+          <div class="layer-item-head"><span>Layer 5 · Runtime</span><span class="muted small">While running for real</span></div>
+          <p>Live assertions and <a href="../glossary.html#invariant">invariant</a> checks that fail loudly instead of corrupting data; <a href="../glossary.html#deterministic-simulation"><strong>deterministic simulation</strong></a> (replaying random failures with a fixed seed so any bug is 100% reproducible); logs/observability; feature flags; and <a href="../glossary.html#canary-release"><strong>canary releases</strong></a> (rolling an update out to a tiny slice of users first).</p>
+        </li>
+        <li class="layer-item">
+          <div class="layer-item-head"><span>Layer 6 · The feedback loop</span><span class="muted small">Speed &amp; repeatability</span></div>
+          <p><a href="../glossary.html#ci">CI</a> gates, <a href="../glossary.html#hermetic"><strong>hermetic</strong></a> builds (sealed, self-contained runs that give the exact same result on any machine without hidden global files), sandboxed environments, fast test loops, and <a href="../glossary.html#eval">evals</a>.</p>
+        </li>
+        <li class="layer-item">
+          <div class="layer-item-head"><span>Layer 7 · Agent judgment (last resort)</span><span class="muted small">Only what tools cannot decide</span></div>
+          <p>Written rules, skills, prompts, and human review — reserved strictly for irreducible judgment calls no layer above can enforce.</p>
+        </li>
+      </ol>
+
+      <h2>Do you need all 7 layers on a weekend project?</h2>
+      <p><strong>No!</strong> A hobbyist IT builder does not need Lean proofs to build a checklist page. Pick the lightest layer that kills the real risks of your project — and know that tools like <code>TLA+</code> exist whenever a tricky multi-step workflow keeps breaking in weird orders (just as Lauren Tan wrote about using <a href="https://x.com/poteto/status/2117043478140276847">TLA+ for game state machines</a>).</p>
+    </div>
+
+    <div class="worked-example">
+      <span class="worked-example-label">Worked example</span>
+      <h3>Right-sizing the 7 layers for two real projects</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Solo hobby static web app</th>
+              <th>Stateful IT ticket-sync service</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Shape</td>
+              <td>Clean HTML/JS structure, delete unused code</td>
+              <td>Strict types for ticket states (no invalid status combos)</td>
+            </tr>
+            <tr>
+              <td>2. Static</td>
+              <td>Basic lint + broken-link checker</td>
+              <td>Type check + custom lint banning raw API retries</td>
+            </tr>
+            <tr>
+              <td>3. Testing</td>
+              <td>Headless browser smoke test (B3)</td>
+              <td>Differential test on old vs. new parser + property tests on sync rules</td>
+            </tr>
+            <tr>
+              <td>4. Formal</td>
+              <td><em>Skip (overkill)</em></td>
+              <td>Small TLA+ model of retry/sync state machine to rule out duplicate tickets</td>
+            </tr>
+            <tr>
+              <td>5. Runtime</td>
+              <td>Console error check + safe localStorage try/catch</td>
+              <td>Assertions, structured logs, feature flag for new webhook format</td>
+            </tr>
+            <tr>
+              <td>6. Loop</td>
+              <td>One local verification script</td>
+              <td>Hermetic CI gate blocking merges on failed checks</td>
+            </tr>
+            <tr>
+              <td>7. Judgment</td>
+              <td>Tiny <code>/design-principles</code> + <code>/project-goals</code></td>
+              <td>The 3 elemental skills + evals, zero redundant prose</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="template-block">
+      <div class="template-header">
+        <span class="template-title">Map My Project to the 7 Layered Checks</span>
+        <button type="button" class="copy-btn" data-copy-target="tpl-e1" aria-label="Copy Map My Project to the 7 Layered Checks prompt">Copy</button>
+      </div>
+      <pre><code id="tpl-e1">Inspect my project and map out the right-sized version of these 7 check layers — skip anything that is overkill for a project this size:
+
+1. Codebase shape (types, illegal states, dead code)
+2. Static analysis (lints, boundary checks, dead-code scan)
+3. Testing (end-to-end, snapshot, property-based, fuzzing, differential, mutation)
+4. Formal methods (only if we have a high-risk state machine — e.g. TLA+ or SMT)
+5. Runtime (assertions, error handling, observability, canary/flags)
+6. Feedback loop (fast local verify script, CI, hermetic setup)
+7. Agent judgment (ONLY rules/skills no tool above can enforce)
+
+Mark each layer as: Already Present, Add Next (high ROI), or Skip for Now (and why). Keep recommendations practical and small.</code></pre>
+      <p class="template-note">Gives you a realistic roadmap tailored to your project size instead of over-engineering.</p>
+    </div>
+
+    <section class="checklist-card" aria-labelledby="checklist-heading">
+      <div class="checklist-header">
+        <h2 id="checklist-heading">Lesson E1 checklist</h2>
+        <span id="checklist-status" class="muted small">0 of 4 completed</span>
+      </div>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-check-id="e1-1"><span>I can explain in plain words the difference between testing (examples), fuzzing (random junk), and formal verification (all possible states).</span></label></li>
+        <li><label><input type="checkbox" data-check-id="e1-2"><span>I know what mutation testing checks (whether my tests catch deliberate bugs).</span></label></li>
+        <li><label><input type="checkbox" data-check-id="e1-3"><span>I understand what "hermetic" builds mean (same result on any machine).</span></label></li>
+        <li><label><input type="checkbox" data-check-id="e1-4"><span>I mapped my project to all 7 layers and picked at most 1–2 high-value additions.</span></label></li>
+      </ul>
+      <div class="checklist-footer">
+        <span class="muted small">Saved automatically in this browser.</span>
+        <button type="button" id="toggle-lesson-complete" class="btn-primary" aria-pressed="false">Mark lesson complete</button>
+      </div>
+    </section>
+
+    <section class="exercise-box" aria-labelledby="exercise-heading">
+      <h2 id="exercise-heading">Hands-on exercise</h2>
+      <p>Run the <strong>Map My Project to the 7 Layered Checks</strong> prompt on your practice project. Pick the single highest-value "Add Next" item (for example: a tiny differential check comparing before/after output, or a mutation check where you deliberately break one line of logic and verify your test catches it). Implement just that one layer empirically.</p>
+    </section>
+
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="advanced-03.html">
+        <span class="lesson-nav-dir">Previous</span>
+        <span class="lesson-nav-title">A3: No Comments &amp; No Prose</span>
+      </a>
+      <a class="next-link" href="expert-02.html">
+        <span class="lesson-nav-dir">Next</span>
+        <span class="lesson-nav-title">E2: Evals, 3 Skills &amp; Capstone</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Unofficial learning guide</strong> — not affiliated with or endorsed by Lauren Tan (@poteto). All quotes link directly to public primary sources.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../glossary.html">Glossary</a>
+        <a href="../templates.html">Templates</a>
+        <a href="../assessment.html">Assessment</a>
+        <a href="../sources.html">Sources</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I3: The Three Elemental Skills — Agent Engineering Course</title>
+  <meta name="description" content="Overview of /design-principles, /project-goals, and /empirical-research — and why staying in the loop early unlocks autonomous agents later.">
+  <script>(function(){try{var t=localStorage.getItem('aec-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231a569b'/%3E%3Ctext%20x='32'%20y='42'%20text-anchor='middle'%20font-family='system-ui,sans-serif'%20font-size='30'%20font-weight='800'%20fill='%23ffffff'%3EAE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>Agent Engineering</span>
+      </a>
+      <div class="header-controls">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../glossary.html">Glossary</a></li>
+            <li><a href="../templates.html">Templates</a></li>
+            <li><a href="../assessment.html">Assessment</a></li>
+            <li><a href="../sources.html">Sources</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" data-lesson-id="i3">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a> / Intermediate / I3
+    </nav>
+
+    <div class="lesson-meta">
+      <span class="level-badge level-intermediate">Intermediate</span>
+      <span>Lesson I3 · 7 of 15</span>
+    </div>
+    <h1>The Three Elemental Skills: Overview &amp; Staying in the Loop</h1>
+
+    <div class="goal-box">
+      <strong>Lesson goal</strong>
+      <p>Understand how three short, project-specific decision skills — <code>/design-principles</code>, <code>/project-goals</code>, and <code>/empirical-research</code> — replace piles of fragile rules, and why you stay hands-on while shaping them.</p>
+    </div>
+
+    <div class="prose">
+      <div class="callout callout-warn">
+        <span class="callout-title">Important transparency note</span>
+        <p>Lauren Tan's actual files for <code>/design-principles</code>, <code>/project-goals</code>, and <code>/empirical-research</code> are <strong>not public</strong> (they were not in the public <code>pstack</code> repositories checked when this course was built). Everything in Lessons I4–I6 teaches you how to write <em>your own</em> versions based solely on her public descriptions. We never claim any example file is hers.</p>
+      </div>
+
+      <h2>The three skills she highlighted</h2>
+      <p>On Dec 28, 2026, Lauren Tan described stripping her agent setup down to just three core <a href="../glossary.html#skill"><strong>skills</strong></a> (reusable project instructions) focused on judgment and decisions:</p>
+
+      <figure class="quote-card">
+        <blockquote>i've been enjoying using these 3 skills in my new project
+
+- /design-principles: durable principles that you use to make decisions
+- /project-goals: how do you measure success of the overall project and its subsystems?
+- /empirical-research: research new asks and ideas against your principles and skills, empirically checked
+
+i think in 2027 you will probably only need these 3 elemental ones so your agents can work more autonomously. you will need to stay in the loop in the beginning as you flesh these principles and goals out, but when you have enough, and you eval them, you will find that models become very capable at making decisions on your behalf</blockquote>
+        <figcaption>Lauren Tan (@poteto), Dec 28, 2026 — <a href="https://x.com/poteto/status/2137630422595231887">source on X</a></figcaption>
+      </figure>
+
+      <h2>Why only three are left</h2>
+      <p>In two follow-up posts right after that one, she explained what happened to all the <em>other</em> rules she used to write: she pushed them into automated tools and code checks — a habit called <a href="../glossary.html#shift-left"><strong>shift left</strong></a> (we cover this deeply in Level 3).</p>
+
+      <figure class="quote-card">
+        <blockquote>yeah I "shift as far left as possible" a lot so the o ly skills i have left are just teaching agents how to make decisions on my behalf</blockquote>
+        <figcaption>Lauren Tan (@poteto), Dec 28, 2026 (original spelling kept) — <a href="https://x.com/poteto/status/2137671948754923576">source on X</a></figcaption>
+      </figure>
+
+      <figure class="quote-card">
+        <blockquote>it's very light on skills and unstructured text. instead, there's a ton of mechanical enforcement and extreme Shift Lefts</blockquote>
+        <figcaption>Lauren Tan (@poteto), Dec 29, 2026 — <a href="https://x.com/poteto/status/2137749795133354178">source on X</a></figcaption>
+      </figure>
+
+      <h2>How the three skills fit together</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Skill</th>
+              <th>Question it answers</th>
+              <th>Example job</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="intermediate-04.html"><code>/design-principles</code></a></td>
+              <td>"What do we value when two choices both work?"</td>
+              <td>Prefer local-first simplicity over adding a backend database.</td>
+            </tr>
+            <tr>
+              <td><a href="intermediate-05.html"><code>/project-goals</code></a></td>
+              <td>"How do we measure whether this is actually succeeding?"</td>
+              <td>Keyboard navigation works end-to-end; search returns in under 50ms on 5,000 items.</td>
+            </tr>
+            <tr>
+              <td><a href="intermediate-06.html"><code>/empirical-research</code></a></td>
+              <td>"Should we add this idea — and what does real data say?"</td>
+              <td>Prototype IndexedDB vs. localStorage against our principles and goals before committing.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Why you must stay in the loop early</h2>
+      <p>Notice her warning: <em>"you will need to stay in the loop in the beginning."</em> An agent cannot invent your taste or priorities from thin air. Early on, every time you make a real judgment call — "no, keep it offline," "yes, speed matters more than animations," "do not hide the error code" — you capture that decision. Once you have written down a crisp set of principles and goals <em>and</em> tested them with an <a href="../glossary.html#eval"><strong>eval</strong></a> (a repeatable test checking whether instructions actually improve outcomes), the agent can handle far more decisions on its own.</p>
+    </div>
+
+    <div class="worked-example">
+      <span class="worked-example-label">Worked example</span>
+      <h3>Mapping a weekend Pomodoro + task timer</h3>
+      <p>Instead of dumping 50 coding rules into a fresh Pomodoro app folder, Jake stays in the loop during week one and records just three tiny files as real questions pop up:</p>
+      <ul>
+        <li><strong><code>/design-principles</code>:</strong> "Never lose an active timer on accidental refresh." / "Zero account signup." / "No distracting pop-ups during focus mode."</li>
+        <li><strong><code>/project-goals</code>:</strong> "Timer drift stays under 1 second over a 25-minute session." / "Keyboard-only start, pause, and reset works."</li>
+        <li><strong><code>/empirical-research</code>:</strong> When Jake wonders "should I add a sound alert using an audio file or Web Audio API?", the agent checks both options against zero-asset simplicity and browser autoplay rules with a quick real test instead of guessing.</li>
+      </ul>
+    </div>
+
+    <div class="template-block">
+      <div class="template-header">
+        <span class="template-title">Stay-in-the-Loop Decision Capture Prompt</span>
+        <button type="button" class="copy-btn" data-copy-target="tpl-i3" aria-label="Copy Stay-in-the-Loop Decision Capture Prompt">Copy</button>
+      </div>
+      <pre><code id="tpl-i3">We are facing a judgment call in this project: [describe the choice, e.g., Option A vs Option B].
+
+Do not decide silently yet. Help me stay in the loop:
+1. Present the 2–3 real options and the main trade-off of each in plain language.
+2. Tell me whether this looks like:
+   - a durable /design-principles value,
+   - a measurable /project-goals target, or
+   - a factual question we should settle with /empirical-research.
+3. Once I pick, suggest a single crisp 1–2 sentence entry I can save only if it will genuinely matter again.</code></pre>
+      <p class="template-note">Builds your three elemental skills gradually from real project decisions instead of guessing them on day one.</p>
+    </div>
+
+    <section class="checklist-card" aria-labelledby="checklist-heading">
+      <div class="checklist-header">
+        <h2 id="checklist-heading">Lesson I3 checklist</h2>
+        <span id="checklist-status" class="muted small">0 of 4 completed</span>
+      </div>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-check-id="i3-1"><span>I can explain what each of the three elemental skills is responsible for in one sentence.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="i3-2"><span>I know Lauren Tan's actual files for these three skills are not public.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="i3-3"><span>I understand why I should stay in the loop early before trusting agents to decide autonomously.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="i3-4"><span>I am ready to draft my own small version of each skill in Lessons I4, I5, and I6.</span></label></li>
+      </ul>
+      <div class="checklist-footer">
+        <span class="muted small">Saved automatically in this browser.</span>
+        <button type="button" id="toggle-lesson-complete" class="btn-primary" aria-pressed="false">Mark lesson complete</button>
+      </div>
+    </section>
+
+    <section class="exercise-box" aria-labelledby="exercise-heading">
+      <h2 id="exercise-heading">Hands-on exercise</h2>
+      <p>Think of the last three decisions you made on your practice project (for example: where to save data, what to leave out of version 1, or what counts as "fast enough"). Sort each one into <code>/design-principles</code>, <code>/project-goals</code>, or <code>/empirical-research</code>. If you cannot tell where one belongs, use the Decision Capture Prompt above with your agent.</p>
+    </section>
+
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="intermediate-02.html">
+        <span class="lesson-nav-dir">Previous</span>
+        <span class="lesson-nav-title">I2: Vocabulary Is Capability</span>
+      </a>
+      <a class="next-link" href="intermediate-04.html">
+        <span class="lesson-nav-dir">Next</span>
+        <span class="lesson-nav-title">I4: /design-principles</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Unofficial learning guide</strong> — not affiliated with or endorsed by Lauren Tan (@poteto). All quotes link directly to public primary sources.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../glossary.html">Glossary</a>
+        <a href="../templates.html">Templates</a>
+        <a href="../assessment.html">Assessment</a>
+        <a href="../sources.html">Sources</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>

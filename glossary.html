@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plain-Language Glossary — Agent Engineering Course</title>
+  <meta name="description" content="Plain-English definitions of every agent engineering, testing, UX, and formal verification term used in the course.">
+  <script>(function(){try{var t=localStorage.getItem('aec-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231a569b'/%3E%3Ctext%20x='32'%20y='42'%20text-anchor='middle'%20font-family='system-ui,sans-serif'%20font-size='30'%20font-weight='800'%20fill='%23ffffff'%3EAE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>Agent Engineering</span>
+      </a>
+      <div class="header-controls">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="glossary.html" aria-current="page">Glossary</a></li>
+            <li><a href="templates.html">Templates</a></li>
+            <li><a href="assessment.html">Assessment</a></li>
+            <li><a href="sources.html">Sources</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> / Glossary
+    </nav>
+
+    <h1>Plain-Language Glossary</h1>
+    <p class="prose muted">Every specialist term used in this course, explained without assuming a computer science degree.</p>
+
+    <div class="filter-bar">
+      <label for="glossary-filter" class="sr-only">Filter glossary terms</label>
+      <input type="search" id="glossary-filter" class="filter-input" placeholder="Search terms (e.g., lint, TLA+, eval, coyote time)...">
+      <span id="glossary-count" class="small muted" aria-live="polite"></span>
+    </div>
+
+    <nav class="alpha-nav" aria-label="Jump to term letter">
+      <a href="#ablation">A</a>
+      <a href="#canary-release">C</a>
+      <a href="#deadlock-freedom">D</a>
+      <a href="#empirical">E</a>
+      <a href="#formal-verification">F</a>
+      <a href="#graceful-degradation">G</a>
+      <a href="#hermetic">H</a>
+      <a href="#illegal-states-unrepresentable">I</a>
+      <a href="#linearizability">L</a>
+      <a href="#mutation-testing">M</a>
+      <a href="#optimistic-ui">O</a>
+      <a href="#perceived-latency">P</a>
+      <a href="#refinement-type">R</a>
+      <a href="#shift-left">S</a>
+      <a href="#tla-plus">T</a>
+      <a href="#vacuously-true">V</a>
+    </nav>
+
+    <dl class="glossary-list">
+      <div class="glossary-entry" id="ablation">
+        <dt>Ablation</dt>
+        <dd>Removing one piece of a setup on purpose (for example, deleting a paragraph of instructions or disabling a skill) and re-running the exact same task to measure whether results get worse, stay the same, or improve. Used in <a href="lessons/expert-02.html">Lesson E2</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="agent">
+        <dt>Agent (coding agent)</dt>
+        <dd>An AI model that can do more than chat: it can read your project files, edit code, run terminal commands, read the output, and retry until checks pass. Used in <a href="lessons/beginner-01.html">Lesson B1</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="artifact">
+        <dt>Artifact</dt>
+        <dd>A saved piece of evidence produced by a real run — like a screenshot, video clip, log file, HTTP response, or output diff — that lets you verify work quickly without reading every line of code. Used in <a href="lessons/beginner-03.html">Lesson B3</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="canary-release">
+        <dt>Canary release</dt>
+        <dd>Releasing a change to a tiny group of users or systems first so you catch problems before everyone gets it. Used in <a href="lessons/expert-01.html">Lesson E1</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="ci">
+        <dt>CI (Continuous Integration)</dt>
+        <dd>An automated runner (such as GitHub Actions) that executes your type checks, lint rules, and tests every time code is updated, blocking broken changes from merging. Used in <a href="lessons/advanced-01.html">Lesson A1</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="codemod">
+        <dt>Codemod</dt>
+        <dd>A small script that automatically rewrites an old code pattern into a new one across many files at once, far more reliably than manual find-and-replace. Used in <a href="lessons/expert-01.html">Lesson E1</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="context-window">
+        <dt>Context window</dt>
+        <dd>The limited short-term working memory an AI model has for the current conversation and open files. Filling it with irrelevant text crowds out what actually matters. Used in <a href="lessons/beginner-01.html">Lesson B1</a> and <a href="lessons/advanced-03.html">A3</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="counterexample">
+        <dt>Counterexample</dt>
+        <dd>One concrete input or sequence of steps that breaks a rule you thought was always true. Finding one immediately disproves the claim and gives you an exact bug to fix. Used in <a href="lessons/intermediate-01.html">Lesson I1</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="coyote-time">
+        <dt>Coyote time</dt>
+        <dd>A brief grace window in games (often around 0.1 seconds) after a player walks off a ledge during which pressing Jump still works, making controls feel fair. Mentioned in <a href="lessons/intermediate-02.html">Lesson I2</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="deadlock-freedom">
+        <dt>Deadlock freedom</dt>
+        <dd>A guarantee that two tasks or processes will never get stuck waiting forever for each other to go first. Mentioned in <a href="lessons/intermediate-02.html">Lesson I2</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="deterministic">
+        <dt>Deterministic</dt>
+        <dd>Giving the exact same output every time you feed in the same input. Automated checks (types, lints, scripts) are deterministic; AI prose suggestions are not. Used throughout <a href="lessons/beginner-04.html">Lesson B4</a> and <a href="lessons/advanced-01.html">A1</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="deterministic-simulation">
+        <dt>Deterministic simulation</dt>
+        <dd>Testing a messy system (like network drops or retries) using a fake clock and a fixed random seed so any rare crash can be replayed identically every time. Used in <a href="lessons/expert-01.html">Lesson E1</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="diegetic-ui">
+        <dt>Diegetic UI</dt>
+        <dd>Interface information built naturally into the world or object itself (for example, a health bar glowing on a character's backpack) instead of cluttered floating overlays. Mentioned in <a href="lessons/intermediate-02.html">Lesson I2</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="diff">
+        <dt>Diff</dt>
+        <dd>A line-by-line view showing exactly what was added, changed, or deleted between two versions of your files (e.g., <code>git diff</code>). Used in <a href="lessons/beginner-04.html">Lesson B4</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="differential-test">
+        <dt>Differential test</dt>
+        <dd>Running an old version and a new version of code on the exact same set of inputs and comparing outputs to prove nothing changed unexpectedly. Used in <a href="lessons/expert-01.html">Lesson E1</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="empirical">
+        <dt>Empirical</dt>
+        <dd>Proven by direct observation, real runs, and actual outputs — rather than theory, memory, or saying "it should work." Core idea of <a href="lessons/beginner-04.html">Lesson B4</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="end-to-end-test">
+        <dt>End-to-end test</dt>
+        <dd>A test that drives the real app from start to finish the way a human user does (launch, click/type, check the visible result) rather than testing isolated helper functions. Used in <a href="lessons/beginner-03.html">Lesson B3</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="eval">
+        <dt>Eval (evaluation)</dt>
+        <dd>A repeatable, scored test run on real tasks to measure whether a model, prompt, rule, or skill actually improves outcomes. Used in <a href="lessons/intermediate-03.html">Lesson I3</a> and <a href="lessons/expert-02.html">E2</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="formal-verification">
+        <dt>Formal verification</dt>
+        <dd>Using mathematical tools to prove a rule holds across <em>every possible</em> input or sequence of steps — not just a handful of hand-picked test examples. Used in <a href="lessons/expert-01.html">Lesson E1</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="fuzzing">
+        <dt>Fuzzing</dt>
+        <dd>Automatically throwing huge numbers of random, weird, or malformed inputs at a program to try to trigger crashes or unexpected bugs. Used in <a href="lessons/expert-01.html">Lesson E1</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="graceful-degradation">
+        <dt>Graceful degradation</dt>
+        <dd>Keeping an app's core features working smoothly when a secondary piece fails (like offline mode or a failed webhook), instead of crashing completely. Mentioned in <a href="lessons/intermediate-02.html">Lesson I2</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="hermetic">
+        <dt>Hermetic (build/test)</dt>
+        <dd>A sealed, self-contained build or test that does not sneakily rely on whatever happens to be installed on your personal laptop or live internet connections — so it produces the same result everywhere. Used in <a href="lessons/expert-01.html">Lesson E1</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="hitstop">
+        <dt>Hitstop</dt>
+        <dd>A tiny pause (a few animation frames) right when an impact lands in a game, making attacks feel heavy and satisfying. Mentioned in <a href="lessons/intermediate-02.html">Lesson I2</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="illegal-states-unrepresentable">
+        <dt>Illegal states unrepresentable</dt>
+        <dd>Designing your data shapes so contradictory or impossible combinations literally cannot be written (for example, disallowing a task marked "done" without a completion date). Used in <a href="lessons/advanced-02.html">Lesson A2</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="impact-frame">
+        <dt>Impact frame</dt>
+        <dd>One or two brief, high-contrast stylized frames shown at the moment of a big hit or collision to accentuate force. Mentioned in <a href="lessons/intermediate-02.html">Lesson I2</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="information-scent">
+        <dt>Information scent</dt>
+        <dd>Clear labels, headings, and visual cues that let users accurately predict what they will find behind a link or button before clicking. Mentioned in <a href="lessons/intermediate-02.html">Lesson I2</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="invariant">
+        <dt>Invariant</dt>
+        <dd>A rule about your program that must <em>always</em> stay true no matter what happens (e.g., "account balance is never corrupted" or "score never becomes NaN"). Used in <a href="lessons/intermediate-01.html">Lesson I1</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="linearizability">
+        <dt>Linearizability</dt>
+        <dd>A strong consistency guarantee in multi-user/distributed systems: every update appears to take effect at one single moment in an order everyone agrees on. Mentioned in <a href="lessons/intermediate-02.html">Lesson I2</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="lint">
+        <dt>Lint (linter)</dt>
+        <dd>An automated tool that scans code without running it to catch mistakes, risky patterns, or rule violations — ideally with an error message naming the exact fix. Used in <a href="lessons/advanced-01.html">Lesson A1</a> and <a href="lessons/advanced-02.html">A2</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="liveness">
+        <dt>Liveness</dt>
+        <dd>The promise that a system keeps making progress so something good eventually happens (for example, a queued job actually finishes instead of hanging forever). Mentioned in <a href="lessons/intermediate-02.html">Lesson I2</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="mutation-testing">
+        <dt>Mutation testing</dt>
+        <dd>Testing your tests by deliberately flipping small pieces of code (like changing <code>&lt;</code> to <code>&gt;=</code>) and confirming your test suite actually fails. If tests still pass, they are too weak. Used in <a href="lessons/expert-01.html">Lesson E1</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="optimistic-ui">
+        <dt>Optimistic UI</dt>
+        <dd>Updating the screen immediately when a user clicks an action (assuming the request will succeed), and cleanly rolling back with an error message only if it actually fails. Mentioned in <a href="lessons/intermediate-02.html">Lesson I2</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="perceived-latency">
+        <dt>Perceived latency</dt>
+        <dd>How fast an app <em>feels</em> to the human using it — shaped by instant visual feedback, placeholders, and smooth transitions — separate from raw server speed. Mentioned in <a href="lessons/intermediate-02.html">Lesson I2</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="progressive-disclosure">
+        <dt>Progressive disclosure</dt>
+        <dd>Keeping screens uncluttered by showing only the essentials up front and revealing advanced options when the user chooses to expand them. Mentioned in <a href="lessons/intermediate-02.html">Lesson I2</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="property-based-test">
+        <dt>Property-based test</dt>
+        <dd>A test that states a general rule (property) and lets the computer generate dozens or hundreds of random inputs to try to break it — instead of checking only 2–3 hand-written examples. Used in <a href="lessons/intermediate-01.html">Lesson I1</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="refinement-type">
+        <dt>Refinement type</dt>
+        <dd>A type that attaches an extra constraint to a basic value — for example, not just "a number," but "a positive number between 1 and 100." Used in <a href="lessons/expert-01.html">Lesson E1</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="shift-left">
+        <dt>Shift left</dt>
+        <dd>Catching problems earlier in the workflow — moving checks away from live users or manual human review and into code shape, types, lints, and automated tests. Used in <a href="lessons/advanced-01.html">Lesson A1</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="skill">
+        <dt>Skill</dt>
+        <dd>A short, saved instruction file (often invoked with a slash name like <code>/in-your-own-words</code>) that teaches an agent a repeatable workflow or judgment pattern. Used in <a href="lessons/beginner-02.html">Lesson B2</a> and <a href="lessons/intermediate-03.html">I3</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="smt-solver">
+        <dt>SMT solver</dt>
+        <dd>An automated math engine (such as Z3) that searches for inputs satisfying or breaking logical constraints — useful for proving tricky rules or finding counterexamples automatically. Used in <a href="lessons/expert-01.html">Lesson E1</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="snapshot-test">
+        <dt>Snapshot (golden) test</dt>
+        <dd>A test that saves a verified "golden" output once and alerts you whenever a future code change produces a different output. Used in <a href="lessons/expert-01.html">Lesson E1</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="static-analysis">
+        <dt>Static analysis</dt>
+        <dd>Automated tools that inspect your code for bugs, type mismatches, unused files, or forbidden patterns <em>before</em> the program even runs. Used in <a href="lessons/advanced-01.html">Lesson A1</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="tla-plus">
+        <dt>TLA+</dt>
+        <dd>A formal modeling tool for checking workflows and state machines (steps that can happen in many orders) to find rare bugs like duplicate actions or deadlocks before writing production code. Used in <a href="lessons/expert-01.html">Lesson E1</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="type">
+        <dt>Type</dt>
+        <dd>A label declaring what kind of data a variable or function expects (like text, integer, date, or a specific list of statuses) so mix-ups get flagged automatically before users hit them. Used in <a href="lessons/advanced-01.html">Lesson A1</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="vacuously-true">
+        <dt>Vacuously true</dt>
+        <dd>A check that technically "passes" only because there was nothing to test — for example, "0 broken links found" when the script accidentally scanned zero HTML files. Mentioned in <a href="lessons/intermediate-02.html">Lesson I2</a> and <a href="lessons/advanced-02.html">A2</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="verification-skill">
+        <dt>Verification skill</dt>
+        <dd>A reusable, project-local recipe teaching an agent how to launch your app cleanly, interact with it like a real user, capture proof artifacts, and clean up afterward. Used in <a href="lessons/beginner-01.html">Lesson B1</a> and <a href="lessons/beginner-03.html">B3</a>.</dd>
+      </div>
+    </dl>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Unofficial learning guide</strong> — not affiliated with or endorsed by Lauren Tan (@poteto). All quotes link directly to public primary sources.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="templates.html">Templates</a>
+        <a href="assessment.html">Assessment</a>
+        <a href="sources.html">Sources</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

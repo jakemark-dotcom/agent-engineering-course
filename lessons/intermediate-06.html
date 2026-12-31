@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I6: Writing Your Own /empirical-research — Agent Engineering Course</title>
+  <meta name="description" content="Learn to test new asks and ideas against your principles and goals with real prototypes and measurements before committing to a build.">
+  <script>(function(){try{var t=localStorage.getItem('aec-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231a569b'/%3E%3Ctext%20x='32'%20y='42'%20text-anchor='middle'%20font-family='system-ui,sans-serif'%20font-size='30'%20font-weight='800'%20fill='%23ffffff'%3EAE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>Agent Engineering</span>
+      </a>
+      <div class="header-controls">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../glossary.html">Glossary</a></li>
+            <li><a href="../templates.html">Templates</a></li>
+            <li><a href="../assessment.html">Assessment</a></li>
+            <li><a href="../sources.html">Sources</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" data-lesson-id="i6">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a> / Intermediate / I6
+    </nav>
+
+    <div class="lesson-meta">
+      <span class="level-badge level-intermediate">Intermediate</span>
+      <span>Lesson I6 · 10 of 15</span>
+    </div>
+    <h1>In Depth: Writing Your Own <code>/empirical-research</code></h1>
+
+    <div class="goal-box">
+      <strong>Lesson goal</strong>
+      <p>Stop debating technical ideas on vibes alone. Build a lightweight <code>/empirical-research</code> workflow that checks every new ask against your principles, your goals, and a quick real-world test.</p>
+    </div>
+
+    <div class="prose">
+      <div class="callout callout-warn">
+        <span class="callout-title">Original teaching template — not Lauren Tan's file</span>
+        <p>Lauren Tan's own <code>/empirical-research</code> skill file is <strong>not public</strong>. Her public description in the <a href="https://x.com/poteto/status/2137630422595231887">Dec 28, 2026 X post</a> says: <em>"research new asks and ideas against your principles and skills, empirically checked"</em>. The worked example and starter template below are original teaching material to help you build <strong>your own</strong> version.</p>
+      </div>
+
+      <h2>What it is</h2>
+      <p>When a new idea or request arrives ("Should we switch storage?" "Can we add fuzzy search?" "Should we adopt this library?"), <code>/empirical-research</code> tells the agent to investigate before building — scoring the idea against your <code>/design-principles</code> and <code>/project-goals</code>, and running a tiny throwaway test to gather real facts instead of guessing.</p>
+
+      <p>It connects directly to a line in Lauren Tan's Oct 16 project prompt:</p>
+
+      <figure class="quote-card">
+        <blockquote>answer open questions with prototyping rather than defer to me, and back the plan with real data.</blockquote>
+        <figcaption>Lauren Tan (@poteto), Oct 16, 2026 — <a href="https://x.com/poteto/status/2111133080526495985">source on X</a></figcaption>
+      </figure>
+
+      <h2>Why it matters</h2>
+      <p>Ask an AI chat "is X better than Y?" and you get a generic list of pros and cons copied from blog posts. That wastes time because blogs do not have <em>your</em> data size, <em>your</em> browser, or <em>your</em> design principles. A 5-minute prototype inside your actual folder settles the question empirically — often flipping your first instinct!</p>
+
+      <h2>The four steps of an empirical research pass</h2>
+      <ol>
+        <li><strong>Check fit first:</strong> Does the idea align with <code>/design-principles</code> and move a metric in <code>/project-goals</code>? (If it violates a non-goal, stop right here.)</li>
+        <li><strong>List the open unknowns:</strong> Write down the 1–3 factual questions that actually matter (speed, file size, browser compatibility, data loss behavior).</li>
+        <li><strong>Run a tiny throwaway spike:</strong> Write a small scratch test against realistic data — never guess numbers. Keep scratch scripts outside production code.</li>
+        <li><strong>Recommend with receipts:</strong> Report exact measured results, risks discovered, and a clear recommendation (Build / Skip / Defer) — or tell the user which preference call only a human can make.</li>
+      </ol>
+    </div>
+
+    <div class="worked-example">
+      <span class="worked-example-label">Worked example (PocketTasks — storage decision)</span>
+      <h3>Should PocketTasks switch from <code>localStorage</code> to <code>IndexedDB</code>?</h3>
+      <p>Jake hears someone online say "<code>localStorage</code> is slow — always use <code>IndexedDB</code>." Instead of rewriting his to-do app on a hunch, he runs an <code>/empirical-research</code> pass:</p>
+      <ul>
+        <li><strong>Principle check:</strong> Principle #5 prefers built-in simplicity; Principle #2 bans silent data loss. Both APIs are built into browsers.</li>
+        <li><strong>Goal check:</strong> Search &amp; save must feel instant with up to 5,000 tasks (realistic multi-year personal use), and work offline in a static page.</li>
+        <li><strong>Throwaway spike:</strong> Generate 5,000 realistic task JSON objects (~1.2 MB). Measure read, write, and filter times in headless Chrome across both <code>localStorage</code> and <code>IndexedDB</code>, and check quota errors at ~5 MB.</li>
+        <li><strong>Finding (illustrative):</strong> If <code>localStorage</code> handles 5,000 tasks fast enough with zero async bugs and far simpler code — <em>keep <code>localStorage</code></em> and add a clear warning if usage exceeds 3 MB. Switch to <code>IndexedDB</code> only when measurements actually hit the wall!</li>
+      </ul>
+      <p class="muted small">Note: numbers above describe the experimental setup — always measure on <em>your</em> actual app and browser rather than trusting anyone else's benchmark.</p>
+    </div>
+
+    <div class="template-block">
+      <div class="template-header">
+        <span class="template-title">Starter Template: Your Own /empirical-research File</span>
+        <button type="button" class="copy-btn" data-copy-target="tpl-i6-file" aria-label="Copy starter /empirical-research template">Copy</button>
+      </div>
+      <pre><code id="tpl-i6-file">---
+name: empirical-research
+description: Evaluate a new ask, library, or design idea for [Project Name] against our principles, goals, and a small real test before committing.
+---
+
+# Empirical Research Workflow
+
+Before implementing a new idea or changing an approach:
+
+1. **Check alignment:** Read our `design-principles` and `project-goals`. Flag any violated principle or non-goal immediately.
+2. **Separate facts from preferences:**
+   - Questions an experiment can settle (speed, size, compatibility, edge cases) -> test them.
+   - Preference/taste questions no test can settle -> list the options for the human to decide.
+3. **Run a small, isolated spike:** Build the tiniest scratch test using realistic data (not toy 3-item arrays). Do not leave scratch files inside the main app.
+4. **Report with evidence:**
+   - Exact command/setup run and raw numbers observed.
+   - What surprised us or broke.
+   - Clear recommendation: Adopt, Reject, or Defer — tied directly to a principle or goal.
+   - What remains unverified (be honest if something could not be tested).</code></pre>
+      <p class="template-note">Original course starter template (NOT Lauren Tan's unpublished file).</p>
+    </div>
+
+    <div class="template-block">
+      <div class="template-header">
+        <span class="template-title">Prompt: Run an Empirical Research Spike</span>
+        <button type="button" class="copy-btn" data-copy-target="tpl-i6-prompt" aria-label="Copy Run an Empirical Research Spike prompt">Copy</button>
+      </div>
+      <pre><code id="tpl-i6-prompt">Do NOT implement this in the main app yet. Run an empirical research spike first.
+
+Idea / question to evaluate: [e.g., Should we use X instead of Y? / Is feature Z worth adding?]
+
+Steps:
+1. Check how it fits our /design-principles and /project-goals (including non-goals).
+2. Name the 1–3 factual unknowns that matter most.
+3. Run a tiny isolated prototype or benchmark using realistic data to test those unknowns.
+4. Show me the raw results, any gotchas you hit, and a recommendation (Adopt / Reject / Defer). Clean up scratch files afterward or put them in a clearly temporary folder.</code></pre>
+      <p class="template-note">Saves hours of building the wrong thing on internet hype.</p>
+    </div>
+
+    <section class="checklist-card" aria-labelledby="checklist-heading">
+      <div class="checklist-header">
+        <h2 id="checklist-heading">Lesson I6 checklist</h2>
+        <span id="checklist-status" class="muted small">0 of 4 completed</span>
+      </div>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-check-id="i6-1"><span>I checked a new idea against my principles and non-goals before writing production code.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="i6-2"><span>I separated factual questions (testable) from preference questions (human choice).</span></label></li>
+        <li><label><input type="checkbox" data-check-id="i6-3"><span>I used realistic test data instead of a tiny 3-item example.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="i6-4"><span>I got raw numbers/evidence plus a clear Adopt / Reject / Defer note — and cleaned up scratch code.</span></label></li>
+      </ul>
+      <div class="checklist-footer">
+        <span class="muted small">Saved automatically in this browser.</span>
+        <button type="button" id="toggle-lesson-complete" class="btn-primary" aria-pressed="false">Mark lesson complete</button>
+      </div>
+    </section>
+
+    <section class="exercise-box" aria-labelledby="exercise-heading">
+      <h2 id="exercise-heading">Hands-on exercise</h2>
+      <p>Pick one real "should I?" question sitting in the back of your mind for your project (a storage option, a library, a faster search method, a new export format). Send the <strong>Run an Empirical Research Spike</strong> prompt. Read the raw numbers carefully — notice whether real testing confirms or overturns your initial guess.</p>
+    </section>
+
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="intermediate-05.html">
+        <span class="lesson-nav-dir">Previous</span>
+        <span class="lesson-nav-title">I5: /project-goals</span>
+      </a>
+      <a class="next-link" href="advanced-01.html">
+        <span class="lesson-nav-dir">Next</span>
+        <span class="lesson-nav-title">A1: Inverse Pyramid &amp; Shift Left</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Unofficial learning guide</strong> — not affiliated with or endorsed by Lauren Tan (@poteto). All quotes link directly to public primary sources.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../glossary.html">Glossary</a>
+        <a href="../templates.html">Templates</a>
+        <a href="../assessment.html">Assessment</a>
+        <a href="../sources.html">Sources</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A3: No Comments, No Prose &amp; Quick Fixes — Agent Engineering Course</title>
+  <meta name="description" content="Why stale comments, bloated instruction files, and quick-fix bandaids act like contagious patterns that agents copy — and how to clean them out.">
+  <script>(function(){try{var t=localStorage.getItem('aec-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231a569b'/%3E%3Ctext%20x='32'%20y='42'%20text-anchor='middle'%20font-family='system-ui,sans-serif'%20font-size='30'%20font-weight='800'%20fill='%23ffffff'%3EAE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>Agent Engineering</span>
+      </a>
+      <div class="header-controls">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../glossary.html">Glossary</a></li>
+            <li><a href="../templates.html">Templates</a></li>
+            <li><a href="../assessment.html">Assessment</a></li>
+            <li><a href="../sources.html">Sources</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" data-lesson-id="a3">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a> / Advanced / A3
+    </nav>
+
+    <div class="lesson-meta">
+      <span class="level-badge level-advanced">Advanced</span>
+      <span>Lesson A3 · 13 of 15</span>
+    </div>
+    <h1>No Comments, No Prose &amp; Quick Fixes Considered Harmful</h1>
+
+    <div class="goal-box">
+      <strong>Lesson goal</strong>
+      <p>Keep your codebase clean of the three things agents copy in the worst possible way: workaround comments, unenforceable instruction bloat, and "quick fix" bandaids.</p>
+    </div>
+
+    <div class="prose">
+      <h2>Why agents copy bad habits like a virus</h2>
+      <p>Human developers read a messy workaround comment and think, <em>"Oof, someone was in a rush — I'll fix this properly."</em> Agents do the opposite. An agent sees only the files it opens and assumes whatever already exists is the house style. So every hack, bandaid, and workaround comment becomes a template the next agent copies faithfully.</p>
+
+      <h2>1. Comments as an escape hatch</h2>
+      <figure class="quote-card">
+        <blockquote>ban and delete most if not all code comments!
+agents love copying what already exists. a seemingly harmless comment explaining some temporary workaround is one of the worst viruses you can have in your codebase.</blockquote>
+        <figcaption>Lauren Tan (@poteto), Oct 13, 2026 — <a href="https://x.com/poteto/status/2110149626133438732">source on X</a></figcaption>
+      </figure>
+
+      <figure class="quote-card">
+        <blockquote>comments are unstructured and unenforceable text. agents do read them but they are often ignored, go out of date, and gives your agent an escape hatch to do a bandaid, hack or a workaround instead.</blockquote>
+        <figcaption>Lauren Tan (@poteto), Oct 15, 2026 — <a href="https://x.com/poteto/status/2110758788525621282">source on X</a></figcaption>
+      </figure>
+
+      <p>She points to the public <code>pstack</code> skill <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md"><code>/no-comments</code></a> — and pushes even further left:</p>
+
+      <figure class="quote-card">
+        <blockquote>give /no-comments from pstack a try! or better yet, ask your agent to turn it into a lint rule</blockquote>
+        <figcaption>Lauren Tan (@poteto), Nov 20, 2026 — <a href="https://x.com/poteto/status/2123898792487576021">source on X</a></figcaption>
+      </figure>
+
+      <p>In plain terms: if a comment explains a weird external bug you genuinely cannot change (like a browser quirk), keep it short and factual. If a comment explains a messy hack in <em>your own</em> code, delete the hack at its root cause — then delete the comment.</p>
+
+      <h2>2. Quick fixes considered harmful</h2>
+      <p>Asking for "just the smallest, quickest patch" often backfires when working with agents:</p>
+
+      <figure class="quote-card">
+        <blockquote>quick fixes considered harmful: you might be making your agents write worse code when you ask for the smallest or quickest possible change
+what seems like a harmless bandaid may lead to that pattern being copied by the next agent. before you know it that pattern has spread</blockquote>
+        <figcaption>Lauren Tan (@poteto), Nov 14, 2026 — <a href="https://x.com/poteto/status/2121646643124809848">source on X</a></figcaption>
+      </figure>
+
+      <p>Instead of saying "just wrap this crash in a quick try/catch," ask for the real root-cause fix — so the clean pattern is the one sitting in the file for the next agent to copy.</p>
+
+      <h2>3. Unstructured prose is a liability</h2>
+      <p>The exact same principle applies to big <code>AGENTS.md</code> files, architecture docs, and pasted rule collections. Every unnecessary paragraph crowds the <a href="../glossary.html#context-window"><strong>context window</strong></a> and can even lower output quality:</p>
+
+      <figure class="quote-card">
+        <blockquote>increasingly feel like most if not all of the unstructured text you have in your codebase is a liability
+
+if you're being disciplined about it you should run evals. you may be surprised to see that it can hurt model performance
+
+much better to make it obvious in code so no text is needed</blockquote>
+        <figcaption>Lauren Tan (@poteto), Dec 3, 2026 — <a href="https://x.com/poteto/status/2128593148456898836">source on X</a></figcaption>
+      </figure>
+
+      <p>Her Dec 3 audit prompt — which also underpins public pstack's <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md"><code>/no-prose</code></a> skill — opens with:</p>
+
+      <figure class="quote-card">
+        <blockquote>Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.</blockquote>
+        <figcaption>Lauren Tan (@poteto), Dec 3, 2026 — <a href="https://x.com/poteto/status/2128595523787431957">source on X</a></figcaption>
+      </figure>
+
+      <p>Every single sentence gets sorted into one of three buckets (verbatim labels from that post):</p>
+      <ul>
+        <li><strong>"Restates code or types (delete)"</strong> — e.g., explaining what folder holds tests when it's literally named <code>tests/</code>.</li>
+        <li><strong>"Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose)"</strong> — e.g., "Never import X inside Y."</li>
+        <li><strong>"Irreducible judgment call (candidate to keep, only if concise)"</strong> — e.g., your real <code>/design-principles</code> tie-breakers or genuine safety guardrails.</li>
+      </ul>
+      <p>And the closing rule of that post: <em>"Turn any recurring failure modes into tests or lints, not new prose."</em> (<a href="https://x.com/poteto/status/2128595523787431957">Dec 3, 2026 on X</a>). Anything that survives gets tested with an <a href="../glossary.html#ablation"><strong>ablation</strong></a> eval (removing text on purpose to measure whether it actually helps), which we cover in Lesson E2.</p>
+    </div>
+
+    <div class="worked-example">
+      <span class="worked-example-label">Worked example</span>
+      <h3>Slimming down a bloated 180-line <code>AGENTS.md</code> and 6 workaround comments</h3>
+      <p>Jake audits a small weekend web app that grew over two months:</p>
+      <ul>
+        <li><strong>95 lines deleted immediately:</strong> Folder tree summaries and "use 2-space indentation" rules that already exist in code and formatter config.</li>
+        <li><strong>3 rules converted to checks (then deleted from prose):</strong> Banning <code>innerHTML</code> for untrusted text became a lint check; keeping JSON exports sorted became a test; banning blank task titles became a runtime check.</li>
+        <li><strong>4 workaround comments fixed at the root:</strong> One said <code>// sleep 100ms because state might not be ready yet</code> — fixed the real race condition and removed the sleep and comment!</li>
+        <li><strong>15 concise lines kept:</strong> Real safety guardrails and 3 local-first design principles that no linter can decide.</li>
+      </ul>
+    </div>
+
+    <div class="template-block">
+      <div class="template-header">
+        <span class="template-title">Audit &amp; Delete Workaround Comments</span>
+        <button type="button" class="copy-btn" data-copy-target="tpl-a3-1" aria-label="Copy Audit and Delete Workaround Comments prompt">Copy</button>
+      </div>
+      <pre><code id="tpl-a3-1">Audit the comments in [file or folder / current diff].
+
+For each comment, classify it as:
+- Stale or restates code -> delete it.
+- Explains a hack, workaround, or bandaid in our own code -> propose the small root-cause fix and delete the comment (do not leave the hack behind).
+- Claims a constraint ("do not remove", "must stay in sync") -> propose a type, lint, or test that enforces it, then delete the comment once enforced.
+- External fact we truly cannot change (e.g., third-party browser quirk) -> keep, concise.
+
+Show the list and wait before making any bigger refactor. Prove tests/verification pass afterward.</code></pre>
+      <p class="template-note">Stops workaround comments from turning into contagious copy-paste patterns.</p>
+    </div>
+
+    <div class="template-block">
+      <div class="template-header">
+        <span class="template-title">Audit Unstructured Prose (/no-prose Style)</span>
+        <button type="button" class="copy-btn" data-copy-target="tpl-a3-2" aria-label="Copy Audit Unstructured Prose prompt">Copy</button>
+      </div>
+      <pre><code id="tpl-a3-2">Audit all unstructured agent-facing text in this repo (AGENTS.md, CLAUDE.md, skills, rules, architecture/spec markdown docs). Record byte size before and after.
+
+Classify each individual claim (not just whole files) into:
+1. Restates code or types -> delete completely.
+2. Mechanically enforceable -> convert into a type, typed API, lint (whose error names the fix), or test, prove it fails on a real violation, then delete the replaced prose.
+3. Irreducible judgment call or operational/safety guardrail -> keep ONLY if concise and non-obvious.
+
+Never delete an operational or safety rule until real enforcing code exists and passes verification.</code></pre>
+      <p class="template-note">Adapted from Lauren Tan's Dec 3 audit prompt and public pstack <code>/no-prose</code>.</p>
+    </div>
+
+    <section class="checklist-card" aria-labelledby="checklist-heading">
+      <div class="checklist-header">
+        <h2 id="checklist-heading">Lesson A3 checklist</h2>
+        <span id="checklist-status" class="muted small">0 of 4 completed</span>
+      </div>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-check-id="a3-1"><span>I can explain why "quick fix" bandaids spread faster when working with coding agents.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="a3-2"><span>I know the three buckets for sorting unstructured agent prose (restates code / enforceable / judgment call).</span></label></li>
+        <li><label><input type="checkbox" data-check-id="a3-3"><span>I know never to delete an operational or safety rule until real enforcing code exists and passes.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="a3-4"><span>I deleted or fixed at least one workaround comment or redundant rule in my own project.</span></label></li>
+      </ul>
+      <div class="checklist-footer">
+        <span class="muted small">Saved automatically in this browser.</span>
+        <button type="button" id="toggle-lesson-complete" class="btn-primary" aria-pressed="false">Mark lesson complete</button>
+      </div>
+    </section>
+
+    <section class="exercise-box" aria-labelledby="exercise-heading">
+      <h2 id="exercise-heading">Hands-on exercise</h2>
+      <p>Run either the <strong>Audit &amp; Delete Workaround Comments</strong> prompt on your messiest source file OR the <strong>Audit Unstructured Prose</strong> prompt on your project's README / <code>AGENTS.md</code> / rules folder. Record how many lines or bytes got removed or converted into real automated checks.</p>
+    </section>
+
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="advanced-02.html">
+        <span class="lesson-nav-dir">Previous</span>
+        <span class="lesson-nav-title">A2: The /correct Ladder</span>
+      </a>
+      <a class="next-link" href="expert-01.html">
+        <span class="lesson-nav-dir">Next</span>
+        <span class="lesson-nav-title">E1: Layered Checks</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Unofficial learning guide</strong> — not affiliated with or endorsed by Lauren Tan (@poteto). All quotes link directly to public primary sources.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../glossary.html">Glossary</a>
+        <a href="../templates.html">Templates</a>
+        <a href="../assessment.html">Assessment</a>
+        <a href="../sources.html">Sources</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>

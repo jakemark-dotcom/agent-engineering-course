@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Engineering Course — Plain-Language Guide to Lauren Tan's Style</title>
+  <meta name="description" content="A free, calm, self-paced learning path teaching hobbyist builders and IT teammates how to prompt, verify, and shape codebases for coding agents.">
+  <script>(function(){try{var t=localStorage.getItem('aec-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231a569b'/%3E%3Ctext%20x='32'%20y='42'%20text-anchor='middle'%20font-family='system-ui,sans-serif'%20font-size='30'%20font-weight='800'%20fill='%23ffffff'%3EAE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>Agent Engineering</span>
+      </a>
+      <div class="header-controls">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="index.html" aria-current="page">Home</a></li>
+            <li><a href="glossary.html">Glossary</a></li>
+            <li><a href="templates.html">Templates</a></li>
+            <li><a href="assessment.html">Assessment</a></li>
+            <li><a href="sources.html">Sources</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content">
+    <section class="hero">
+      <span class="level-badge level-beginner">Free · Plain Language · Unofficial</span>
+      <h1>Prompting &amp; Agent Engineering, Step by Step</h1>
+      <p class="hero-lead">Built for hobbyist builders on IT teams — not career software engineers. Learn Lauren Tan's (<code>@poteto</code>) practical approach to working with coding agents: verify first, prove things empirically, grow guardrails from real failures, and keep your setup lean.</p>
+      <div class="hero-actions">
+        <a id="continue-cta" class="btn btn-primary" href="lessons/beginner-01.html">Start Lesson B1</a>
+        <a class="btn" href="templates.html">Browse Prompt Templates</a>
+        <a class="btn" href="assessment.html">Take Self-Assessment</a>
+      </div>
+      <p id="continue-note" class="muted small" style="margin-top:0.75rem;margin-bottom:0;">Progress is saved privately in this browser.</p>
+    </section>
+
+    <div class="callout" style="max-width:100%;">
+      <span class="callout-title">Core idea ("start with nothing" — our paraphrase)</span>
+      <p>The exact phrase "start with nothing" was not found verbatim in Lauren Tan's posts, so we treat it as a plain-English summary consistent with what she publicly wrote: skill packs are <a href="https://x.com/poteto/status/2109436202554372476">"bonus and optional"</a>, her plugin pstack is a <a href="https://x.com/poteto/status/2129623012693725272">"disappearing plugin"</a>, and rules/skills are <a href="https://x.com/poteto/status/2130075631274623336">"temporary bugfixes"</a>. Start lean, give the agent a real way to verify its work, and add checks only when failures show you need them.</p>
+    </div>
+
+    <section id="course-progress" class="progress-card" aria-labelledby="progress-heading">
+      <div class="progress-top">
+        <h2 id="progress-heading" style="margin:0;font-size:1.15rem;">Your progress</h2>
+        <span id="progress-count" class="small muted">0 of 15 lessons completed (0%)</span>
+      </div>
+      <div id="progress-track" class="progress-bar-track" role="progressbar" aria-label="Course completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="progress-bar" class="progress-bar-fill"></div>
+      </div>
+      <div class="level-stats">
+        <span>Beginner: <strong id="stat-beginner">0/4</strong></span>
+        <span>Intermediate: <strong id="stat-intermediate">0/6</strong></span>
+        <span>Advanced: <strong id="stat-advanced">0/3</strong></span>
+        <span>Expert: <strong id="stat-expert">0/2</strong></span>
+      </div>
+    </section>
+
+    <section class="level-section" aria-labelledby="lvl-beginner-heading">
+      <div class="level-header">
+        <span class="level-badge level-beginner">Level 1 · Beginner</span>
+        <h2 id="lvl-beginner-heading">Foundations</h2>
+      </div>
+      <div class="course-grid">
+        <a class="lesson-card" data-lesson-id="b1" href="lessons/beginner-01.html">
+          <div class="lesson-card-top"><span>B1 · Lesson 1 of 15</span><span class="status-pill card-complete-badge" hidden>Completed</span></div>
+          <span class="lesson-card-title">Meet the Approach: Agents, Verification, and Taste</span>
+          <p class="lesson-card-desc">What coding agents do, why taste matters, and why you start lean instead of installing giant rule packs.</p>
+        </a>
+        <a class="lesson-card" data-lesson-id="b2" href="lessons/beginner-02.html">
+          <div class="lesson-card-top"><span>B2 · Lesson 2 of 15</span><span class="status-pill card-complete-badge" hidden>Completed</span></div>
+          <span class="lesson-card-title">Align Intent First: Restate in Your Own Words</span>
+          <p class="lesson-card-desc">Catch hidden assumptions before coding with <code>/in-your-own-words</code> and <code>/sharpen</code>.</p>
+        </a>
+        <a class="lesson-card" data-lesson-id="b3" href="lessons/beginner-03.html">
+          <div class="lesson-card-top"><span>B3 · Lesson 3 of 15</span><span class="status-pill card-complete-badge" hidden>Completed</span></div>
+          <span class="lesson-card-title">Verification Is the Entrypoint</span>
+          <p class="lesson-card-desc">Give your agent hands and eyes to run the real app and produce reviewable proof artifacts.</p>
+        </a>
+        <a class="lesson-card" data-lesson-id="b4" href="lessons/beginner-04.html">
+          <div class="lesson-card-top"><span>B4 · Lesson 4 of 15</span><span class="status-pill card-complete-badge" hidden>Completed</span></div>
+          <span class="lesson-card-title">Empirical Proof: Evidence Over "It Works"</span>
+          <p class="lesson-card-desc">Replace confident guesses and weak proxies with direct, real-world evidence and diff inspection.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="level-section" aria-labelledby="lvl-intermediate-heading">
+      <div class="level-header">
+        <span class="level-badge level-intermediate">Level 2 · Intermediate</span>
+        <h2 id="lvl-intermediate-heading">Prompting Power &amp; Your Three Elemental Skills</h2>
+      </div>
+      <div class="course-grid">
+        <a class="lesson-card" data-lesson-id="i1" href="lessons/intermediate-01.html">
+          <div class="lesson-card-top"><span>I1 · Lesson 5 of 15</span><span class="status-pill card-complete-badge" hidden>Completed</span></div>
+          <span class="lesson-card-title">Delusional Prompts + Hard Verification</span>
+          <p class="lesson-card-desc">Pair ambitious goals (speed, simplification, invariants) with baselines, property tests, and counterexamples.</p>
+        </a>
+        <a class="lesson-card" data-lesson-id="i2" href="lessons/intermediate-02.html">
+          <div class="lesson-card-top"><span>I2 · Lesson 6 of 15</span><span class="status-pill card-complete-badge" hidden>Completed</span></div>
+          <span class="lesson-card-title">Vocabulary Is Capability &amp; <code>/reframe</code></span>
+          <p class="lesson-card-desc">Learn sharp expert terms so you can ask for exactly what you envision.</p>
+        </a>
+        <a class="lesson-card" data-lesson-id="i3" href="lessons/intermediate-03.html">
+          <div class="lesson-card-top"><span>I3 · Lesson 7 of 15</span><span class="status-pill card-complete-badge" hidden>Completed</span></div>
+          <span class="lesson-card-title">The Three Elemental Skills (Overview)</span>
+          <p class="lesson-card-desc">Why only three decision-making skills remain — and why staying in the loop early pays off.</p>
+        </a>
+        <a class="lesson-card" data-lesson-id="i4" href="lessons/intermediate-04.html">
+          <div class="lesson-card-top"><span>I4 · Lesson 8 of 15</span><span class="status-pill card-complete-badge" hidden>Completed</span></div>
+          <span class="lesson-card-title">In Depth: Writing Your Own <code>/design-principles</code></span>
+          <p class="lesson-card-desc">PocketTasks worked example, starter template, and exercises for durable tie-breakers.</p>
+        </a>
+        <a class="lesson-card" data-lesson-id="i5" href="lessons/intermediate-05.html">
+          <div class="lesson-card-top"><span>I5 · Lesson 9 of 15</span><span class="status-pill card-complete-badge" hidden>Completed</span></div>
+          <span class="lesson-card-title">In Depth: Writing Your Own <code>/project-goals</code></span>
+          <p class="lesson-card-desc">Meteor Dodge game example, starter template, and exercises for measurable targets.</p>
+        </a>
+        <a class="lesson-card" data-lesson-id="i6" href="lessons/intermediate-06.html">
+          <div class="lesson-card-top"><span>I6 · Lesson 10 of 15</span><span class="status-pill card-complete-badge" hidden>Completed</span></div>
+          <span class="lesson-card-title">In Depth: Writing Your Own <code>/empirical-research</code></span>
+          <p class="lesson-card-desc">Evaluate new asks with quick real prototypes against your principles and goals.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="level-section" aria-labelledby="lvl-advanced-heading">
+      <div class="level-header">
+        <span class="level-badge level-advanced">Level 3 · Advanced</span>
+        <h2 id="lvl-advanced-heading">Shaping the Codebase</h2>
+      </div>
+      <div class="course-grid">
+        <a class="lesson-card" data-lesson-id="a1" href="lessons/advanced-01.html">
+          <div class="lesson-card-top"><span>A1 · Lesson 11 of 15</span><span class="status-pill card-complete-badge" hidden>Completed</span></div>
+          <span class="lesson-card-title">Inverse Pyramid of Trust &amp; Shift Left</span>
+          <p class="lesson-card-desc">Spend most effort on codebase shape and static checks, least on prose and manual review.</p>
+        </a>
+        <a class="lesson-card" data-lesson-id="a2" href="lessons/advanced-02.html">
+          <div class="lesson-card-top"><span>A2 · Lesson 12 of 15</span><span class="status-pill card-complete-badge" hidden>Completed</span></div>
+          <span class="lesson-card-title">Growing Constraints: The <code>/correct</code> Ladder</span>
+          <p class="lesson-card-desc">Turn repeat mistakes into architecture, types, lints naming the fix, tests, and docs last.</p>
+        </a>
+        <a class="lesson-card" data-lesson-id="a3" href="lessons/advanced-03.html">
+          <div class="lesson-card-top"><span>A3 · Lesson 13 of 15</span><span class="status-pill card-complete-badge" hidden>Completed</span></div>
+          <span class="lesson-card-title">No Comments, No Prose &amp; Quick Fixes</span>
+          <p class="lesson-card-desc">Stop workaround comments, bloated docs, and quick-fix bandaids from spreading.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="level-section" aria-labelledby="lvl-expert-heading">
+      <div class="level-header">
+        <span class="level-badge level-expert">Level 4 · Expert</span>
+        <h2 id="lvl-expert-heading">Systems &amp; Measurement</h2>
+      </div>
+      <div class="course-grid">
+        <a class="lesson-card" data-lesson-id="e1" href="lessons/expert-01.html">
+          <div class="lesson-card-top"><span>E1 · Lesson 14 of 15</span><span class="status-pill card-complete-badge" hidden>Completed</span></div>
+          <span class="lesson-card-title">Layered Checks: Determinism First</span>
+          <p class="lesson-card-desc">Plain-English guide to all 7 layers — and how to right-size them for your project.</p>
+        </a>
+        <a class="lesson-card" data-lesson-id="e2" href="lessons/expert-02.html">
+          <div class="lesson-card-top"><span>E2 · Lesson 15 of 15</span><span class="status-pill card-complete-badge" hidden>Completed</span></div>
+          <span class="lesson-card-title">Evals, Combining the 3 Skills &amp; Capstone</span>
+          <p class="lesson-card-desc">Test your instructions with mini ablation evals and ship one complete capstone project.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="level-section" aria-labelledby="resources-heading">
+      <h2 id="resources-heading">Reference tools</h2>
+      <div class="resource-grid">
+        <a class="lesson-card" href="templates.html">
+          <span class="lesson-card-title">Prompt Templates Library</span>
+          <p class="lesson-card-desc">Every copy-paste prompt and original skill starter template in one place, each with a Copy button.</p>
+        </a>
+        <a class="lesson-card" href="glossary.html">
+          <span class="lesson-card-title">Plain-Language Glossary</span>
+          <p class="lesson-card-desc">Searchable definitions of every technical word used in the course — no prior CS degree needed.</p>
+        </a>
+        <a class="lesson-card" href="assessment.html">
+          <span class="lesson-card-title">Interactive Self-Assessment</span>
+          <p class="lesson-card-desc">16 scenario questions across all four levels with instant feedback, scoring, and next-lesson links.</p>
+        </a>
+        <a class="lesson-card" href="sources.html">
+          <span class="lesson-card-title">Sources &amp; Verification Notes</span>
+          <p class="lesson-card-desc">Every public X post and GitHub file linked on this site, plus what could not be verified.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Unofficial learning guide</strong> — not affiliated with or endorsed by Lauren Tan (@poteto). All quotes link directly to public primary sources.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="templates.html">Templates</a>
+        <a href="assessment.html">Assessment</a>
+        <a href="sources.html">Sources</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I2: Vocabulary Is Capability — Agent Engineering Course</title>
+  <meta name="description" content="Learn why knowing precise expert words helps you get dramatically better results from coding agents, and how to use the /reframe pattern.">
+  <script>(function(){try{var t=localStorage.getItem('aec-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231a569b'/%3E%3Ctext%20x='32'%20y='42'%20text-anchor='middle'%20font-family='system-ui,sans-serif'%20font-size='30'%20font-weight='800'%20fill='%23ffffff'%3EAE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>Agent Engineering</span>
+      </a>
+      <div class="header-controls">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../glossary.html">Glossary</a></li>
+            <li><a href="../templates.html">Templates</a></li>
+            <li><a href="../assessment.html">Assessment</a></li>
+            <li><a href="../sources.html">Sources</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" data-lesson-id="i2">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a> / Intermediate / I2
+    </nav>
+
+    <div class="lesson-meta">
+      <span class="level-badge level-intermediate">Intermediate</span>
+      <span>Lesson I2 · 6 of 15</span>
+    </div>
+    <h1>Vocabulary Is Capability: Expert Words &amp; <code>/reframe</code></h1>
+
+    <div class="goal-box">
+      <strong>Lesson goal</strong>
+      <p>Replace vague wishes ("make it feel nicer," "there's too much clutter") with precise expert terms — and learn to have the agent teach you the words you are missing.</p>
+    </div>
+
+    <div class="prose">
+      <h2>Words unlock solutions you didn't know how to ask for</h2>
+      <p>Coding agents have absorbed decades of textbooks, design patterns, game design tricks, and systems engineering. When you describe a problem vaguely, the agent gives you an average, vague fix. When you name the exact concept, the agent immediately reaches for a much sharper, battle-tested technique.</p>
+
+      <figure class="quote-card">
+        <blockquote>learn new words. you can only ask for what you can imagine
+
+• coyote time
+• hitstop
+• impact frame
+• perceived latency
+• optimistic UI
+• graceful degradation
+• progressive disclosure
+• information scent
+• liveness
+• deadlock freedom
+• linearizability
+• vacuously true</blockquote>
+        <figcaption>Lauren Tan (@poteto), Dec 2, 2026 — <a href="https://x.com/poteto/status/2128224903812006072">source on X</a></figcaption>
+      </figure>
+
+      <p>Two weeks later she summed up the same lesson even more plainly:</p>
+
+      <figure class="quote-card">
+        <blockquote>know more words/concepts/mental models = you can describe your vision more clearly</blockquote>
+        <figcaption>Lauren Tan (@poteto), Dec 14, 2026 — <a href="https://x.com/poteto/status/2132279889122476512">source on X</a></figcaption>
+      </figure>
+
+      <figure class="quote-card">
+        <blockquote>my point about "knowing more words" was about helping him communicate his vision more clearly. eg it's clearer to say "diegetic ui" than it is to say "i don't like this ui, there's too much stuff on the screen"</blockquote>
+        <figcaption>Lauren Tan (@poteto), Dec 14, 2026 — <a href="https://x.com/poteto/status/2132371862160347289">source on X</a></figcaption>
+      </figure>
+
+      <p>Earlier in the year she compared finding the exact term to casting a spell — quoting both parts of her Oct 13 post: <em>"knowing the right word incantations to get an agent to produce a desired goal almost feels like spellcasting."</em> and <em>"words become the interface between you and the genie"</em> — <a href="https://x.com/poteto/status/2109885001584292091">Oct 13, 2026 on X</a>.</p>
+
+      <h2>Every term from her list, in plain English</h2>
+      <p>You do not need to memorize all of these today. Skim them once so you recognize what kind of precision unlocks better results (and visit the <a href="../glossary.html">Glossary</a> anytime for quick lookups):</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Term</th>
+              <th>Field</th>
+              <th>Plain-English meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="../glossary.html#coyote-time">Coyote time</a></td>
+              <td>Games</td>
+              <td>A tiny grace window (often ~0.1s) after walking off a ledge where pressing Jump still works, making controls feel fair.</td>
+            </tr>
+            <tr>
+              <td><a href="../glossary.html#hitstop">Hitstop</a></td>
+              <td>Games</td>
+              <td>A brief freeze (a few frames) when a hit lands, giving attacks physical weight and punch.</td>
+            </tr>
+            <tr>
+              <td><a href="../glossary.html#impact-frame">Impact frame</a></td>
+              <td>Games / Animation</td>
+              <td>One or two exaggerated high-contrast frames at the exact moment of collision to emphasize force.</td>
+            </tr>
+            <tr>
+              <td><a href="../glossary.html#perceived-latency">Perceived latency</a></td>
+              <td>UI / Web</td>
+              <td>How fast an app <em>feels</em> to a human (spinners, instant feedback, skeleton loaders), even when the backend takes the same time.</td>
+            </tr>
+            <tr>
+              <td><a href="../glossary.html#optimistic-ui">Optimistic UI</a></td>
+              <td>UI / Web</td>
+              <td>Update the screen right away assuming the save succeeds, then quietly roll back with a clear message if the server rejects it.</td>
+            </tr>
+            <tr>
+              <td><a href="../glossary.html#graceful-degradation">Graceful degradation</a></td>
+              <td>Reliability</td>
+              <td>Keep the core tool usable with reduced features when a network call or optional piece fails, instead of crashing completely.</td>
+            </tr>
+            <tr>
+              <td><a href="../glossary.html#progressive-disclosure">Progressive disclosure</a></td>
+              <td>UX Design</td>
+              <td>Show only essential options up front and reveal advanced settings when the user asks, keeping screens calm and uncluttered.</td>
+            </tr>
+            <tr>
+              <td><a href="../glossary.html#information-scent">Information scent</a></td>
+              <td>UX Design</td>
+              <td>Clear button labels, headings, and previews that help users guess correctly what clicking a link will show them.</td>
+            </tr>
+            <tr>
+              <td><a href="../glossary.html#diegetic-ui">Diegetic UI</a></td>
+              <td>Games / UI</td>
+              <td>Info placed right inside the app or game world (like a glowing health meter on a character's suit) instead of cluttered floating menus.</td>
+            </tr>
+            <tr>
+              <td><a href="../glossary.html#liveness">Liveness</a></td>
+              <td>Systems</td>
+              <td>The promise that "something good eventually happens" — a job actually finishes instead of spinning forever.</td>
+            </tr>
+            <tr>
+              <td><a href="../glossary.html#deadlock-freedom">Deadlock freedom</a></td>
+              <td>Systems</td>
+              <td>Proof that two tasks will never get stuck forever waiting for each other to finish first.</td>
+            </tr>
+            <tr>
+              <td><a href="../glossary.html#linearizability">Linearizability</a></td>
+              <td>Distributed systems</td>
+              <td>Everyone sees updates happen in one single, consistent order, as if there were only one copy of the data.</td>
+            </tr>
+            <tr>
+              <td><a href="../glossary.html#vacuously-true">Vacuously true</a></td>
+              <td>Logic / Testing</td>
+              <td>A test that passes only because there was nothing to check (like "0 errors found" because zero files were actually scanned!).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Use <code>/reframe</code> to learn words on the fly</h2>
+      <p>You do not have to guess which words exist. Lauren Tan recommends using her public <code>pstack</code> skill <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md"><code>/reframe</code></a>:</p>
+
+      <figure class="quote-card">
+        <blockquote>try pstack's /reframe to help you learn and use these words!</blockquote>
+        <figcaption>Lauren Tan (@poteto), Dec 2, 2026 — <a href="https://x.com/poteto/status/2128227297828421937">source on X</a></figcaption>
+      </figure>
+
+      <figure class="quote-card">
+        <blockquote>Teach the operator the expert words for what they are building.</blockquote>
+        <figcaption>Verbatim from public pstack <code>/reframe</code> — <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md">GitHub source</a></figcaption>
+      </figure>
+
+      <p>Paraphrasing the rest of <code>/reframe</code>: it asks the agent to look at your real project and plain-English description, give 8–12 ranked expert terms (with plain one-sentence meanings and what each lets you ask for), borrow insights from 2–3 neighboring fields that solved the same shape of problem, point out what you forgot to mention, and rewrite your prompt using the sharper words.</p>
+    </div>
+
+    <div class="worked-example">
+      <span class="worked-example-label">Worked example</span>
+      <h3>Upgrading a vague IT ticket dashboard request</h3>
+      <div class="compare-grid">
+        <div class="compare-box is-weak">
+          <strong>Vague request</strong>
+          <p><em>"My ticket dashboard feels slow and cluttered, and sometimes it breaks weirdly when the API hiccups."</em></p>
+          <p class="muted small">Agent response: shrinks fonts slightly and adds a generic loading spinner.</p>
+        </div>
+        <div class="compare-box is-strong">
+          <strong>Reframed with expert words</strong>
+          <p><em>"Reduce <strong>perceived latency</strong> using <strong>optimistic UI</strong> when closing a ticket (rolling back cleanly on error). Use <strong>progressive disclosure</strong> so each row shows title/status/owner and expands to show full logs on click. Add <strong>graceful degradation</strong> if the Slack webhook fails — still save the ticket locally and show a clear retry badge."</em></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="template-block">
+      <div class="template-header">
+        <span class="template-title">Reframe My Idea with Expert Words (/reframe Style)</span>
+        <button type="button" class="copy-btn" data-copy-target="tpl-i2" aria-label="Copy Reframe My Idea prompt">Copy</button>
+      </div>
+      <pre><code id="tpl-i2">Read my project description and teach me the expert words for what I am building.
+
+My plain-English description:
+[paste what you are trying to build or fix]
+
+Please give me:
+1. 8 to 10 expert terms, ranked by how much each would change what gets built. For each: the term, a one-sentence plain-English meaning, which part of my description it names, and what it lets me ask an agent for.
+2. 2 neighboring fields that already solved this same shape of problem under different names (and what carries over).
+3. Important things I did not mention that I should care about.
+4. A rewritten version of my request using these clearer words.
+
+No fluff or padding. Do not edit code yet.</code></pre>
+      <p class="template-note">Adapted from the public pstack <code>/reframe</code> skill. Works in any agent chat.</p>
+    </div>
+
+    <section class="checklist-card" aria-labelledby="checklist-heading">
+      <div class="checklist-header">
+        <h2 id="checklist-heading">Lesson I2 checklist</h2>
+        <span id="checklist-status" class="muted small">0 of 4 completed</span>
+      </div>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-check-id="i2-1"><span>I can explain why naming an exact concept gets better agent output than vague adjectives.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="i2-2"><span>I ran the Reframe prompt on one real idea or pain point from my own project.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="i2-3"><span>I learned at least three new expert words I can use in future prompts (e.g. optimistic UI, vacuously true, progressive disclosure).</span></label></li>
+        <li><label><input type="checkbox" data-check-id="i2-4"><span>I watched for "vacuously true" checks (a test that passes only because it checked nothing).</span></label></li>
+      </ul>
+      <div class="checklist-footer">
+        <span class="muted small">Saved automatically in this browser.</span>
+        <button type="button" id="toggle-lesson-complete" class="btn-primary" aria-pressed="false">Mark lesson complete</button>
+      </div>
+    </section>
+
+    <section class="exercise-box" aria-labelledby="exercise-heading">
+      <h2 id="exercise-heading">Hands-on exercise</h2>
+      <p>Pick one screen or workflow in your hobby app or IT helper tool that annoys you. Write a sloppy two-sentence complaint about it, then run the <strong>Reframe My Idea</strong> prompt. Pick the top 3 terms the agent teaches you, verify they actually mean what the agent claims, and rewrite your next task prompt using those exact words. Save the best terms in a personal cheat sheet.</p>
+    </section>
+
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="intermediate-01.html">
+        <span class="lesson-nav-dir">Previous</span>
+        <span class="lesson-nav-title">I1: Delusional Prompts + Proof</span>
+      </a>
+      <a class="next-link" href="intermediate-03.html">
+        <span class="lesson-nav-dir">Next</span>
+        <span class="lesson-nav-title">I3: The Three Elemental Skills</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Unofficial learning guide</strong> — not affiliated with or endorsed by Lauren Tan (@poteto). All quotes link directly to public primary sources.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../glossary.html">Glossary</a>
+        <a href="../templates.html">Templates</a>
+        <a href="../assessment.html">Assessment</a>
+        <a href="../sources.html">Sources</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>

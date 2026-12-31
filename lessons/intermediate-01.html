@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I1: Delusional Prompts + Hard Verification — Agent Engineering Course</title>
+  <meta name="description" content="Learn how to aim far higher with your prompts while pairing ambitious goals with hard, empirical proof so agents cannot fake success.">
+  <script>(function(){try{var t=localStorage.getItem('aec-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231a569b'/%3E%3Ctext%20x='32'%20y='42'%20text-anchor='middle'%20font-family='system-ui,sans-serif'%20font-size='30'%20font-weight='800'%20fill='%23ffffff'%3EAE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>Agent Engineering</span>
+      </a>
+      <div class="header-controls">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../glossary.html">Glossary</a></li>
+            <li><a href="../templates.html">Templates</a></li>
+            <li><a href="../assessment.html">Assessment</a></li>
+            <li><a href="../sources.html">Sources</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" data-lesson-id="i1">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a> / Intermediate / I1
+    </nav>
+
+    <div class="lesson-meta">
+      <span class="level-badge level-intermediate">Intermediate</span>
+      <span>Lesson I1 · 5 of 15</span>
+    </div>
+    <h1>Delusional Prompts + Hard Verification</h1>
+
+    <div class="goal-box">
+      <strong>Lesson goal</strong>
+      <p>Learn to stop asking coding agents for timid, tiny tweaks — and instead pair wildly ambitious goals with strict proof checks so the agent either delivers a breakthrough or shows you honestly why it cannot.</p>
+    </div>
+
+    <div class="prose">
+      <h2>Why timid prompts waste what agents are good at</h2>
+      <p>When humans work alone, we naturally lower our ambitions because refactoring half a codebase or testing hundreds of edge cases takes all week. Agents do not get tired of mechanical cleanup — yet if you ask for a tiny 10% improvement, you usually get a tiny 10% improvement.</p>
+      <p>Lauren Tan encourages aiming much higher, as long as you pair the bold ask with real proof:</p>
+
+      <figure class="quote-card">
+        <blockquote>your prompts should feel a little delusional
+
+• make this 100x faster
+• delete half the codebase without breaking anything
+• turn every bug we've ever fixed into a property test
+• find all implicit invariants, formally prove them or find counterexamples</blockquote>
+        <figcaption>Lauren Tan (@poteto), Nov 28, 2026 — <a href="https://x.com/poteto/status/2126754224843473374">source on X</a></figcaption>
+      </figure>
+
+      <p>She echoes the same idea two weeks later:</p>
+
+      <figure class="quote-card">
+        <blockquote>also, delusional goals work!</blockquote>
+        <figcaption>Lauren Tan (@poteto), Dec 9, 2026 — <a href="https://x.com/poteto/status/2130720250438230217">source on X</a></figcaption>
+      </figure>
+
+      <h2>Plain-language guide to the three key testing words</h2>
+      <ul>
+        <li><a href="../glossary.html#invariant"><strong>Invariant:</strong></a> A rule that must <em>always</em> stay true, no matter what the user clicks or types. Example for a budget app: <em>"Total balance always equals income minus expenses."</em></li>
+        <li><a href="../glossary.html#property-based-test"><strong>Property-based test:</strong></a> Instead of writing 3 hand-picked examples, you let the computer generate hundreds of random inputs (weird dates, empty strings, huge numbers, duplicates) and automatically verify your rule holds on every single one.</li>
+        <li><a href="../glossary.html#counterexample"><strong>Counterexample:</strong></a> One concrete input that breaks your rule. Finding a single counterexample immediately proves a claim is wrong — and gives you the exact bug to fix.</li>
+      </ul>
+
+      <h2>Why bold goals require hard verification</h2>
+      <p>Without hard verification, a "delusional" prompt is dangerous: an eager agent might claim it made your app 100x faster by deleting a safety check, or delete half the code by quietly dropping features. Pairing the bold target with a strict check gives the agent a tight fence:</p>
+      <ul>
+        <li><strong>Ambitious goal:</strong> <em>"Cut this parser's code in half"</em> or <em>"Make this search 10x faster."</em></li>
+        <li><strong>Hard proof:</strong> <em>"Prove outputs match byte-for-byte on 100 generated edge-case inputs, measure real before/after timing on the same data, and if any case fails, show me the counterexample."</em></li>
+      </ul>
+
+      <div class="callout">
+        <span class="callout-title">Paraphrase of the playful Dec 12 "rageprompt" post</span>
+        <p>In a playful, blunt post on <a href="https://x.com/poteto/status/2131783153215766591">Dec 12, 2026 on X</a> (we are paraphrasing here to leave out the profanity), Lauren Tan combined the whole philosophy into one high-energy prompt: demand that the agent prove its invariants or hand back a counterexample, turn every messy bug into a permanent property-based test, delete half the codebase without breaking anything, boot the real game to verify empirically instead of just saying "it works," and sprinkle in sharp expert terms for what you want. The humor works because the underlying habit is completely serious: big ambition plus zero tolerance for unverified claims.</p>
+      </div>
+    </div>
+
+    <div class="worked-example">
+      <span class="worked-example-label">Worked example</span>
+      <h3>Simplifying a messy 600-line personal budget CSV parser</h3>
+      <p>Jake built a Python script over six months that parses bank CSVs. It works, but it has bloated to 600 lines of copy-pasted <code>if/else</code> blocks and takes 4 seconds on a 50,000-row export.</p>
+      <div class="compare-grid">
+        <div class="compare-box is-weak">
+          <strong>Timid prompt</strong>
+          <p><em>"Can you clean up a few functions in budget_parser.py and make it a bit faster? Be careful not to break anything."</em></p>
+          <p class="muted small">Result: renames two variables, shaves 0.1 seconds, and leaves the tangled structure untouched.</p>
+        </div>
+        <div class="compare-box is-strong">
+          <strong>Delusional prompt + hard proof</strong>
+          <p><em>"Target: cut budget_parser.py roughly in half AND make it 10x faster on our 50k-row sample file. First, capture exact outputs on our real CSVs and generate 100 random edge-case rows (commas inside quotes, negative refunds, empty notes, UTF-8 characters). After refactoring, prove outputs are identical across all inputs and show before/after timings measured on the same machine. Keep going or report the real bottleneck with numbers."</em></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="template-block">
+      <div class="template-header">
+        <span class="template-title">Delusional Goal + Hard Proof Prompt</span>
+        <button type="button" class="copy-btn" data-copy-target="tpl-i1" aria-label="Copy Delusional Goal plus Hard Proof Prompt">Copy</button>
+      </div>
+      <pre><code id="tpl-i1">Ambitious target: [pick one: make X 10x faster / cut this module's code roughly in half without losing behavior / turn every bug we fixed into a permanent property-based test / find all implicit rules that must always hold].
+
+Hard proof required (be empirical — no shortcuts):
+1. Record the current baseline FIRST (timing, line count, or exact output on real data).
+2. State the invariants (rules that must never break), then test them with real cases plus generated edge cases.
+3. Prove nothing broke — or hand me a concrete counterexample showing where it broke.
+4. Show measured before vs. after numbers from the exact same command.
+
+Do not delete safety checks or drop features to hit the target.</code></pre>
+      <p class="template-note">Safe way to run ambitious experiments: baseline first, proof last, zero fake wins.</p>
+    </div>
+
+    <section class="checklist-card" aria-labelledby="checklist-heading">
+      <div class="checklist-header">
+        <h2 id="checklist-heading">Lesson I1 checklist</h2>
+        <span id="checklist-status" class="muted small">0 of 4 completed</span>
+      </div>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-check-id="i1-1"><span>I can explain invariant, property-based test, and counterexample in plain language.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="i1-2"><span>I understand why ambitious goals must always be paired with baseline numbers and hard proof.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="i1-3"><span>I picked one real target (simplification, speed, or invariant checks) on a project I own.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="i1-4"><span>I checked that the agent kept all real features intact instead of cheating to hit the target.</span></label></li>
+      </ul>
+      <div class="checklist-footer">
+        <span class="muted small">Saved automatically in this browser.</span>
+        <button type="button" id="toggle-lesson-complete" class="btn-primary" aria-pressed="false">Mark lesson complete</button>
+      </div>
+    </section>
+
+    <section class="exercise-box" aria-labelledby="exercise-heading">
+      <h2 id="exercise-heading">Hands-on exercise</h2>
+      <p>Open one messy script or web page you built earlier and work on a git branch or copied folder so you can safely experiment. Run the <strong>Delusional Goal + Hard Proof Prompt</strong> asking the agent to simplify the code by at least 30–50% <em>without changing a single output</em> on real sample data plus 20 generated edge cases. Review the diff and the proof output before deciding whether to keep it.</p>
+    </section>
+
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="beginner-04.html">
+        <span class="lesson-nav-dir">Previous</span>
+        <span class="lesson-nav-title">B4: Empirical Proof</span>
+      </a>
+      <a class="next-link" href="intermediate-02.html">
+        <span class="lesson-nav-dir">Next</span>
+        <span class="lesson-nav-title">I2: Vocabulary Is Capability</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Unofficial learning guide</strong> — not affiliated with or endorsed by Lauren Tan (@poteto). All quotes link directly to public primary sources.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../glossary.html">Glossary</a>
+        <a href="../templates.html">Templates</a>
+        <a href="../assessment.html">Assessment</a>
+        <a href="../sources.html">Sources</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>

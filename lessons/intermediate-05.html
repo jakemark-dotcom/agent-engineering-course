@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I5: Writing Your Own /project-goals — Agent Engineering Course</title>
+  <meta name="description" content="Learn to define measurable success targets for your overall project and its subsystems — with a small browser game worked example and starter template.">
+  <script>(function(){try{var t=localStorage.getItem('aec-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231a569b'/%3E%3Ctext%20x='32'%20y='42'%20text-anchor='middle'%20font-family='system-ui,sans-serif'%20font-size='30'%20font-weight='800'%20fill='%23ffffff'%3EAE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>Agent Engineering</span>
+      </a>
+      <div class="header-controls">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../glossary.html">Glossary</a></li>
+            <li><a href="../templates.html">Templates</a></li>
+            <li><a href="../assessment.html">Assessment</a></li>
+            <li><a href="../sources.html">Sources</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" data-lesson-id="i5">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a> / Intermediate / I5
+    </nav>
+
+    <div class="lesson-meta">
+      <span class="level-badge level-intermediate">Intermediate</span>
+      <span>Lesson I5 · 9 of 15</span>
+    </div>
+    <h1>In Depth: Writing Your Own <code>/project-goals</code></h1>
+
+    <div class="goal-box">
+      <strong>Lesson goal</strong>
+      <p>Define concrete, measurable targets for both your whole project and each major piece ("subsystem") so agents know what "actually succeeding" looks like instead of guessing.</p>
+    </div>
+
+    <div class="prose">
+      <div class="callout callout-warn">
+        <span class="callout-title">Original teaching template — not Lauren Tan's file</span>
+        <p>Lauren Tan's own <code>/project-goals</code> skill file is <strong>not public</strong>. Her public description in the <a href="https://x.com/poteto/status/2137630422595231887">Dec 28, 2026 X post</a> is one question: <em>"how do you measure success of the overall project and its subsystems?"</em> The worked example and starter template below are original teaching material to help you build <strong>your own</strong> version.</p>
+      </div>
+
+      <h2>What it is</h2>
+      <p><code>/design-principles</code> answers <em>"how do we make trade-offs?"</em>. <code>/project-goals</code> answers <em>"how do we keep score?"</em>. It lists the specific outcomes that prove your project works well — paired with how you actually measure each one.</p>
+
+      <h2>Why it matters</h2>
+      <p>Agents love declaring victory early. If your goal says "make the game feel smooth and fun," any agent can write a nice paragraph claiming it succeeded. If your goal says "steady 60 frames per second with 50 meteors on screen, collision hitbox matches the drawn ship within 2px, and game-over restarts in under 100ms," both you and the agent can check pass or fail in seconds.</p>
+
+      <h2>Overall goals vs. subsystem goals</h2>
+      <p>Splitting goals into two levels keeps big projects readable:</p>
+      <ul>
+        <li><strong>Overall project goals:</strong> What the end user cares about most (reliability, load speed, zero crashes, core job completed).</li>
+        <li><strong>Subsystem goals:</strong> Smaller parts of your app (for example: storage, search, UI layout, audio, or game controls). Each subsystem gets 1–3 concrete checks and a quick <em>non-goal</em> so the agent doesn't overbuild things you didn't ask for.</li>
+      </ul>
+      <p>Always include a <strong>How we measure it</strong> column. A goal with no measurement method is just a wish.</p>
+    </div>
+
+    <div class="worked-example">
+      <span class="worked-example-label">Worked example (Meteor Dodge — small HTML5 browser game)</span>
+      <h3>Measurable goals for a weekend arcade game</h3>
+      <p><strong>Overall project goal:</strong> A teammate can open the page, play a responsive 60-second round using arrow keys or touch, lose cleanly, and restart instantly with zero console errors.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Subsystem</th>
+              <th>Target</th>
+              <th>How to measure it (<a href="../glossary.html#empirical">empirical</a>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Rendering loop</td>
+              <td>No visible stutter with 50 active meteors</td>
+              <td>Log frame times in headless Chrome or browser DevTools over 10 seconds of gameplay; 95% of frames &le; 16.7ms.</td>
+            </tr>
+            <tr>
+              <td>Controls / Input</td>
+              <td>Feels fair and responsive</td>
+              <td>Holding left/right moves ship immediately; releasing stops drift; game responds to both Arrow keys and WASD.</td>
+            </tr>
+            <tr>
+              <td>Collision &amp; State</td>
+              <td>No phantom hits or frozen restarts</td>
+              <td>Hitting Restart resets score=0, timer=0, and meteor count=0 every time across 5 consecutive restarts.</td>
+            </tr>
+            <tr>
+              <td>Audio</td>
+              <td>Works even when browser blocks sound</td>
+              <td>Muted-by-default toggle; throwing an audio error never pauses or crashes gameplay (<a href="../glossary.html#graceful-degradation">graceful degradation</a>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small"><strong>Explicit non-goal for v1:</strong> No online leaderboard, accounts, or multiplayer. That single line stops agents from inventing a database!</p>
+    </div>
+
+    <div class="template-block">
+      <div class="template-header">
+        <span class="template-title">Starter Template: Your Own /project-goals File</span>
+        <button type="button" class="copy-btn" data-copy-target="tpl-i5-file" aria-label="Copy starter /project-goals template">Copy</button>
+      </div>
+      <pre><code id="tpl-i5-file">---
+name: project-goals
+description: How we measure success for [Project Name] overall and for each subsystem. Check before starting features or declaring a task done.
+---
+
+# Project Goals for [Project Name]
+
+## Overall Success
+- User outcome: [One plain sentence describing what a real user achieves.]
+- Hard bar: [e.g., zero console/runtime errors, works offline, passes verification loop.]
+- Non-goals (out of scope for now): [2–3 things we deliberately will NOT build.]
+
+## Subsystem Goals
+
+| Subsystem | Measurable Target | How We Verify It Empirically |
+| --- | --- | --- |
+| [Subsystem 1, e.g. Storage] | [Concrete target] | [Exact script, test, or user action] |
+| [Subsystem 2, e.g. Search] | [Concrete target] | [Exact script, test, or user action] |
+| [Subsystem 3, e.g. UI] | [Concrete target] | [Exact script, test, or user action] |
+
+## Rule
+If a target cannot be measured yet, note it as "unmeasured — needs check" rather than claiming it passes.</code></pre>
+      <p class="template-note">Original course starter template (NOT Lauren Tan's unpublished file). Update it as subsystems grow or priorities change.</p>
+    </div>
+
+    <div class="template-block">
+      <div class="template-header">
+        <span class="template-title">Prompt: Turn Vague Wishes into Measurable Subsystem Goals</span>
+        <button type="button" class="copy-btn" data-copy-target="tpl-i5-prompt" aria-label="Copy Turn Vague Wishes into Measurable Goals prompt">Copy</button>
+      </div>
+      <pre><code id="tpl-i5-prompt">Here are my rough wishes for [Project Name]:
+[paste 3–5 rough wishes like "fast search", "easy to use", "reliable saves"]
+
+Turn them into a compact /project-goals table:
+1. Split into 1–2 overall goals and 3–5 subsystems.
+2. Convert every vague adjective ("fast", "clean", "reliable") into a concrete target we can actually test.
+3. For each target, name the exact empirical check (command, test, or browser action) that proves pass or fail.
+4. List 2–3 non-goals to stop scope creep.
+
+Do not invent fancy metrics we have no way to run.</code></pre>
+      <p class="template-note">Fast way to create your first measurable goals table without over-engineering.</p>
+    </div>
+
+    <section class="checklist-card" aria-labelledby="checklist-heading">
+      <div class="checklist-header">
+        <h2 id="checklist-heading">Lesson I5 checklist</h2>
+        <span id="checklist-status" class="muted small">0 of 4 completed</span>
+      </div>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-check-id="i5-1"><span>Every goal in my file has a real measurement method — no unmeasurable adjectives left.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="i5-2"><span>I separated overall project goals from subsystem goals.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="i5-3"><span>I wrote down at least 2 explicit non-goals to keep agents from overbuilding.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="i5-4"><span>I actually ran at least one measurement check from my table and recorded the real number.</span></label></li>
+      </ul>
+      <div class="checklist-footer">
+        <span class="muted small">Saved automatically in this browser.</span>
+        <button type="button" id="toggle-lesson-complete" class="btn-primary" aria-pressed="false">Mark lesson complete</button>
+      </div>
+    </section>
+
+    <section class="exercise-box" aria-labelledby="exercise-heading">
+      <h2 id="exercise-heading">Hands-on exercise</h2>
+      <p>Pick your practice project and fill in the <code>/project-goals</code> Starter Template with one overall goal, three subsystem goals, and two non-goals. Then ask your coding agent to evaluate the <em>current</em> state of the project strictly against your table — marking each row PASS, FAIL, or UNMEASURED with real evidence.</p>
+    </section>
+
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="intermediate-04.html">
+        <span class="lesson-nav-dir">Previous</span>
+        <span class="lesson-nav-title">I4: /design-principles</span>
+      </a>
+      <a class="next-link" href="intermediate-06.html">
+        <span class="lesson-nav-dir">Next</span>
+        <span class="lesson-nav-title">I6: /empirical-research</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Unofficial learning guide</strong> — not affiliated with or endorsed by Lauren Tan (@poteto). All quotes link directly to public primary sources.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../glossary.html">Glossary</a>
+        <a href="../templates.html">Templates</a>
+        <a href="../assessment.html">Assessment</a>
+        <a href="../sources.html">Sources</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>

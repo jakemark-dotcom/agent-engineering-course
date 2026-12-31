@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B3: Verification Is the Entrypoint — Agent Engineering Course</title>
+  <meta name="description" content="Give your coding agent hands and eyes to run, click, and test your real app and produce proof artifacts you can review in seconds.">
+  <script>(function(){try{var t=localStorage.getItem('aec-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231a569b'/%3E%3Ctext%20x='32'%20y='42'%20text-anchor='middle'%20font-family='system-ui,sans-serif'%20font-size='30'%20font-weight='800'%20fill='%23ffffff'%3EAE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>Agent Engineering</span>
+      </a>
+      <div class="header-controls">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../glossary.html">Glossary</a></li>
+            <li><a href="../templates.html">Templates</a></li>
+            <li><a href="../assessment.html">Assessment</a></li>
+            <li><a href="../sources.html">Sources</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" data-lesson-id="b3">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a> / Beginner / B3
+    </nav>
+
+    <div class="lesson-meta">
+      <span class="level-badge level-beginner">Beginner</span>
+      <span>Lesson B3 · 3 of 15</span>
+    </div>
+    <h1>Verification Is the Entrypoint: Give Agents Hands and Eyes</h1>
+
+    <div class="goal-box">
+      <strong>Lesson goal</strong>
+      <p>Stop being the human copy-paste tester for your agent. Set up a repeatable loop where the agent runs your real app, interacts with it like a user, and hands you proof you can review quickly.</p>
+    </div>
+
+    <div class="prose">
+      <h2>Close the loop before you add anything else</h2>
+      <p>If an agent cannot run the thing it just built, it is coding blindfolded. You end up doing all the testing yourself: launching the app, clicking buttons, spotting the broken layout, pasting the error back into chat, and repeating. Giving the agent "hands and eyes" — a command to launch the app, drive it, and capture the result — lets the agent spot and fix its own bugs before it even taps you on the shoulder.</p>
+
+      <figure class="quote-card">
+        <blockquote>this is the entrypoint into your most basic agentic loop: verification. it means giving your agent the ability to verify its own work, most commonly by actually running and interacting with it like a real user would. whether your interface is a cli/api/ui/whatever, you want to start here so that your agents can close the loop.</blockquote>
+        <figcaption>Lauren Tan (@poteto), Oct 12, 2026 — <a href="https://x.com/poteto/status/2109436202554372476">source on X</a></figcaption>
+      </figure>
+
+      <h2>What makes good proof?</h2>
+      <p>In the same post, Lauren Tan describes an <a href="../glossary.html#artifact"><strong>artifact</strong></a> (a saved piece of output such as a screenshot, video, log file, or test transcript) that does three jobs at once:</p>
+
+      <figure class="quote-card">
+        <blockquote>the point is to give yourself confidence in the agents' work by them producing some kind of artifact that proves that 1) that the work is correct, 2) that it matches what you intended, and 3) is easier to review than reading the whole PR. most commonly this would be a video and/or screenshots for UI work.</blockquote>
+        <figcaption>Lauren Tan (@poteto), Oct 12, 2026 — <a href="https://x.com/poteto/status/2109436202554372476">source on X</a></figcaption>
+      </figure>
+
+      <p>Notice point #3: <strong>easier to review than reading every line of code.</strong> That matters enormously if you are a hobbyist builder or on an IT team — you might not be able to spot a subtle bug in 400 lines of JavaScript, but you can immediately look at a screenshot, a short clip, or a clear terminal printout and verify whether the feature behaves the way you wanted.</p>
+
+      <h2>What "hands and eyes" look like by project type</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Project type</th>
+              <th>How the agent drives it</th>
+              <th>Proof artifact it hands you</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Web app / UI page</td>
+              <td>Starts a local server, opens a headless browser, clicks real buttons, reloads</td>
+              <td>Before/after screenshots, zero browser console errors</td>
+            </tr>
+            <tr>
+              <td>CLI script (Python / Bash / PowerShell)</td>
+              <td>Runs the real command against sample input files in a temp folder</td>
+              <td>Actual command, exit code, stdout/stderr, and generated output diff</td>
+            </tr>
+            <tr>
+              <td>API / webhook service</td>
+              <td>Starts the service on a test port and sends real HTTP requests (<code>curl</code> or script)</td>
+              <td>Request + HTTP status + actual JSON response body</td>
+            </tr>
+            <tr>
+              <td>Small browser game</td>
+              <td>Boots the game, simulates key presses, triggers win/loss state</td>
+              <td>Frame screenshots of start, gameplay, score update, and game-over screen</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>In her public <code>pstack</code> repo, <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md"><code>/create-verification-skill</code></a> turns this into a saved recipe with six clear parts (paraphrased): how to launch cleanly, a quick health check ("doctor"), how to drive real user controls, what evidence to save, how to clean up processes you started without deleting the proof, and a small map of your app's key features.</p>
+
+      <p>Testing a user flow from start to finish like this is called an <a href="../glossary.html#end-to-end-test"><strong>end-to-end test</strong></a>.</p>
+
+      <div class="callout callout-warn">
+        <span class="callout-title">Keep your expectations honest</span>
+        <p>Lauren Tan explicitly notes two limits of verification:</p>
+        <p><em>"some caveats are that not all domains can be verified easily yet, and that verification is just approximation and can still be wrong."</em> — <a href="https://x.com/poteto/status/2109436202554372476">Oct 12, 2026 on X</a></p>
+        <p>Automated checks are a strong safety net, not magic. Always look at the proof artifact yourself — especially for visual polish, safety, and weird edge cases.</p>
+      </div>
+    </div>
+
+    <div class="worked-example">
+      <span class="worked-example-label">Worked example</span>
+      <h3>Verifying a personal to-do web app</h3>
+      <p>Jake built a tiny static to-do list that saves tasks in the browser. He wants the agent to prove that adding a task, marking it done, and reloading the page actually keeps the task saved.</p>
+      <ul>
+        <li><strong>Launch:</strong> Start <code>python3 -m http.server</code> on a free local port serving the app folder.</li>
+        <li><strong>Drive:</strong> Open the URL in a headless browser, type <code>"Renew SSL cert"</code>, click <strong>Add</strong>, check the checkbox, then reload the page.</li>
+        <li><strong>Evidence:</strong> Confirm zero console errors, confirm <code>"Renew SSL cert"</code> is still visible and checked after reload, and save a screenshot of the reloaded page.</li>
+        <li><strong>Cleanup:</strong> Stop the local server process started for the test — while keeping the screenshot so Jake can glance at it.</li>
+      </ul>
+      <p>This exact pattern takes 10 seconds to run and gives far more confidence than reading an agent say <em>"LocalStorage persistence has been implemented."</em></p>
+    </div>
+
+    <div class="template-block">
+      <div class="template-header">
+        <span class="template-title">Build a Verification Loop Prompt</span>
+        <button type="button" class="copy-btn" data-copy-target="tpl-b3" aria-label="Copy Build a Verification Loop Prompt">Copy</button>
+      </div>
+      <pre><code id="tpl-b3">Create a repeatable way for you (and future agents) to verify this project the way a real user uses it.
+
+First, inspect the repo and report:
+- Surface: what does a user actually touch (web UI, CLI, API, game)?
+- Launch: the exact command to start it cleanly from scratch (and how to stop it).
+- Drive: the simplest way to interact with it like a user (headless browser, curl, sample CLI run).
+- Evidence: what artifact will prove it worked (screenshots, output file, HTTP response, zero console errors).
+
+Then run the verification loop end-to-end once on our main feature, show me the proof artifact (do not delete it during cleanup), and stop any background server you started.</code></pre>
+      <p class="template-note">Inspired by the Oct 12 verification post and the structure of <code>/create-verification-skill</code> in public pstack.</p>
+    </div>
+
+    <section class="checklist-card" aria-labelledby="checklist-heading">
+      <div class="checklist-header">
+        <h2 id="checklist-heading">Lesson B3 checklist</h2>
+        <span id="checklist-status" class="muted small">0 of 4 completed</span>
+      </div>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-check-id="b3-1"><span>I can explain why verification is the entrypoint to using agents more autonomously.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="b3-2"><span>I named the user surface, launch command, drive method, and proof artifact for my project.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="b3-3"><span>My agent drove the real app (not just read the code) and kept the proof artifact after cleanup.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="b3-4"><span>I actually inspected the artifact myself (knowing verification is an approximation).</span></label></li>
+      </ul>
+      <div class="checklist-footer">
+        <span class="muted small">Saved automatically in this browser.</span>
+        <button type="button" id="toggle-lesson-complete" class="btn-primary" aria-pressed="false">Mark lesson complete</button>
+      </div>
+    </section>
+
+    <section class="exercise-box" aria-labelledby="exercise-heading">
+      <h2 id="exercise-heading">Hands-on exercise</h2>
+      <p>Run the <strong>Build a Verification Loop Prompt</strong> on your practice project. If it is a web page, have the agent serve it locally, load it in a headless browser, perform one real action, check for zero JavaScript errors, and save a screenshot. If it is a CLI script, have it run against two realistic sample inputs (one normal, one edge case) and show the actual output. Make sure the background server is stopped afterward while the proof remains.</p>
+    </section>
+
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="beginner-02.html">
+        <span class="lesson-nav-dir">Previous</span>
+        <span class="lesson-nav-title">B2: Align Intent First</span>
+      </a>
+      <a class="next-link" href="beginner-04.html">
+        <span class="lesson-nav-dir">Next</span>
+        <span class="lesson-nav-title">B4: Empirical Proof</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Unofficial learning guide</strong> — not affiliated with or endorsed by Lauren Tan (@poteto). All quotes link directly to public primary sources.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../glossary.html">Glossary</a>
+        <a href="../templates.html">Templates</a>
+        <a href="../assessment.html">Assessment</a>
+        <a href="../sources.html">Sources</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>

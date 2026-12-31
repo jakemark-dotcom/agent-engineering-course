@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I4: Writing Your Own /design-principles — Agent Engineering Course</title>
+  <meta name="description" content="Learn to write your own durable /design-principles skill to guide real trade-offs — with a PocketTasks worked example, starter template, and exercises.">
+  <script>(function(){try{var t=localStorage.getItem('aec-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231a569b'/%3E%3Ctext%20x='32'%20y='42'%20text-anchor='middle'%20font-family='system-ui,sans-serif'%20font-size='30'%20font-weight='800'%20fill='%23ffffff'%3EAE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>Agent Engineering</span>
+      </a>
+      <div class="header-controls">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../glossary.html">Glossary</a></li>
+            <li><a href="../templates.html">Templates</a></li>
+            <li><a href="../assessment.html">Assessment</a></li>
+            <li><a href="../sources.html">Sources</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" data-lesson-id="i4">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a> / Intermediate / I4
+    </nav>
+
+    <div class="lesson-meta">
+      <span class="level-badge level-intermediate">Intermediate</span>
+      <span>Lesson I4 · 8 of 15</span>
+    </div>
+    <h1>In Depth: Writing Your Own <code>/design-principles</code></h1>
+
+    <div class="goal-box">
+      <strong>Lesson goal</strong>
+      <p>Write a short, sharp <code>/design-principles</code> file of your own that captures genuine trade-offs and judgment calls — without turning it into a bloated style guide.</p>
+    </div>
+
+    <div class="prose">
+      <div class="callout callout-warn">
+        <span class="callout-title">Original teaching template — not Lauren Tan's file</span>
+        <p>Lauren Tan's own <code>/design-principles</code> skill file is <strong>not public</strong>. Her public description in the <a href="https://x.com/poteto/status/2137630422595231887">Dec 28, 2026 X post</a> is one line: <em>"durable principles that you use to make decisions"</em>. The worked example and starter template below are original teaching material designed to help you write <strong>your own</strong> version.</p>
+      </div>
+
+      <h2>What it is</h2>
+      <p>A <code>/design-principles</code> skill is a tiny list (usually 5–10 items) of durable beliefs that break ties when two valid options exist. Think of them as the tie-breakers you would tell a trusted teammate so they stop asking you the exact same preference question every afternoon.</p>
+
+      <h2>Why it matters</h2>
+      <p>Without written principles, agents default to the internet's average answer — which often means adding extra packages, cloud logins, flashy pop-ups, or complicated folders that you never wanted. Clear principles also let you say "no" quickly and consistently.</p>
+
+      <h2>What belongs in <code>/design-principles</code> (and what does NOT)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Put it here (durable judgment call)</th>
+              <th>Do NOT put it here (enforce in code instead)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>"Local-first: the app must work offline without an account or server."</td>
+              <td>"Always use 2 spaces for indentation." (Use a formatter!)</td>
+            </tr>
+            <tr>
+              <td>"Favor boring, built-in browser or language features over new dependencies."</td>
+              <td>"Do not leave unused variables." (Use a <a href="../glossary.html#lint">lint</a> rule!)</td>
+            </tr>
+            <tr>
+              <td>"Never silently lose user data: prefer undo or explicit errors over auto-deleting."</td>
+              <td>"All task IDs must be strings." (Use a <a href="../glossary.html#type">type</a> or check!)</td>
+            </tr>
+            <tr>
+              <td>"Calm UI: hide advanced options behind progressive disclosure."</td>
+              <td>"Remember to run tests before finishing." (Run them in a script / verification loop!)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>A good principle has a "flip side"</h2>
+      <p>A quick test for whether a line is genuinely useful: <strong>could a reasonable builder choose the opposite?</strong> "Write clean, bug-free code" fails that test — nobody chooses "dirty, buggy code." "Favor zero dependencies over convenience packages" passes, because plenty of good teams choose the opposite!</p>
+    </div>
+
+    <div class="worked-example">
+      <span class="worked-example-label">Worked example (PocketTasks — small to-do app)</span>
+      <h3>Five durable principles for a hobby local-first to-do app</h3>
+      <p>Imagine Jake is building <strong>PocketTasks</strong>, a personal static to-do app he keeps open in a browser tab alongside his IT ticket queue:</p>
+      <ol>
+        <li><strong>Local-first, zero login:</strong> All tasks stay in the browser with a one-click JSON export/import. Trade-off accepted: no automatic phone sync in v1.</li>
+        <li><strong>Zero data loss over cleverness:</strong> Deleting a task offers a 5-second Undo bar; corrupted storage is backed up before reset, never wiped silently. Trade-off accepted: slightly more careful storage code.</li>
+        <li><strong>Instant keyboard flow:</strong> Common actions (add task, mark done, search) must work with keyboard only and zero modal dialogs. Trade-off accepted: fewer fancy click menus.</li>
+        <li><strong>Calm visual hierarchy:</strong> Show task title, due badge, and checkbox by default; keep notes and tags behind <a href="../glossary.html#progressive-disclosure">progressive disclosure</a>. Trade-off accepted: one extra click to edit details.</li>
+        <li><strong>Built-in web tech before dependencies:</strong> Reach for plain HTML, CSS, and JS first. Add a third-party library only after <a href="../glossary.html#empirical">empirical</a> proof that built-in code cannot meet a goal.</li>
+      </ol>
+      <p class="muted small">Notice how each rule immediately settles dozens of real design questions an agent would otherwise guess at.</p>
+    </div>
+
+    <div class="template-block">
+      <div class="template-header">
+        <span class="template-title">Starter Template: Your Own /design-principles File</span>
+        <button type="button" class="copy-btn" data-copy-target="tpl-i4-file" aria-label="Copy starter /design-principles template">Copy</button>
+      </div>
+      <pre><code id="tpl-i4-file">---
+name: design-principles
+description: Durable tie-breakers for making judgment calls on [Project Name]. Read before proposing architecture, UI, or dependency changes.
+---
+
+# Design Principles for [Project Name]
+
+Use these principles ONLY when two valid approaches exist. Mechanical rules belong in types, lints, or tests — not here.
+
+1. **[Short name]:** [Clear stance in one sentence.]
+   - Trade-off we accept: [What we give up on purpose.]
+   - Tie-breaker test: [How to tell if a proposal follows or violates this.]
+
+2. **[Short name]:** [Clear stance in one sentence.]
+   - Trade-off we accept: [What we give up on purpose.]
+   - Tie-breaker test: [How to tell if a proposal follows or violates this.]
+
+3. **[Short name]:** [Clear stance in one sentence.]
+   - Trade-off we accept: [What we give up on purpose.]
+   - Tie-breaker test: [How to tell if a proposal follows or violates this.]
+
+## When a decision feels unclear
+Ask the user instead of inventing a new principle. Record a new principle only after the same trade-off comes up more than once.</code></pre>
+      <p class="template-note">Original course starter template (NOT Lauren Tan's unpublished file). Save inside your project's skills folder (or as a short <code>docs/design-principles.md</code>) and keep it to ~5–8 real principles.</p>
+    </div>
+
+    <div class="template-block">
+      <div class="template-header">
+        <span class="template-title">Prompt: Extract a Durable Principle from a Real Decision</span>
+        <button type="button" class="copy-btn" data-copy-target="tpl-i4-prompt" aria-label="Copy Extract a Durable Principle prompt">Copy</button>
+      </div>
+      <pre><code id="tpl-i4-prompt">I just made this choice in my project: [describe the choice you made and what you rejected].
+
+Help me turn it into a reusable entry for my own /design-principles file:
+1. First check: could this be enforced by a type, lint rule, or automated test instead? If yes, recommend that and stop.
+2. If it is genuinely a judgment call, draft a crisp 2-line principle naming the stance, the trade-off accepted, and a tie-breaker test.
+3. Verify it passes the "flip side" test (a reasonable team could choose the opposite).</code></pre>
+      <p class="template-note">Prevents filler advice from sneaking into your principles file.</p>
+    </div>
+
+    <section class="checklist-card" aria-labelledby="checklist-heading">
+      <div class="checklist-header">
+        <h2 id="checklist-heading">Lesson I4 checklist</h2>
+        <span id="checklist-status" class="muted small">0 of 4 completed</span>
+      </div>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-check-id="i4-1"><span>Every principle in my draft passes the "flip side" test (not a vague truism).</span></label></li>
+        <li><label><input type="checkbox" data-check-id="i4-2"><span>I removed any formatting or syntax rules that belong in a linter, type, or test.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="i4-3"><span>Each principle names the trade-off I knowingly accept.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="i4-4"><span>I kept my first version short (3 to 7 real principles).</span></label></li>
+      </ul>
+      <div class="checklist-footer">
+        <span class="muted small">Saved automatically in this browser.</span>
+        <button type="button" id="toggle-lesson-complete" class="btn-primary" aria-pressed="false">Mark lesson complete</button>
+      </div>
+    </section>
+
+    <section class="exercise-box" aria-labelledby="exercise-heading">
+      <h2 id="exercise-heading">Hands-on exercise</h2>
+      <p>Copy the Starter Template above into your practice project (as a skill file or short markdown doc). Fill in just <strong>3–5 principles</strong> based on real choices you care about. Then test it: ask your agent to propose adding a brand-new feature (like cloud sync or dark themes) and tell it to read your principles first. Check whether it respected your trade-offs without needing you to repeat yourself.</p>
+    </section>
+
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="intermediate-03.html">
+        <span class="lesson-nav-dir">Previous</span>
+        <span class="lesson-nav-title">I3: The Three Elemental Skills</span>
+      </a>
+      <a class="next-link" href="intermediate-05.html">
+        <span class="lesson-nav-dir">Next</span>
+        <span class="lesson-nav-title">I5: /project-goals</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Unofficial learning guide</strong> — not affiliated with or endorsed by Lauren Tan (@poteto). All quotes link directly to public primary sources.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../glossary.html">Glossary</a>
+        <a href="../templates.html">Templates</a>
+        <a href="../assessment.html">Assessment</a>
+        <a href="../sources.html">Sources</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>

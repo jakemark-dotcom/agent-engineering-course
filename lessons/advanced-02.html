@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A2: Growing Constraints: The /correct Ladder — Agent Engineering Course</title>
+  <meta name="description" content="Turn mistakes agents repeat into permanent guardrails using the /correct ladder: architecture, types, lints naming the fix, tests, and docs last.">
+  <script>(function(){try{var t=localStorage.getItem('aec-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231a569b'/%3E%3Ctext%20x='32'%20y='42'%20text-anchor='middle'%20font-family='system-ui,sans-serif'%20font-size='30'%20font-weight='800'%20fill='%23ffffff'%3EAE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>Agent Engineering</span>
+      </a>
+      <div class="header-controls">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../glossary.html">Glossary</a></li>
+            <li><a href="../templates.html">Templates</a></li>
+            <li><a href="../assessment.html">Assessment</a></li>
+            <li><a href="../sources.html">Sources</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" data-lesson-id="a2">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a> / Advanced / A2
+    </nav>
+
+    <div class="lesson-meta">
+      <span class="level-badge level-advanced">Advanced</span>
+      <span>Lesson A2 · 12 of 15</span>
+    </div>
+    <h1>Growing Constraints from Failures: The <code>/correct</code> Ladder</h1>
+
+    <div class="goal-box">
+      <strong>Lesson goal</strong>
+      <p>Replace guesswork and upfront rule bloating with a calm feedback loop: wait until a mistake actually happens twice, then climb the ladder to make it impossible or automatically caught.</p>
+    </div>
+
+    <div class="prose">
+      <h2>How real constraints grow</h2>
+      <p>Remember Lesson B1: you do not need to guess 50 rules on day one. Instead, let real failures tell you which guardrails actually earn their keep. Lauren Tan describes doing exactly this over months of agent sessions:</p>
+
+      <figure class="quote-card">
+        <blockquote>every time i found an issue in the code i asked bot to make a lint rule against it
+used TLA+ heavily to find bugs in the game's various state machines</blockquote>
+        <figcaption>Lauren Tan (@poteto), Nov 1, 2026 — <a href="https://x.com/poteto/status/2117043478140276847">source on X</a></figcaption>
+      </figure>
+
+      <figure class="quote-card">
+        <blockquote>perhaps one of the most durable parts of pstack are its engineering principles: very concise skills (~10-20 loc) that distill down good practices into its core.
+many of these principles were extracted from my sessions correcting agents since the start of this year.</blockquote>
+        <figcaption>Lauren Tan (@poteto), Oct 14, 2026 — <a href="https://x.com/poteto/status/2110496830429839869">source on X</a></figcaption>
+      </figure>
+
+      <figure class="quote-card">
+        <blockquote>we've invested in making our code friendly for agents, by making the easy thing the right thing.
+we aim to learn from each occurrence and improve our workflows so our bots don't make the same mistake twice.</blockquote>
+        <figcaption>Lauren Tan (@poteto), Oct 27, 2026 — <a href="https://x.com/poteto/status/2115133011352240581">source on X</a></figcaption>
+      </figure>
+
+      <h2>The <code>/correct</code> ladder</h2>
+      <p>In her public <code>pstack</code> plugin, the <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md"><code>/correct</code></a> skill formalizes this into a crystal-clear sequence:</p>
+
+      <figure class="quote-card">
+        <blockquote>Find the mistakes agents keep repeating in this repo and make each one impossible. Try architecture first, then types, then a lint whose error names the fix, then a test, and write docs last. Prove each check fails on a real past mistake.</blockquote>
+        <figcaption>Verbatim from public pstack <code>/correct</code> — <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md">GitHub source</a></figcaption>
+      </figure>
+
+      <p>And notice two sharp rules inside <code>/correct</code>:</p>
+      <figure class="quote-card">
+        <blockquote>A class counts once it has happened twice.</blockquote>
+        <figcaption>Verbatim from public pstack <code>/correct</code> — <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md">GitHub source</a></figcaption>
+      </figure>
+      <figure class="quote-card">
+        <blockquote>When the operator corrects you, fix the mistake and add the rule. If the rule was already there and nothing enforces it, that's a repeat, so fix it at the highest level in the same change.</blockquote>
+        <figcaption>Verbatim from public pstack <code>/correct</code> — <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md">GitHub source</a></figcaption>
+      </figure>
+
+      <ol>
+        <li><strong>Architecture first:</strong> One owner for each piece of data, one supported helper for each job, delete old/broken patterns so an agent cannot copy them.</li>
+        <li><strong>Types next (<a href="../glossary.html#illegal-states-unrepresentable">illegal states unrepresentable</a>):</strong> Shape your data definitions so contradictory states literally cannot be written (for example, a task cannot be marked <code>"done"</code> without a completion timestamp). If bad code still compiles, add a <a href="../glossary.html#lint">lint</a> check whose error message <strong>names the exact fix</strong>.</li>
+        <li><strong>Behavior test third:</strong> Write a test checking real behavior — and make sure the test <em>actually fails</em> when the bug is present!</li>
+        <li><strong>Docs or agent rules last:</strong> Only for genuine judgment calls nothing above can enforce.</li>
+      </ol>
+
+      <p>The companion principle <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-encode-lessons-in-structure/SKILL.md"><em>Encode Lessons in Structure</em></a> puts it just as tightly:</p>
+      <figure class="quote-card">
+        <blockquote>Apply when you catch yourself writing the same instruction a second time, or notice a recurring correction. Encode the rule as a lint, metadata flag, runtime check, or script instead of more text.</blockquote>
+        <figcaption>Verbatim from public pstack <code>principle-encode-lessons-in-structure</code> — <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-encode-lessons-in-structure/SKILL.md">GitHub source</a></figcaption>
+      </figure>
+
+      <h2>Why "prove the check fails on a real past mistake" matters</h2>
+      <p>It is shockingly easy for an agent to write a lint rule or test that accidentally matches <em>nothing</em> (<a href="../glossary.html#vacuously-true">vacuously true</a>). Running the new check against the real old buggy code and watching it fail red proves the safety net actually catches the problem.</p>
+    </div>
+
+    <div class="worked-example">
+      <span class="worked-example-label">Worked example</span>
+      <h3>Stopping two classic repeat mistakes</h3>
+      <p><strong>Example A — Invalid task states (Type level):</strong> In a to-do app, agents kept creating tasks with <code>status: "done"</code> and <code>completedAt: null</code>, crashing the stats screen. Instead of writing a rule saying "remember to set completedAt," reshape the data type so a task is strictly either <code>{ status: "open" }</code> OR <code>{ status: "done", completedAt: Date }</code>. The invalid state is now unrepresentable — it cannot even compile!</p>
+      <p><strong>Example B — Unsanitized CSV exports (Architecture + Lint level):</strong> In an IT ticket export script, values starting with <code>=</code> or <code>+</code> can trigger spreadsheet formulas. Agents kept calling raw <code>csv.writer</code> directly. Climbing the ladder: create one shared <code>write_safe_csv()</code> helper, add a lint check blocking direct <code>csv.writer</code> outside that helper with an error message saying <em>"Use write_safe_csv() from export_utils.py"</em>, and prove the check fails on the old file.</p>
+    </div>
+
+    <div class="template-block">
+      <div class="template-header">
+        <span class="template-title">Run the /correct Ladder on a Repeat Mistake</span>
+        <button type="button" class="copy-btn" data-copy-target="tpl-a2" aria-label="Copy Run the correct Ladder prompt">Copy</button>
+      </div>
+      <pre><code id="tpl-a2">We keep hitting repeat mistakes in this repo. Run a /correct pass.
+
+First, inspect recent fixes, git history, review notes, and workaround comments. Group repeat mistakes into classes (a class counts once it has happened twice).
+
+For the top 1–3 classes, climb the ladder and pick the HIGHEST level that stays simple:
+1. Architecture: eliminate the bad path / keep one single source of truth / delete old ways agents copy.
+2. Types (make illegal states unrepresentable) OR a lint/CI check whose error message names the exact replacement to use.
+3. Behavior test (must fail when behavior breaks, not break on harmless internal rewrites).
+4. Docs or agent rule (LAST resort, only for judgment calls nothing above can enforce).
+
+For each new check you add:
+- Prove it actually fails on a real past mistake before passing on the fixed code.
+- Report each mistake class, evidence, which rung you picked, and why a higher rung did not work.</code></pre>
+      <p class="template-note">Based on the public pstack <code>/correct</code> skill. Keep your error messages actionable — name the fix!</p>
+    </div>
+
+    <section class="checklist-card" aria-labelledby="checklist-heading">
+      <div class="checklist-header">
+        <h2 id="checklist-heading">Lesson A2 checklist</h2>
+        <span id="checklist-status" class="muted small">0 of 4 completed</span>
+      </div>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-check-id="a2-1"><span>I know the 4 rungs of the <code>/correct</code> ladder in order.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="a2-2"><span>I understand the "happened twice" filter so I don't invent premature checks for one-off flukes.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="a2-3"><span>I can explain "making illegal states unrepresentable" using a plain example (like open vs. done tasks).</span></label></li>
+        <li><label><input type="checkbox" data-check-id="a2-4"><span>I proved my new check actually fails on a real past bad example before trusting it.</span></label></li>
+      </ul>
+      <div class="checklist-footer">
+        <span class="muted small">Saved automatically in this browser.</span>
+        <button type="button" id="toggle-lesson-complete" class="btn-primary" aria-pressed="false">Mark lesson complete</button>
+      </div>
+    </section>
+
+    <section class="exercise-box" aria-labelledby="exercise-heading">
+      <h2 id="exercise-heading">Hands-on exercise</h2>
+      <p>Check your practice project's git log or notes for one mistake that happened at least twice (or simulate one by copying an old bug). Run the <strong>Run the /correct Ladder</strong> prompt. Make sure any lint or check message literally names the function, file, or pattern the next agent should use instead — and watch it fail red on the old buggy version.</p>
+    </section>
+
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="advanced-01.html">
+        <span class="lesson-nav-dir">Previous</span>
+        <span class="lesson-nav-title">A1: Inverse Pyramid &amp; Shift Left</span>
+      </a>
+      <a class="next-link" href="advanced-03.html">
+        <span class="lesson-nav-dir">Next</span>
+        <span class="lesson-nav-title">A3: No Comments &amp; No Prose</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Unofficial learning guide</strong> — not affiliated with or endorsed by Lauren Tan (@poteto). All quotes link directly to public primary sources.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../glossary.html">Glossary</a>
+        <a href="../templates.html">Templates</a>
+        <a href="../assessment.html">Assessment</a>
+        <a href="../sources.html">Sources</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>

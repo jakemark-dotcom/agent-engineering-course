@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Templates Library — Agent Engineering Course</title>
+  <meta name="description" content="All copy-paste prompt templates and original starter skill templates from the course, grouped by topic with one-tap Copy buttons.">
+  <script>(function(){try{var t=localStorage.getItem('aec-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231a569b'/%3E%3Ctext%20x='32'%20y='42'%20text-anchor='middle'%20font-family='system-ui,sans-serif'%20font-size='30'%20font-weight='800'%20fill='%23ffffff'%3EAE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>Agent Engineering</span>
+      </a>
+      <div class="header-controls">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="glossary.html">Glossary</a></li>
+            <li><a href="templates.html" aria-current="page">Templates</a></li>
+            <li><a href="assessment.html">Assessment</a></li>
+            <li><a href="sources.html">Sources</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> / Templates
+    </nav>
+
+    <h1>Prompt Templates Library</h1>
+    <p class="prose muted">Every copy-paste prompt from the course in one place. Replace bracketed parts like <code>[describe your project]</code> and tap <strong>Copy</strong>.</p>
+
+    <div class="callout callout-warn">
+      <span class="callout-title">Note on the three elemental skill templates</span>
+      <p>Lauren Tan's actual <code>/design-principles</code>, <code>/project-goals</code>, and <code>/empirical-research</code> files are <strong>not public</strong>. The starter templates in the "Three Elemental Skills" section below are original teaching templates to help you write your own.</p>
+    </div>
+
+    <nav class="jump-links" aria-label="Template categories">
+      <a href="#cat-start">Start &amp; Intent</a>
+      <a href="#cat-verify">Verification &amp; Proof</a>
+      <a href="#cat-power">Ambition &amp; Vocabulary</a>
+      <a href="#cat-skills">Three Elemental Skills</a>
+      <a href="#cat-shape">Shift Left &amp; Cleanup</a>
+      <a href="#cat-evals">Layered Checks &amp; Evals</a>
+    </nav>
+
+    <section id="cat-start">
+      <h2>Start Lean &amp; Align Intent</h2>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Starter Kickoff Prompt (B1)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-b1" aria-label="Copy Starter Kickoff Prompt">Copy</button>
+        </div>
+        <pre><code id="lib-b1">We are starting a small project from a clean folder: [describe what you want to build in 2–3 sentences].
+
+Keep the setup minimal — no extra frameworks, rule packs, or instruction files unless a real problem requires them.
+
+Before editing any files:
+1. Briefly confirm what you think the goal is and what success looks like.
+2. Propose the simplest way we can actually run and verify the app ourselves after building it.
+
+Wait for my confirmation before writing code.</code></pre>
+        <p class="template-note">From <a href="lessons/beginner-01.html">Lesson B1: Meet the Approach</a>.</p>
+      </div>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Restate in Your Own Words (B2)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-b2-1" aria-label="Copy Restate in Your Own Words prompt">Copy</button>
+        </div>
+        <pre><code id="lib-b2-1">Before you make any changes, restate in your own words:
+1. What you think my goals are.
+2. What problem I am trying to solve.
+3. Any assumptions you are making about inputs, outputs, or constraints.
+
+Do not edit files yet. Wait for my confirmation.</code></pre>
+        <p class="template-note">From <a href="lessons/beginner-02.html">Lesson B2: Align Intent First</a>.</p>
+      </div>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Sharpen + Confirm Before Coding (B2)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-b2-2" aria-label="Copy Sharpen and Confirm prompt">Copy</button>
+        </div>
+        <pre><code id="lib-b2-2">I want a deeper version of this task, not a bigger one.
+
+Task: [paste your rough request here]
+
+Before you begin:
+1. Restate in your own words what you think my goals are and what problem I am trying to solve.
+2. Name anything an experienced builder would check here that I did not ask for.
+3. Name the rawest real data or file we should inspect first, and what objective check will prove the result is right.
+4. Rewrite my prompt to be tighter and clearer, then wait for me to confirm it.</code></pre>
+        <p class="template-note">From <a href="lessons/beginner-02.html">Lesson B2: Align Intent First</a>.</p>
+      </div>
+    </section>
+
+    <section id="cat-verify">
+      <h2>Verification &amp; Empirical Proof</h2>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Build a Verification Loop Prompt (B3)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-b3" aria-label="Copy Build a Verification Loop Prompt">Copy</button>
+        </div>
+        <pre><code id="lib-b3">Create a repeatable way for you (and future agents) to verify this project the way a real user uses it.
+
+First, inspect the repo and report:
+- Surface: what does a user actually touch (web UI, CLI, API, game)?
+- Launch: the exact command to start it cleanly from scratch (and how to stop it).
+- Drive: the simplest way to interact with it like a user (headless browser, curl, sample CLI run).
+- Evidence: what artifact will prove it worked (screenshots, output file, HTTP response, zero console errors).
+
+Then run the verification loop end-to-end once on our main feature, show me the proof artifact (do not delete it during cleanup), and stop any background server you started.</code></pre>
+        <p class="template-note">From <a href="lessons/beginner-03.html">Lesson B3: Verification Is the Entrypoint</a>.</p>
+      </div>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Prove It Empirically Prompt (B4)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-b4" aria-label="Copy Prove It Empirically Prompt">Copy</button>
+        </div>
+        <pre><code id="lib-b4">Do not tell me "it works" or "it should work." Be empirical.
+
+Prove your change works by checking the real thing directly:
+1. Show the exact command(s) you ran against fresh output (not cached logs).
+2. Test at least one normal case, one boundary/edge case, and one failure/invalid-input case.
+3. Paste the actual output (or save a screenshot/artifact path if this is a UI).
+4. Inspect and summarize the diff of changed files, noting anything unexpected.
+
+If you could not run a check directly, say clearly what remains unverified and why.</code></pre>
+        <p class="template-note">From <a href="lessons/beginner-04.html">Lesson B4: Empirical Proof</a>.</p>
+      </div>
+    </section>
+
+    <section id="cat-power">
+      <h2>Ambition &amp; Vocabulary</h2>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Delusional Goal + Hard Proof Prompt (I1)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-i1" aria-label="Copy Delusional Goal plus Hard Proof Prompt">Copy</button>
+        </div>
+        <pre><code id="lib-i1">Ambitious target: [pick one: make X 10x faster / cut this module's code roughly in half without losing behavior / turn every bug we fixed into a permanent property-based test / find all implicit rules that must always hold].
+
+Hard proof required (be empirical — no shortcuts):
+1. Record the current baseline FIRST (timing, line count, or exact output on real data).
+2. State the invariants (rules that must never break), then test them with real cases plus generated edge cases.
+3. Prove nothing broke — or hand me a concrete counterexample showing where it broke.
+4. Show measured before vs. after numbers from the exact same command.
+
+Do not delete safety checks or drop features to hit the target.</code></pre>
+        <p class="template-note">From <a href="lessons/intermediate-01.html">Lesson I1: Delusional Prompts + Hard Verification</a>.</p>
+      </div>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Reframe My Idea with Expert Words (I2)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-i2" aria-label="Copy Reframe My Idea prompt">Copy</button>
+        </div>
+        <pre><code id="lib-i2">Read my project description and teach me the expert words for what I am building.
+
+My plain-English description:
+[paste what you are trying to build or fix]
+
+Please give me:
+1. 8 to 10 expert terms, ranked by how much each would change what gets built. For each: the term, a one-sentence plain-English meaning, which part of my description it names, and what it lets me ask an agent for.
+2. 2 neighboring fields that already solved this same shape of problem under different names (and what carries over).
+3. Important things I did not mention that I should care about.
+4. A rewritten version of my request using these clearer words.
+
+No fluff or padding. Do not edit code yet.</code></pre>
+        <p class="template-note">From <a href="lessons/intermediate-02.html">Lesson I2: Vocabulary Is Capability</a>.</p>
+      </div>
+    </section>
+
+    <section id="cat-skills">
+      <h2>The Three Elemental Skills (Original Starter Templates)</h2>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Stay-in-the-Loop Decision Capture Prompt (I3)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-i3" aria-label="Copy Stay-in-the-Loop Decision Capture Prompt">Copy</button>
+        </div>
+        <pre><code id="lib-i3">We are facing a judgment call in this project: [describe the choice, e.g., Option A vs Option B].
+
+Do not decide silently yet. Help me stay in the loop:
+1. Present the 2–3 real options and the main trade-off of each in plain language.
+2. Tell me whether this looks like:
+   - a durable /design-principles value,
+   - a measurable /project-goals target, or
+   - a factual question we should settle with /empirical-research.
+3. Once I pick, suggest a single crisp 1–2 sentence entry I can save only if it will genuinely matter again.</code></pre>
+        <p class="template-note">From <a href="lessons/intermediate-03.html">Lesson I3: The Three Elemental Skills</a>.</p>
+      </div>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Starter /design-principles File — Original Template (I4)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-i4" aria-label="Copy starter /design-principles file">Copy</button>
+        </div>
+        <pre><code id="lib-i4">---
+name: design-principles
+description: Durable tie-breakers for making judgment calls on [Project Name]. Read before proposing architecture, UI, or dependency changes.
+---
+
+# Design Principles for [Project Name]
+
+Use these principles ONLY when two valid approaches exist. Mechanical rules belong in types, lints, or tests — not here.
+
+1. **[Short name]:** [Clear stance in one sentence.]
+   - Trade-off we accept: [What we give up on purpose.]
+   - Tie-breaker test: [How to tell if a proposal follows or violates this.]
+
+2. **[Short name]:** [Clear stance in one sentence.]
+   - Trade-off we accept: [What we give up on purpose.]
+   - Tie-breaker test: [How to tell if a proposal follows or violates this.]
+
+3. **[Short name]:** [Clear stance in one sentence.]
+   - Trade-off we accept: [What we give up on purpose.]
+   - Tie-breaker test: [How to tell if a proposal follows or violates this.]
+
+## When a decision feels unclear
+Ask the user instead of inventing a new principle. Record a new principle only after the same trade-off comes up more than once.</code></pre>
+        <p class="template-note">Original teaching template (NOT Lauren Tan's unpublished file). From <a href="lessons/intermediate-04.html">Lesson I4</a>.</p>
+      </div>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Extract a Durable Principle Prompt (I4)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-i4p" aria-label="Copy Extract a Durable Principle prompt">Copy</button>
+        </div>
+        <pre><code id="lib-i4p">I just made this choice in my project: [describe the choice you made and what you rejected].
+
+Help me turn it into a reusable entry for my own /design-principles file:
+1. First check: could this be enforced by a type, lint rule, or automated test instead? If yes, recommend that and stop.
+2. If it is genuinely a judgment call, draft a crisp 2-line principle naming the stance, the trade-off accepted, and a tie-breaker test.
+3. Verify it passes the "flip side" test (a reasonable team could choose the opposite).</code></pre>
+        <p class="template-note">From <a href="lessons/intermediate-04.html">Lesson I4: /design-principles</a>.</p>
+      </div>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Starter /project-goals File — Original Template (I5)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-i5" aria-label="Copy starter /project-goals file">Copy</button>
+        </div>
+        <pre><code id="lib-i5">---
+name: project-goals
+description: How we measure success for [Project Name] overall and for each subsystem. Check before starting features or declaring a task done.
+---
+
+# Project Goals for [Project Name]
+
+## Overall Success
+- User outcome: [One plain sentence describing what a real user achieves.]
+- Hard bar: [e.g., zero console/runtime errors, works offline, passes verification loop.]
+- Non-goals (out of scope for now): [2–3 things we deliberately will NOT build.]
+
+## Subsystem Goals
+
+| Subsystem | Measurable Target | How We Verify It Empirically |
+| --- | --- | --- |
+| [Subsystem 1, e.g. Storage] | [Concrete target] | [Exact script, test, or user action] |
+| [Subsystem 2, e.g. Search] | [Concrete target] | [Exact script, test, or user action] |
+| [Subsystem 3, e.g. UI] | [Concrete target] | [Exact script, test, or user action] |
+
+## Rule
+If a target cannot be measured yet, note it as "unmeasured — needs check" rather than claiming it passes.</code></pre>
+        <p class="template-note">Original teaching template (NOT Lauren Tan's unpublished file). From <a href="lessons/intermediate-05.html">Lesson I5</a>.</p>
+      </div>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Turn Vague Wishes into Measurable Goals Prompt (I5)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-i5p" aria-label="Copy Turn Vague Wishes into Measurable Goals prompt">Copy</button>
+        </div>
+        <pre><code id="lib-i5p">Here are my rough wishes for [Project Name]:
+[paste 3–5 rough wishes like "fast search", "easy to use", "reliable saves"]
+
+Turn them into a compact /project-goals table:
+1. Split into 1–2 overall goals and 3–5 subsystems.
+2. Convert every vague adjective ("fast", "clean", "reliable") into a concrete target we can actually test.
+3. For each target, name the exact empirical check (command, test, or browser action) that proves pass or fail.
+4. List 2–3 non-goals to stop scope creep.
+
+Do not invent fancy metrics we have no way to run.</code></pre>
+        <p class="template-note">From <a href="lessons/intermediate-05.html">Lesson I5: /project-goals</a>.</p>
+      </div>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Starter /empirical-research File — Original Template (I6)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-i6" aria-label="Copy starter /empirical-research file">Copy</button>
+        </div>
+        <pre><code id="lib-i6">---
+name: empirical-research
+description: Evaluate a new ask, library, or design idea for [Project Name] against our principles, goals, and a small real test before committing.
+---
+
+# Empirical Research Workflow
+
+Before implementing a new idea or changing an approach:
+
+1. **Check alignment:** Read our `design-principles` and `project-goals`. Flag any violated principle or non-goal immediately.
+2. **Separate facts from preferences:**
+   - Questions an experiment can settle (speed, size, compatibility, edge cases) -> test them.
+   - Preference/taste questions no test can settle -> list the options for the human to decide.
+3. **Run a small, isolated spike:** Build the tiniest scratch test using realistic data (not toy 3-item arrays). Do not leave scratch files inside the main app.
+4. **Report with evidence:**
+   - Exact command/setup run and raw numbers observed.
+   - What surprised us or broke.
+   - Clear recommendation: Adopt, Reject, or Defer — tied directly to a principle or goal.
+   - What remains unverified (be honest if something could not be tested).</code></pre>
+        <p class="template-note">Original teaching template (NOT Lauren Tan's unpublished file). From <a href="lessons/intermediate-06.html">Lesson I6</a>.</p>
+      </div>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Run an Empirical Research Spike Prompt (I6)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-i6p" aria-label="Copy Run an Empirical Research Spike prompt">Copy</button>
+        </div>
+        <pre><code id="lib-i6p">Do NOT implement this in the main app yet. Run an empirical research spike first.
+
+Idea / question to evaluate: [e.g., Should we use X instead of Y? / Is feature Z worth adding?]
+
+Steps:
+1. Check how it fits our /design-principles and /project-goals (including non-goals).
+2. Name the 1–3 factual unknowns that matter most.
+3. Run a tiny isolated prototype or benchmark using realistic data to test those unknowns.
+4. Show me the raw results, any gotchas you hit, and a recommendation (Adopt / Reject / Defer). Clean up scratch files afterward or put them in a clearly temporary folder.</code></pre>
+        <p class="template-note">From <a href="lessons/intermediate-06.html">Lesson I6: /empirical-research</a>.</p>
+      </div>
+    </section>
+
+    <section id="cat-shape">
+      <h2>Shift Left, /correct &amp; Cleanup</h2>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Shift This Correction Left Prompt (A1)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-a1" aria-label="Copy Shift This Correction Left Prompt">Copy</button>
+        </div>
+        <pre><code id="lib-a1">Wait — before we just patch this one spot, shift left.
+
+Mistake I just caught: [describe what went wrong in one sentence].
+
+How can we push catching this as far left as possible so neither you nor a future agent makes it again?
+Rank options from highest leverage to lowest:
+1. Codebase shape / architecture (make the wrong thing hard or impossible to write).
+2. Type check or lint rule (whose error message names the exact fix to use).
+3. Automated test (proving it fails on this exact mistake).
+4. Written rule/doc (ONLY if none of 1–3 can catch it).
+
+Recommend the highest tier that stays simple for this project, and prove the new check actually fails on the bug we just hit.</code></pre>
+        <p class="template-note">From <a href="lessons/advanced-01.html">Lesson A1: Inverse Pyramid &amp; Shift Left</a>.</p>
+      </div>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Run the /correct Ladder Prompt (A2)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-a2" aria-label="Copy Run the correct Ladder prompt">Copy</button>
+        </div>
+        <pre><code id="lib-a2">We keep hitting repeat mistakes in this repo. Run a /correct pass.
+
+First, inspect recent fixes, git history, review notes, and workaround comments. Group repeat mistakes into classes (a class counts once it has happened twice).
+
+For the top 1–3 classes, climb the ladder and pick the HIGHEST level that stays simple:
+1. Architecture: eliminate the bad path / keep one single source of truth / delete old ways agents copy.
+2. Types (make illegal states unrepresentable) OR a lint/CI check whose error message names the exact replacement to use.
+3. Behavior test (must fail when behavior breaks, not break on harmless internal rewrites).
+4. Docs or agent rule (LAST resort, only for judgment calls nothing above can enforce).
+
+For each new check you add:
+- Prove it actually fails on a real past mistake before passing on the fixed code.
+- Report each mistake class, evidence, which rung you picked, and why a higher rung did not work.</code></pre>
+        <p class="template-note">From <a href="lessons/advanced-02.html">Lesson A2: The /correct Ladder</a>.</p>
+      </div>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Audit &amp; Delete Workaround Comments (A3)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-a3-1" aria-label="Copy Audit and Delete Workaround Comments prompt">Copy</button>
+        </div>
+        <pre><code id="lib-a3-1">Audit the comments in [file or folder / current diff].
+
+For each comment, classify it as:
+- Stale or restates code -> delete it.
+- Explains a hack, workaround, or bandaid in our own code -> propose the small root-cause fix and delete the comment (do not leave the hack behind).
+- Claims a constraint ("do not remove", "must stay in sync") -> propose a type, lint, or test that enforces it, then delete the comment once enforced.
+- External fact we truly cannot change (e.g., third-party browser quirk) -> keep, concise.
+
+Show the list and wait before making any bigger refactor. Prove tests/verification pass afterward.</code></pre>
+        <p class="template-note">From <a href="lessons/advanced-03.html">Lesson A3: No Comments &amp; No Prose</a>.</p>
+      </div>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Audit Unstructured Prose (/no-prose Style) (A3)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-a3-2" aria-label="Copy Audit Unstructured Prose prompt">Copy</button>
+        </div>
+        <pre><code id="lib-a3-2">Audit all unstructured agent-facing text in this repo (AGENTS.md, CLAUDE.md, skills, rules, architecture/spec markdown docs). Record byte size before and after.
+
+Classify each individual claim (not just whole files) into:
+1. Restates code or types -> delete completely.
+2. Mechanically enforceable -> convert into a type, typed API, lint (whose error names the fix), or test, prove it fails on a real violation, then delete the replaced prose.
+3. Irreducible judgment call or operational/safety guardrail -> keep ONLY if concise and non-obvious.
+
+Never delete an operational or safety rule until real enforcing code exists and passes verification.</code></pre>
+        <p class="template-note">From <a href="lessons/advanced-03.html">Lesson A3: No Comments &amp; No Prose</a>.</p>
+      </div>
+    </section>
+
+    <section id="cat-evals">
+      <h2>Layered Checks, Evals &amp; Autonomous Loop</h2>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Map My Project to the 7 Layered Checks (E1)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-e1" aria-label="Copy Map My Project to the 7 Layered Checks prompt">Copy</button>
+        </div>
+        <pre><code id="lib-e1">Inspect my project and map out the right-sized version of these 7 check layers — skip anything that is overkill for a project this size:
+
+1. Codebase shape (types, illegal states, dead code)
+2. Static analysis (lints, boundary checks, dead-code scan)
+3. Testing (end-to-end, snapshot, property-based, fuzzing, differential, mutation)
+4. Formal methods (only if we have a high-risk state machine — e.g. TLA+ or SMT)
+5. Runtime (assertions, error handling, observability, canary/flags)
+6. Feedback loop (fast local verify script, CI, hermetic setup)
+7. Agent judgment (ONLY rules/skills no tool above can enforce)
+
+Mark each layer as: Already Present, Add Next (high ROI), or Skip for Now (and why). Keep recommendations practical and small.</code></pre>
+        <p class="template-note">From <a href="lessons/expert-01.html">Lesson E1: Layered Checks</a>.</p>
+      </div>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Mini Blinded Ablation Eval Prompt (E2)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-e2-1" aria-label="Copy Mini Blinded Ablation Eval Prompt">Copy</button>
+        </div>
+        <pre><code id="lib-e2-1">Help me set up a small, honest ablation eval for my project's instruction files.
+
+Files to evaluate: [e.g. AGENTS.md, my design-principles and project-goals files].
+
+1. Propose 2 real, representative tasks from this repo, each with automated pass/fail verification checks (not vague opinions).
+2. Define a clear keep/drop rule BEFORE running (e.g., "drop extra instructions unless they beat the smaller set on automated checks with zero regressions").
+3. Outline how to run 3 clean isolated copies:
+   - Condition A: full current instructions and skills
+   - Condition B: domain-only principles &amp; goals
+   - Condition C: minimal verification command only (zero extra docs)
+4. Show how to blind the resulting diffs/outputs (strip labels before scoring) and record a simple scorecard.
+
+Note any repeated failure mode so we can encode it as a lint or test instead of adding more prose.</code></pre>
+        <p class="template-note">From <a href="lessons/expert-02.html">Lesson E2: Evals &amp; Capstone</a>.</p>
+      </div>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Autonomous Feature Loop (E2)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-e2-2" aria-label="Copy Autonomous Feature Loop Prompt">Copy</button>
+        </div>
+        <pre><code id="lib-e2-2">Feature request: [describe the feature or ambitious goal].
+
+Work through our complete loop:
+1. Check this request against our own /design-principles and /project-goals. If any factual question is open, run a small /empirical-research spike first.
+2. Restate my goal and any trade-offs in your own words. Wait for confirmation only if a real judgment call conflicts with our principles.
+3. Build the root-cause implementation (no quick-fix bandaids, no workaround comments).
+4. Run all deterministic checks (types, lints, tests) AND drive the real app like a user. Prove empirically it works across normal, edge, and failure cases.
+5. Hand me the reviewable proof artifact(s), a brief diff summary, and anything still unverified.</code></pre>
+        <p class="template-note">From <a href="lessons/expert-02.html">Lesson E2: Evals &amp; Capstone</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Unofficial learning guide</strong> — not affiliated with or endorsed by Lauren Tan (@poteto). All quotes link directly to public primary sources.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="templates.html">Templates</a>
+        <a href="assessment.html">Assessment</a>
+        <a href="sources.html">Sources</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

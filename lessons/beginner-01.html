@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B1: Meet the Approach — Agent Engineering Course</title>
+  <meta name="description" content="Learn what coding agents are, why verification comes before fancy setups, why taste matters, and how the four-level learning path works.">
+  <script>(function(){try{var t=localStorage.getItem('aec-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231a569b'/%3E%3Ctext%20x='32'%20y='42'%20text-anchor='middle'%20font-family='system-ui,sans-serif'%20font-size='30'%20font-weight='800'%20fill='%23ffffff'%3EAE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>Agent Engineering</span>
+      </a>
+      <div class="header-controls">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../glossary.html">Glossary</a></li>
+            <li><a href="../templates.html">Templates</a></li>
+            <li><a href="../assessment.html">Assessment</a></li>
+            <li><a href="../sources.html">Sources</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" data-lesson-id="b1">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a> / Beginner / B1
+    </nav>
+
+    <div class="lesson-meta">
+      <span class="level-badge level-beginner">Beginner</span>
+      <span>Lesson B1 · 1 of 15</span>
+    </div>
+    <h1>Meet the Approach: Agents, Verification, and Why Taste Matters</h1>
+
+    <div class="goal-box">
+      <strong>Lesson goal</strong>
+      <p>Understand the core mindset behind Lauren Tan's public posts on working with coding agents — starting lean, letting agents check their own work, and using your judgment ("taste") — without drowning in giant rulebooks first.</p>
+    </div>
+
+    <div class="prose">
+      <h2>What is an "agent" (in plain English)?</h2>
+      <p>A normal AI chat just answers questions with text. A coding <a href="../glossary.html#agent"><strong>agent</strong></a> is an AI model that can also act inside your project folder: it can read files, edit code, run terminal commands, read errors, and try again until the job passes a check.</p>
+      <p>You do not need to be a career software engineer to get great results from one. You <em>do</em> need two things that you already bring from working on an IT team and building hobby projects: knowing what "good" looks like for the people using your tool, and insisting on proof that the tool actually works.</p>
+
+      <h2>Why your taste matters</h2>
+      <p>In software, <strong>taste</strong> means noticing when a workflow feels clunky, when an error message confuses a coworker, or when a button is in the wrong place. Coding agents can type code far faster than any human, which shifts your main job toward deciding <em>what</em> is worth building and verifying it meets your bar.</p>
+
+      <figure class="quote-card">
+        <blockquote>some of the most interesting software and games are gonna be built by people who've never coded in their lives but have built up a lot of taste</blockquote>
+        <figcaption>Lauren Tan (@poteto), Dec 9, 2026 — <a href="https://x.com/poteto/status/2130720250438230217">source on X</a></figcaption>
+      </figure>
+
+      <h2>Why we start lean instead of installing giant rule packs</h2>
+      <p>A common beginner trap is spending an entire weekend copying huge instruction files, prompt packs, and plugins into a brand-new folder before writing a single line of code. Every extra word you force the agent to read eats into its <a href="../glossary.html#context-window"><strong>context window</strong></a> (its limited short-term working memory for the current task), and outdated instructions can actively confuse the model.</p>
+
+      <div class="callout">
+        <span class="callout-title">Accuracy note: "Start with nothing"</span>
+        <p>You may hear this mindset summed up as "start with nothing." That exact phrase was <strong>not</strong> found verbatim in Lauren Tan's public posts. It is our paraphrase of an idea consistent with several things she actually wrote — calling skill packs optional, describing her own public <a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a> plugin as temporary, and treating written rules as short-term fixes until models and tools handle the job automatically.</p>
+      </div>
+
+      <figure class="quote-card">
+        <blockquote>everything else like skill packs are really bonus and optional, all you need is a way for your agents to verify their own work to start using them more autonomously.</blockquote>
+        <figcaption>Lauren Tan (@poteto), Oct 12, 2026 — <a href="https://x.com/poteto/status/2109436202554372476">source on X</a></figcaption>
+      </figure>
+
+      <figure class="quote-card">
+        <blockquote>i have said that pstack is a disappearing plugin
+it will shrink more and more until there are none left
+you can think of it as a temporary patch until the models naturally do these things on their on</blockquote>
+        <figcaption>Lauren Tan (@poteto), Dec 6, 2026 (original spelling kept) — <a href="https://x.com/poteto/status/2129623012693725272">source on X</a></figcaption>
+      </figure>
+
+      <figure class="quote-card">
+        <blockquote>i think of rules and skills as temporary bugfixes for model behavior</blockquote>
+        <figcaption>Lauren Tan (@poteto), Dec 7, 2026 — <a href="https://x.com/poteto/status/2130075631274623336">source on X</a></figcaption>
+      </figure>
+
+      <p>Notice what a <a href="../glossary.html#verification-skill"><strong>verification skill</strong></a> is here: a short, repeatable recipe that shows the agent how to actually run your app and check the output like a real user. That comes first. Everything else — fancy skills, rules, and plugins — waits until you hit a real problem that needs it.</p>
+
+      <h2>The four-level course map</h2>
+      <p>Each level in this course builds one practical habit on top of the last:</p>
+      <ul>
+        <li><strong>Beginner (B1–B4):</strong> Start lean, align intent before coding, let the agent run and verify the real app, and demand concrete evidence.</li>
+        <li><strong>Intermediate (I1–I6):</strong> Push for ambitious results paired with proof, learn sharper expert words, and write your own versions of three core decision-making skills.</li>
+        <li><strong>Advanced (A1–A3):</strong> Shape the codebase so agents do the right thing by default, turn repeated mistakes into automatic checks, and cut bloat like workaround comments and unnecessary prose.</li>
+        <li><strong>Expert (E1–E2):</strong> Combine layered automated checks with controlled tests (<a href="../glossary.html#eval">evals</a>) so your instructions actually earn their spot.</li>
+      </ul>
+    </div>
+
+    <div class="worked-example">
+      <span class="worked-example-label">Worked example</span>
+      <h3>Starting a small IT asset-lookup web page</h3>
+      <p>Imagine Jake wants a tiny internal page where teammates can paste a laptop serial number and see warranty notes from a local JSON file.</p>
+      <div class="compare-grid">
+        <div class="compare-box is-weak">
+          <strong>Heavy upfront setup (skip this)</strong>
+          <p>Downloads 40 generic coding rules from the internet, creates a 300-line <code>AGENTS.md</code> file, and asks the agent to "build the whole app following all best practices." The agent wastes attention on rules for databases the app does not even have — and Jake still has to click around manually to see if search works.</p>
+        </div>
+        <div class="compare-box is-strong">
+          <strong>Lean + verification first (do this)</strong>
+          <p>Opens a clean folder with zero rule files and a tiny sample JSON file. Asks the agent to build a single searchable HTML page, open it against the sample data, test one valid serial and one missing serial, and show the actual output. Rules are only added later if the agent repeats a real mistake.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="template-block">
+      <div class="template-header">
+        <span class="template-title">Starter Kickoff Prompt (Start Lean, Verify First)</span>
+        <button type="button" class="copy-btn" data-copy-target="tpl-b1" aria-label="Copy Starter Kickoff Prompt">Copy</button>
+      </div>
+      <pre><code id="tpl-b1">We are starting a small project from a clean folder: [describe what you want to build in 2–3 sentences].
+
+Keep the setup minimal — no extra frameworks, rule packs, or instruction files unless a real problem requires them.
+
+Before editing any files:
+1. Briefly confirm what you think the goal is and what success looks like.
+2. Propose the simplest way we can actually run and verify the app ourselves after building it.
+
+Wait for my confirmation before writing code.</code></pre>
+      <p class="template-note">Use this on day one of any weekend tool or IT helper script to stay lean and build verification into the first step.</p>
+    </div>
+
+    <section class="checklist-card" aria-labelledby="checklist-heading">
+      <div class="checklist-header">
+        <h2 id="checklist-heading">Lesson B1 checklist</h2>
+        <span id="checklist-status" class="muted small">0 of 4 completed</span>
+      </div>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-check-id="b1-1"><span>I can explain in one sentence the difference between a plain chat AI and a coding agent.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="b1-2"><span>I understand why starting with minimal rules beats pasting giant rule packs on day one.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="b1-3"><span>I know that "start with nothing" is a paraphrase of her posts, not a verbatim quote.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="b1-4"><span>I picked one small personal or IT helper project to practice with during this course.</span></label></li>
+      </ul>
+      <div class="checklist-footer">
+        <span class="muted small">Saved automatically in this browser.</span>
+        <button type="button" id="toggle-lesson-complete" class="btn-primary" aria-pressed="false">Mark lesson complete</button>
+      </div>
+    </section>
+
+    <section class="exercise-box" aria-labelledby="exercise-heading">
+      <h2 id="exercise-heading">Hands-on exercise</h2>
+      <p>Create a fresh folder for a tiny practice project (for example: a password-generator page, a quick checklist app, or a small CSV viewer). Paste the Starter Kickoff Prompt above into your coding agent. Check two things in its reply: did it keep the setup minimal, and did it name a concrete way to run and test the real output?</p>
+    </section>
+
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="../index.html">
+        <span class="lesson-nav-dir">Previous</span>
+        <span class="lesson-nav-title">Home: Course Map</span>
+      </a>
+      <a class="next-link" href="beginner-02.html">
+        <span class="lesson-nav-dir">Next</span>
+        <span class="lesson-nav-title">B2: Align Intent First</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Unofficial learning guide</strong> — not affiliated with or endorsed by Lauren Tan (@poteto). All quotes link directly to public primary sources.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../glossary.html">Glossary</a>
+        <a href="../templates.html">Templates</a>
+        <a href="../assessment.html">Assessment</a>
+        <a href="../sources.html">Sources</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>

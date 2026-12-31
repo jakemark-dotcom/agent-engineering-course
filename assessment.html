@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-Assessment — Agent Engineering Course</title>
+  <meta name="description" content="Interactive 16-question self-assessment across Beginner, Intermediate, Advanced, and Expert levels with saved progress and suggested review lessons.">
+  <script>(function(){try{var t=localStorage.getItem('aec-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231a569b'/%3E%3Ctext%20x='32'%20y='42'%20text-anchor='middle'%20font-family='system-ui,sans-serif'%20font-size='30'%20font-weight='800'%20fill='%23ffffff'%3EAE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>Agent Engineering</span>
+      </a>
+      <div class="header-controls">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="glossary.html">Glossary</a></li>
+            <li><a href="templates.html">Templates</a></li>
+            <li><a href="assessment.html" aria-current="page">Assessment</a></li>
+            <li><a href="sources.html">Sources</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> / Assessment
+    </nav>
+
+    <h1>Interactive Self-Assessment</h1>
+    <p class="prose muted">Four short scenario questions per level (16 total). Your choices and results are saved privately in this browser and restored when you reload.</p>
+
+    <section id="assessment-summary" class="assessment-summary" aria-live="polite" hidden>
+      <h2 id="assessment-overall" style="margin-top:0;">Overall score</h2>
+      <p class="small muted" style="margin-bottom:0.5rem;">Score 3/4 or 4/4 on a level to feel confident moving ahead. Any missed question links straight to the matching lesson.</p>
+      <div id="assessment-score-grid" class="score-grid"></div>
+    </section>
+
+    <form id="assessment-form">
+      <section class="level-section" aria-labelledby="assess-b">
+        <div class="level-header">
+          <span class="level-badge level-beginner">Beginner</span>
+          <h2 id="assess-b">Foundations (4 questions)</h2>
+        </div>
+
+        <fieldset class="question-card" data-question-id="q-b1" data-level="beginner" data-correct="b" data-lesson-href="lessons/beginner-01.html" data-lesson-label="B1: Meet the Approach" data-explanation="Start lean with a way for the agent to verify its own work; big rule packs are optional and eat context.">
+          <legend>B1. You are starting a brand-new small IT helper web page. What should you put in the folder first?</legend>
+          <div class="option-list">
+            <label class="option-label"><input type="radio" name="q-b1" value="a"><span>A 400-line copied AGENTS.md file covering every possible framework.</span></label>
+            <label class="option-label"><input type="radio" name="q-b1" value="b"><span>A minimal setup plus a concrete plan to run and verify the real app.</span></label>
+            <label class="option-label"><input type="radio" name="q-b1" value="c"><span>Three separate AI plugins installed before writing any requirements.</span></label>
+          </div>
+          <div class="question-feedback" hidden></div>
+        </fieldset>
+
+        <fieldset class="question-card" data-question-id="q-b2" data-level="beginner" data-correct="a" data-lesson-href="lessons/beginner-02.html" data-lesson-label="B2: Align Intent First" data-explanation="Asking the agent to restate your goals and problem in its own words exposes wrong assumptions before files change.">
+          <legend>B2. You have a slightly fuzzy request to clean up a CSV export script. What is the best move before the agent edits files?</legend>
+          <div class="option-list">
+            <label class="option-label"><input type="radio" name="q-b2" value="a"><span>Ask it to restate your goals, the problem, and its assumptions — then wait for confirmation.</span></label>
+            <label class="option-label"><input type="radio" name="q-b2" value="b"><span>Tell it to edit the original CSV in place right away to save time.</span></label>
+            <label class="option-label"><input type="radio" name="q-b2" value="c"><span>Ask it to add as many extra features as it thinks might be useful.</span></label>
+          </div>
+          <div class="question-feedback" hidden></div>
+        </fieldset>
+
+        <fieldset class="question-card" data-question-id="q-b3" data-level="beginner" data-correct="c" data-lesson-href="lessons/beginner-03.html" data-lesson-label="B3: Verification Is the Entrypoint" data-explanation="A good proof artifact proves the app ran like a real user uses it and is faster to review than reading the whole diff.">
+          <legend>B3. Which artifact best proves a small to-do web app's Save feature actually works?</legend>
+          <div class="option-list">
+            <label class="option-label"><input type="radio" name="q-b3" value="a"><span>A paragraph from the agent saying "localStorage looks properly wired."</span></label>
+            <label class="option-label"><input type="radio" name="q-b3" value="b"><span>The file timestamp showing index.html was modified two minutes ago.</span></label>
+            <label class="option-label"><input type="radio" name="q-b3" value="c"><span>A screenshot after adding a task, reloading the page, and confirming zero console errors.</span></label>
+          </div>
+          <div class="question-feedback" hidden></div>
+        </fieldset>
+
+        <fieldset class="question-card" data-question-id="q-b4" data-level="beginner" data-correct="b" data-lesson-href="lessons/beginner-04.html" data-lesson-label="B4: Empirical Proof" data-explanation="'It compiles' is only a proxy; empirical proof runs the real script against normal, edge, and invalid cases and inspects the actual output and diff.">
+          <legend>B4. An agent says: "The script has zero syntax errors, so it should flag expiring certificates." How do you respond?</legend>
+          <div class="option-list">
+            <label class="option-label"><input type="radio" name="q-b4" value="a"><span>Ship it — zero syntax errors means the date logic is fine.</span></label>
+            <label class="option-label"><input type="radio" name="q-b4" value="b"><span>Ask it to be empirical: run real test dates (expired, boundary, healthy), paste actual output, and show the diff.</span></label>
+            <label class="option-label"><input type="radio" name="q-b4" value="c"><span>Ask a second agent to debate whether the code looks right without running it.</span></label>
+          </div>
+          <div class="question-feedback" hidden></div>
+        </fieldset>
+      </section>
+
+      <section class="level-section" aria-labelledby="assess-i">
+        <div class="level-header">
+          <span class="level-badge level-intermediate">Intermediate</span>
+          <h2 id="assess-i">Prompting Power &amp; Elemental Skills (4 questions)</h2>
+        </div>
+
+        <fieldset class="question-card" data-question-id="q-i1" data-level="intermediate" data-correct="a" data-lesson-href="lessons/intermediate-01.html" data-lesson-label="I1: Delusional Prompts + Proof" data-explanation="Ambitious prompts only work safely when paired with baselines, invariants, and hard proof so the agent cannot drop features to fake success.">
+          <legend>I1. You ask an agent to "cut this 600-line script in half without breaking anything." What keeps it honest?</legend>
+          <div class="option-list">
+            <label class="option-label"><input type="radio" name="q-i1" value="a"><span>Recording baseline outputs first and requiring identical outputs on real data plus generated edge cases (or a counterexample).</span></label>
+            <label class="option-label"><input type="radio" name="q-i1" value="b"><span>Adding "please be very careful" at the end of the prompt.</span></label>
+            <label class="option-label"><input type="radio" name="q-i1" value="c"><span>Deleting your sample input files so the script looks simpler.</span></label>
+          </div>
+          <div class="question-feedback" hidden></div>
+        </fieldset>
+
+        <fieldset class="question-card" data-question-id="q-i2" data-level="intermediate" data-correct="c" data-lesson-href="lessons/intermediate-02.html" data-lesson-label="I2: Vocabulary Is Capability" data-explanation="Progressive disclosure hides advanced settings until requested; naming it gives the agent a concrete design pattern instead of vague complaints.">
+          <legend>I2. Which expert term best replaces "there's too much stuff showing on every row of my ticket dashboard"?</legend>
+          <div class="option-list">
+            <label class="option-label"><input type="radio" name="q-i2" value="a"><span>Deadlock freedom</span></label>
+            <label class="option-label"><input type="radio" name="q-i2" value="b"><span>Hitstop</span></label>
+            <label class="option-label"><input type="radio" name="q-i2" value="c"><span>Progressive disclosure</span></label>
+          </div>
+          <div class="question-feedback" hidden></div>
+        </fieldset>
+
+        <fieldset class="question-card" data-question-id="q-i3" data-level="intermediate" data-correct="b" data-lesson-href="lessons/intermediate-03.html" data-lesson-label="I3: The Three Elemental Skills" data-explanation="Durable value/trade-off choices belong in /design-principles, measurable targets in /project-goals, and factual spikes in /empirical-research.">
+          <legend>I3. You want to record "Never silently delete user data — prefer Undo." Which of the three elemental skills fits best?</legend>
+          <div class="option-list">
+            <label class="option-label"><input type="radio" name="q-i3" value="a"><span><code>/project-goals</code></span></label>
+            <label class="option-label"><input type="radio" name="q-i3" value="b"><span><code>/design-principles</code></span></label>
+            <label class="option-label"><input type="radio" name="q-i3" value="c"><span><code>/empirical-research</code></span></label>
+          </div>
+          <div class="question-feedback" hidden></div>
+        </fieldset>
+
+        <fieldset class="question-card" data-question-id="q-i4" data-level="intermediate" data-correct="a" data-lesson-href="lessons/intermediate-06.html" data-lesson-label="I6: /empirical-research" data-explanation="Instead of debating blog posts, test both options against your real data size and goals with a small isolated spike.">
+          <legend>I4. You wonder whether to replace localStorage with IndexedDB in your 5,000-item to-do app. What does <code>/empirical-research</code> do?</legend>
+          <div class="option-list">
+            <label class="option-label"><input type="radio" name="q-i4" value="a"><span>Checks principles/goals, runs a small isolated benchmark on 5,000 realistic items, and recommends with raw numbers.</span></label>
+            <label class="option-label"><input type="radio" name="q-i4" value="b"><span>Rewrites the entire app immediately because a blog post recommended IndexedDB.</span></label>
+            <label class="option-label"><input type="radio" name="q-i4" value="c"><span>Lists generic pros and cons from memory without measuring anything.</span></label>
+          </div>
+          <div class="question-feedback" hidden></div>
+        </fieldset>
+      </section>
+
+      <section class="level-section" aria-labelledby="assess-a">
+        <div class="level-header">
+          <span class="level-badge level-advanced">Advanced</span>
+          <h2 id="assess-a">Shaping the Codebase (4 questions)</h2>
+        </div>
+
+        <fieldset class="question-card" data-question-id="q-a1" data-level="advanced" data-correct="b" data-lesson-href="lessons/advanced-01.html" data-lesson-label="A1: Inverse Pyramid & Shift Left" data-explanation="Codebase improvements (tier 1) sit at the widest, highest-leverage top of the inverse pyramid; human review is least scalable.">
+          <legend>A1. According to the inverse pyramid of trust, where should you put the MOST effort?</legend>
+          <div class="option-list">
+            <label class="option-label"><input type="radio" name="q-a1" value="a"><span>Writing longer AGENTS.md reminders for the agent to read.</span></label>
+            <label class="option-label"><input type="radio" name="q-a1" value="b"><span>Codebase improvements (architecture, strong types, invariants, clear boundaries).</span></label>
+            <label class="option-label"><input type="radio" name="q-a1" value="c"><span>Line-by-line manual human review of every single agent edit.</span></label>
+          </div>
+          <div class="question-feedback" hidden></div>
+        </fieldset>
+
+        <fieldset class="question-card" data-question-id="q-a2" data-level="advanced" data-correct="c" data-lesson-href="lessons/advanced-02.html" data-lesson-label="A2: The /correct Ladder" data-explanation="The /correct ladder climbs: architecture -> types (or lint naming the fix) -> behavior test -> docs last.">
+          <legend>A2. Agents twice created tasks with <code>status: "done"</code> and <code>completedAt: null</code>. What is the strongest fix on the <code>/correct</code> ladder?</legend>
+          <div class="option-list">
+            <label class="option-label"><input type="radio" name="q-a2" value="a"><span>Add an ALL-CAPS sentence in README saying "Always set completedAt!"</span></label>
+            <label class="option-label"><input type="radio" name="q-a2" value="b"><span>Add a code comment next to the save button reminding future editors.</span></label>
+            <label class="option-label"><input type="radio" name="q-a2" value="c"><span>Reshape the type/structure so a "done" task cannot exist without a completion date.</span></label>
+          </div>
+          <div class="question-feedback" hidden></div>
+        </fieldset>
+
+        <fieldset class="question-card" data-question-id="q-a3" data-level="advanced" data-correct="a" data-lesson-href="lessons/advanced-02.html" data-lesson-label="A2: The /correct Ladder" data-explanation="Running the new lint or test against the real old buggy code proves it is not vacuously passing.">
+          <legend>A3. Why does <code>/correct</code> insist you "prove each check fails on a real past mistake"?</legend>
+          <div class="option-list">
+            <label class="option-label"><input type="radio" name="q-a3" value="a"><span>To confirm the check actually catches the bug instead of passing vacuously (checking nothing).</span></label>
+            <label class="option-label"><input type="radio" name="q-a3" value="b"><span>To make the test suite run slower so CI looks busier.</span></label>
+            <label class="option-label"><input type="radio" name="q-a3" value="c"><span>Because passing tests cannot be saved in git.</span></label>
+          </div>
+          <div class="question-feedback" hidden></div>
+        </fieldset>
+
+        <fieldset class="question-card" data-question-id="q-a4" data-level="advanced" data-correct="b" data-lesson-href="lessons/advanced-03.html" data-lesson-label="A3: No Comments & No Prose" data-explanation="Agents copy whatever pattern sits in the files they open — so workaround comments and quick-fix hacks spread across the repo.">
+          <legend>A4. Why can a "harmless quick fix" plus a workaround comment cause big trouble later with agents?</legend>
+          <div class="option-list">
+            <label class="option-label"><input type="radio" name="q-a4" value="a"><span>Because comments slow down HTML rendering in browsers.</span></label>
+            <label class="option-label"><input type="radio" name="q-a4" value="b"><span>Because future agents copy existing patterns and treat workaround comments as permission to add more hacks.</span></label>
+            <label class="option-label"><input type="radio" name="q-a4" value="c"><span>Because agents are legally forbidden from deleting comments.</span></label>
+          </div>
+          <div class="question-feedback" hidden></div>
+        </fieldset>
+      </section>
+
+      <section class="level-section" aria-labelledby="assess-e">
+        <div class="level-header">
+          <span class="level-badge level-expert">Expert</span>
+          <h2 id="assess-e">Systems &amp; Measurement (4 questions)</h2>
+        </div>
+
+        <fieldset class="question-card" data-question-id="q-e1" data-level="expert" data-correct="c" data-lesson-href="lessons/expert-01.html" data-lesson-label="E1: Layered Checks" data-explanation="Mutation testing deliberately flips small parts of your code to verify your test suite actually fails when logic breaks.">
+          <legend>E1. You want to know whether your test suite is actually strong enough to catch real logic bugs. Which technique tests the tests?</legend>
+          <div class="option-list">
+            <label class="option-label"><input type="radio" name="q-e1" value="a"><span>Progressive disclosure</span></label>
+            <label class="option-label"><input type="radio" name="q-e1" value="b"><span>Canary release</span></label>
+            <label class="option-label"><input type="radio" name="q-e1" value="c"><span>Mutation testing</span></label>
+          </div>
+          <div class="question-feedback" hidden></div>
+        </fieldset>
+
+        <fieldset class="question-card" data-question-id="q-e2" data-level="expert" data-correct="a" data-lesson-href="lessons/expert-01.html" data-lesson-label="E1: Layered Checks" data-explanation="TLA+ formally explores possible state-machine orderings to uncover rare bugs like duplicate actions or deadlocks.">
+          <legend>E2. Your IT ticket-sync workflow sometimes creates duplicate tickets under weird retry orders. Which formal tool is suited to model that state machine?</legend>
+          <div class="option-list">
+            <label class="option-label"><input type="radio" name="q-e2" value="a"><span>TLA+</span></label>
+            <label class="option-label"><input type="radio" name="q-e2" value="b"><span>A CSS formatter</span></label>
+            <label class="option-label"><input type="radio" name="q-e2" value="c"><span>An extra paragraph in README.md</span></label>
+          </div>
+          <div class="question-feedback" hidden></div>
+        </fieldset>
+
+        <fieldset class="question-card" data-question-id="q-e3" data-level="expert" data-correct="b" data-lesson-href="lessons/expert-02.html" data-lesson-label="E2: Evals & Capstone" data-explanation="If extra prose fails to beat the smaller minimal baseline under your pre-registered rule, drop it — and encode repeat failures as tests or lints.">
+          <legend>E3. In a blinded ablation eval, Condition C (minimal verification only) scores identically to Condition A (120-line AGENTS.md). What should you do?</legend>
+          <div class="option-list">
+            <label class="option-label"><input type="radio" name="q-e3" value="a"><span>Double the length of AGENTS.md to make sure it has an effect.</span></label>
+            <label class="option-label"><input type="radio" name="q-e3" value="b"><span>Prune the extra prose that failed to beat the minimal baseline, and encode any repeat failure as a test or lint.</span></label>
+            <label class="option-label"><input type="radio" name="q-e3" value="c"><span>Keep all 120 lines anyway because they feel comforting.</span></label>
+          </div>
+          <div class="question-feedback" hidden></div>
+        </fieldset>
+
+        <fieldset class="question-card" data-question-id="q-e4" data-level="expert" data-correct="a" data-lesson-href="lessons/expert-02.html" data-lesson-label="E2: Evals & Capstone" data-explanation="Rules and skills are treated as temporary patches; stay in the loop early, push enforceable rules into tools, and eval what remains.">
+          <legend>E4. How do you know your project is ready to let agents work more autonomously using your three elemental skills?</legend>
+          <div class="option-list">
+            <label class="option-label"><input type="radio" name="q-e4" value="a"><span>Mechanical checks catch repeat mistakes, you stayed in the loop to refine your principles/goals, and you eval-ed them on real tasks.</span></label>
+            <label class="option-label"><input type="radio" name="q-e4" value="b"><span>You downloaded someone else's unpublished skill pack from a third-party blog.</span></label>
+            <label class="option-label"><input type="radio" name="q-e4" value="c"><span>You removed all automated tests so the agent stops getting interrupted.</span></label>
+          </div>
+          <div class="question-feedback" hidden></div>
+        </fieldset>
+      </section>
+
+      <div class="assessment-actions">
+        <button type="button" id="grade-assessment" class="btn-primary">Score My Answers</button>
+        <button type="button" id="reset-assessment">Reset All Answers</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Unofficial learning guide</strong> — not affiliated with or endorsed by Lauren Tan (@poteto). All quotes link directly to public primary sources.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="templates.html">Templates</a>
+        <a href="assessment.html">Assessment</a>
+        <a href="sources.html">Sources</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B4: Empirical Proof — Agent Engineering Course</title>
+  <meta name="description" content="Learn why two words — be empirical — push coding agents past 'it compiles' and self-reports toward real, direct evidence.">
+  <script>(function(){try{var t=localStorage.getItem('aec-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231a569b'/%3E%3Ctext%20x='32'%20y='42'%20text-anchor='middle'%20font-family='system-ui,sans-serif'%20font-size='30'%20font-weight='800'%20fill='%23ffffff'%3EAE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>Agent Engineering</span>
+      </a>
+      <div class="header-controls">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../glossary.html">Glossary</a></li>
+            <li><a href="../templates.html">Templates</a></li>
+            <li><a href="../assessment.html">Assessment</a></li>
+            <li><a href="../sources.html">Sources</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" data-lesson-id="b4">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a> / Beginner / B4
+    </nav>
+
+    <div class="lesson-meta">
+      <span class="level-badge level-beginner">Beginner</span>
+      <span>Lesson B4 · 4 of 15</span>
+    </div>
+    <h1>Empirical Proof: Evidence Over "It Works"</h1>
+
+    <div class="goal-box">
+      <strong>Lesson goal</strong>
+      <p>Replace vague AI confidence ("looks good," "should work," "no errors expected") with direct, observable evidence you can verify yourself.</p>
+    </div>
+
+    <div class="prose">
+      <h2>The two-word upgrade</h2>
+      <p><a href="../glossary.html#empirical"><strong>Empirical</strong></a> simply means: based on real observation and testing, not guesses or theory. Adding it to a prompt tells the agent to stop guessing about what code <em>should</em> do and actually run it to see what <em>does</em> happen.</p>
+
+      <figure class="quote-card">
+        <blockquote>it's kind of a cheat code to sprinkle in "empirical(ly)" into your prompts
+
+• be empirical
+• prove empirically</blockquote>
+        <figcaption>Lauren Tan (@poteto), Nov 29, 2026 — <a href="https://x.com/poteto/status/2127183911050690606">source on X</a></figcaption>
+      </figure>
+
+      <h2>Real proof vs. proxies</h2>
+      <p>A <strong>proxy</strong> is an indirect hint that tricks you into thinking something works when you have not actually checked it. Lauren Tan's public <code>pstack</code> engineering principle called <em>Prove It Works</em> draws a crisp line between direct checks and proxies:</p>
+
+      <figure class="quote-card">
+        <blockquote>Verify every output by checking the real thing directly: run the feature, read the actual value, inspect the diff. Proxies (file mtimes, self-reports, cached output, "it compiles") do not count.</blockquote>
+        <figcaption>Verbatim from public pstack <code>principle-prove-it-works</code> — <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md">GitHub source</a></figcaption>
+      </figure>
+
+      <p>Here is what those proxies look like in everyday hobby and IT work:</p>
+      <ul>
+        <li><strong>File mtimes (modified timestamps):</strong> "The output file was updated just now" — maybe it was rewritten with blank or old contents! Open and read the actual value.</li>
+        <li><strong>Self-reports:</strong> "I verified the fix works." — without showing the command and output, that is just a claim.</li>
+        <li><strong>Cached output:</strong> Reading stale logs from an earlier run instead of a fresh execution.</li>
+        <li><strong>"It compiles" / "no syntax errors":</strong> Spelling everything right in Python or JavaScript does not prove the math or logic is right.</li>
+        <li><strong>Inspecting the diff:</strong> A <a href="../glossary.html#diff"><strong>diff</strong></a> shows the exact lines added, changed, or deleted. Checking it confirms the agent did not quietly delete something important or leave debug junk behind.</li>
+      </ul>
+
+      <h2>Why direct proof beats arguing agents</h2>
+      <p>Some workflows spin up a second AI agent just to argue with or critique the first AI agent ("adversarial review"). Lauren Tan argues that spending those tokens on real evidence is much stronger — combining empirical checks with <a href="../glossary.html#formal-verification">formal verification</a> (which we will meet in Level 4).</p>
+
+      <figure class="quote-card">
+        <blockquote>maybe a hot take but i now consider adversarial reviews mostly a waste of tokens. far better to use those tokens on empirical combined with formal verification.</blockquote>
+        <figcaption>Lauren Tan (@poteto), Nov 3, 2026 — <a href="https://x.com/poteto/status/2117437607940681849">source on X</a></figcaption>
+      </figure>
+
+      <p>Think of it like IT troubleshooting: you would not ask a second coworker to debate whether a firewall rule "looks right" when you can run one real connection test and look at the actual response. Real runs produce <a href="../glossary.html#deterministic"><strong>deterministic</strong></a> (consistent, repeatable) facts instead of opinions.</p>
+    </div>
+
+    <div class="worked-example">
+      <span class="worked-example-label">Worked example</span>
+      <h3>IT certificate-expiry checker script</h3>
+      <p>Jake asks an agent to update a script that alerts when SSL certificates expire within 30 days.</p>
+      <div class="compare-grid">
+        <div class="compare-box is-weak">
+          <strong>Proxy report (reject this)</strong>
+          <p><em>"Done! I updated the date comparison logic. The script compiles cleanly with zero syntax errors and should correctly flag certificates expiring within 30 days."</em></p>
+          <p class="muted small">Problem: nobody actually ran it! A classic <code>&gt;=</code> vs. <code>&lt;=</code> mistake would silently hide every expired cert.</p>
+        </div>
+        <div class="compare-box is-strong">
+          <strong>Empirical proof (accept this)</strong>
+          <p>Runs the script against 4 real test dates relative to today: already expired (-5 days), expires tomorrow (+1 day), boundary (+30 days), and healthy (+90 days). Pastes the exact command, exit code, stdout lines showing the first three flagged and the fourth ignored, plus the <code>git diff</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="template-block">
+      <div class="template-header">
+        <span class="template-title">Prove It Empirically Prompt</span>
+        <button type="button" class="copy-btn" data-copy-target="tpl-b4" aria-label="Copy Prove It Empirically Prompt">Copy</button>
+      </div>
+      <pre><code id="tpl-b4">Do not tell me "it works" or "it should work." Be empirical.
+
+Prove your change works by checking the real thing directly:
+1. Show the exact command(s) you ran against fresh output (not cached logs).
+2. Test at least one normal case, one boundary/edge case, and one failure/invalid-input case.
+3. Paste the actual output (or save a screenshot/artifact path if this is a UI).
+4. Inspect and summarize the diff of changed files, noting anything unexpected.
+
+If you could not run a check directly, say clearly what remains unverified and why.</code></pre>
+      <p class="template-note">Add this to any bug fix or feature request when you want facts instead of confident prose.</p>
+    </div>
+
+    <section class="checklist-card" aria-labelledby="checklist-heading">
+      <div class="checklist-header">
+        <h2 id="checklist-heading">Lesson B4 checklist</h2>
+        <span id="checklist-status" class="muted small">0 of 4 completed</span>
+      </div>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-check-id="b4-1"><span>I can spot at least three weak proxies ("it compiles," file timestamps, self-reports, cached output).</span></label></li>
+        <li><label><input type="checkbox" data-check-id="b4-2"><span>I tried adding "be empirical" or "prove empirically" to a real prompt.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="b4-3"><span>I asked for normal, edge, and invalid-input cases instead of only the happy path.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="b4-4"><span>I inspected the actual output and diff myself before accepting the change.</span></label></li>
+      </ul>
+      <div class="checklist-footer">
+        <span class="muted small">Saved automatically in this browser.</span>
+        <button type="button" id="toggle-lesson-complete" class="btn-primary" aria-pressed="false">Mark lesson complete</button>
+      </div>
+    </section>
+
+    <section class="exercise-box" aria-labelledby="exercise-heading">
+      <h2 id="exercise-heading">Hands-on exercise</h2>
+      <p>Ask your coding agent to find and fix one small bug or add one validation rule in your practice project. After it finishes, send the <strong>Prove It Empirically Prompt</strong>. Compare its first answer with the second answer — notice if running real edge cases caught anything it missed on the first try.</p>
+    </section>
+
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="beginner-03.html">
+        <span class="lesson-nav-dir">Previous</span>
+        <span class="lesson-nav-title">B3: Verification Is the Entrypoint</span>
+      </a>
+      <a class="next-link" href="intermediate-01.html">
+        <span class="lesson-nav-dir">Next</span>
+        <span class="lesson-nav-title">I1: Delusional Prompts + Proof</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Unofficial learning guide</strong> — not affiliated with or endorsed by Lauren Tan (@poteto). All quotes link directly to public primary sources.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../glossary.html">Glossary</a>
+        <a href="../templates.html">Templates</a>
+        <a href="../assessment.html">Assessment</a>
+        <a href="../sources.html">Sources</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>

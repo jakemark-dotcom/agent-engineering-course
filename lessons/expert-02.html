@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E2: Evals, Combining the 3 Skills &amp; Capstone — Agent Engineering Course</title>
+  <meta name="description" content="Test whether your rules and skills actually help with ablation evals, combine your three elemental skills for more autonomous agents, and complete the capstone.">
+  <script>(function(){try{var t=localStorage.getItem('aec-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231a569b'/%3E%3Ctext%20x='32'%20y='42'%20text-anchor='middle'%20font-family='system-ui,sans-serif'%20font-size='30'%20font-weight='800'%20fill='%23ffffff'%3EAE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>Agent Engineering</span>
+      </a>
+      <div class="header-controls">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../glossary.html">Glossary</a></li>
+            <li><a href="../templates.html">Templates</a></li>
+            <li><a href="../assessment.html">Assessment</a></li>
+            <li><a href="../sources.html">Sources</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" data-lesson-id="e2">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a> / Expert / E2
+    </nav>
+
+    <div class="lesson-meta">
+      <span class="level-badge level-expert">Expert</span>
+      <span>Lesson E2 · 15 of 15</span>
+    </div>
+    <h1>Evals, Combining the Three Elemental Skills &amp; Capstone</h1>
+
+    <div class="goal-box">
+      <strong>Lesson goal</strong>
+      <p>Prove empirically whether your written instructions and skills actually help agents perform better — then put the entire course together in one small, real capstone project.</p>
+    </div>
+
+    <div class="prose">
+      <h2>Why instructions need tests too</h2>
+      <p>You test your app code so you know it works. Yet most builders never test whether their <code>AGENTS.md</code> or skill files actually improve agent output! Lauren Tan treats written instructions skeptically — as <a href="https://x.com/poteto/status/2130075631274623336">"temporary bugfixes for model behavior"</a> and part of a <a href="https://x.com/poteto/status/2129623012693725272">"disappearing plugin"</a> that should shrink as models improve.</p>
+
+      <figure class="quote-card">
+        <blockquote>if you're being disciplined about it you should run evals. you may be surprised to see that it can hurt model performance</blockquote>
+        <figcaption>Lauren Tan (@poteto), Dec 3, 2026 — <a href="https://x.com/poteto/status/2128593148456898836">source on X</a></figcaption>
+      </figure>
+
+      <p>She makes the exact same point in her Dec 7 layered-checks post — noting that the tiny sliver of remaining rules and skills <em>"need to be eval-ed so you can rigorously confirm if they actually improve outcomes or not."</em> (<a href="https://x.com/poteto/status/2130046873268334977">Dec 7, 2026 on X</a>).</p>
+
+      <h2>What are evals and ablation tests (plain English)?</h2>
+      <ul>
+        <li><a href="../glossary.html#eval"><strong>Eval (evaluation):</strong></a> A repeatable, scored test run on real tasks from your project to measure how well an agent performs under a specific setup.</li>
+        <li><a href="../glossary.html#ablation"><strong>Ablation:</strong></a> Removing one piece on purpose (like a chunk of instruction text or a skill) and re-running the exact same task to see if results get worse, stay the same, or actually get <em>better</em>.</li>
+      </ul>
+
+      <h2>The 3-condition blinded ablation pattern</h2>
+      <p>Paraphrasing Lauren Tan's <a href="https://x.com/poteto/status/2128595523787431957">Dec 3, 2026 audit prompt</a> (and the public pstack <code>/no-prose</code> workflow): pick 1–2 real representative tasks with automated pass/fail checks, decide your keep/drop rule <em>before</em> running anything, and compare three clean copies of the repo:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Condition</th>
+              <th>What the agent sees</th>
+              <th>What it tests</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Condition A (Full)</strong></td>
+              <td>Full current instructions, docs, and skills</td>
+              <td>Do all our current files earn their tokens?</td>
+            </tr>
+            <tr>
+              <td><strong>Condition B (Domain-only)</strong></td>
+              <td>Only project-specific principles, goals, and safety guardrails</td>
+              <td>Do generic style/coding tips add anything?</td>
+            </tr>
+            <tr>
+              <td><strong>Condition C (Minimal)</strong></td>
+              <td>Tiny minimal root instructions, zero extra skills/docs</td>
+              <td>Can automated code/lint/test checks carry the job alone?</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Blind grading tip:</strong> Hide which condition produced which output before scoring, use automated test checks first, and be ruthless about deleting text that fails to beat the smaller baseline. When two runs share a failure, turn that failure into a test or lint — not a new paragraph of prose!</p>
+
+      <h2>Putting the three elemental skills together</h2>
+      <p>Remember her <a href="https://x.com/poteto/status/2137630422595231887">Dec 28, 2026 post</a>: <em>"when you have enough, and you eval them, you will find that models become very capable at making decisions on your behalf"</em>. Once your repo has deterministic checks and your three tested skills (written by <strong>you</strong> in Lessons I4–I6), the autonomous loop becomes wonderfully calm:</p>
+      <ol>
+        <li><strong>New idea or request arrives</strong> → run your <code>/empirical-research</code> workflow against your <code>/design-principles</code> and <code>/project-goals</code> (prototype if facts are unknown).</li>
+        <li><strong>Intent check</strong> → agent restates goal in plain words (B2) and names expert terms if fuzzy (I2).</li>
+        <li><strong>Build with root-cause fixes</strong> → no quick-fix hacks or workaround comments (A3).</li>
+        <li><strong>Deterministic safety net</strong> → types, lints, automated tests, and real user verification loop run and produce proof artifacts (B3, B4, A1, E1).</li>
+        <li><strong>Learn from repeats</strong> → if a failure happens twice, climb the <code>/correct</code> ladder (A2).</li>
+        <li><strong>Prune bloat</strong> → periodically drop any rule or skill that stops beating Condition C in an ablation check.</li>
+      </ol>
+    </div>
+
+    <div class="worked-example">
+      <span class="worked-example-label">Worked example</span>
+      <h3>Mini ablation test on a hobby app (no lab needed!)</h3>
+      <p>Jake wants to know if his 120-line <code>AGENTS.md</code> actually helps his PocketTasks app. He sets a simple rule beforehand: <em>"Keep the extra instructions only if they pass more automated checks or need fewer corrections than the minimal version."</em></p>
+      <ul>
+        <li><strong>Task 1:</strong> Add a keyboard shortcut <code>/</code> to focus search without breaking Escape-to-clear.</li>
+        <li><strong>Task 2:</strong> Export tasks to CSV safely (escaping commas and quotes).</li>
+        <li><strong>Conditions:</strong> Fresh agent chat on Condition A (full 120 lines), Condition B (just his 5 design principles + 3 goals), and Condition C (minimal 5-line verify instruction).</li>
+        <li><strong>What to look for:</strong> If Condition C passes the exact same tests as A with fewer tokens — delete the extra prose! If Condition B respects his local-first &amp; zero-data-loss trade-offs better than C while staying lean — Condition B wins!</li>
+      </ul>
+    </div>
+
+    <div class="template-block">
+      <div class="template-header">
+        <span class="template-title">Mini Blinded Ablation Eval Prompt</span>
+        <button type="button" class="copy-btn" data-copy-target="tpl-e2-1" aria-label="Copy Mini Blinded Ablation Eval Prompt">Copy</button>
+      </div>
+      <pre><code id="tpl-e2-1">Help me set up a small, honest ablation eval for my project's instruction files.
+
+Files to evaluate: [e.g. AGENTS.md, my design-principles and project-goals files].
+
+1. Propose 2 real, representative tasks from this repo, each with automated pass/fail verification checks (not vague opinions).
+2. Define a clear keep/drop rule BEFORE running (e.g., "drop extra instructions unless they beat the smaller set on automated checks with zero regressions").
+3. Outline how to run 3 clean isolated copies:
+   - Condition A: full current instructions and skills
+   - Condition B: domain-only principles &amp; goals
+   - Condition C: minimal verification command only (zero extra docs)
+4. Show how to blind the resulting diffs/outputs (strip labels before scoring) and record a simple scorecard.
+
+Note any repeated failure mode so we can encode it as a lint or test instead of adding more prose.</code></pre>
+      <p class="template-note">Small-scale version of the ablation eval described in Lauren Tan's Dec 3 post and public pstack <code>/no-prose</code>.</p>
+    </div>
+
+    <div class="template-block">
+      <div class="template-header">
+        <span class="template-title">Autonomous Feature Loop (3 Elemental Skills + Verification)</span>
+        <button type="button" class="copy-btn" data-copy-target="tpl-e2-2" aria-label="Copy Autonomous Feature Loop Prompt">Copy</button>
+      </div>
+      <pre><code id="tpl-e2-2">Feature request: [describe the feature or ambitious goal].
+
+Work through our complete loop:
+1. Check this request against our own /design-principles and /project-goals. If any factual question is open, run a small /empirical-research spike first.
+2. Restate my goal and any trade-offs in your own words. Wait for confirmation only if a real judgment call conflicts with our principles.
+3. Build the root-cause implementation (no quick-fix bandaids, no workaround comments).
+4. Run all deterministic checks (types, lints, tests) AND drive the real app like a user. Prove empirically it works across normal, edge, and failure cases.
+5. Hand me the reviewable proof artifact(s), a brief diff summary, and anything still unverified.</code></pre>
+      <p class="template-note">Combines everything from B1 through E2 into one repeatable prompt.</p>
+    </div>
+
+    <section class="exercise-box" aria-labelledby="exercise-heading">
+      <h2 id="exercise-heading">Course Capstone Project</h2>
+      <p>Pick one small tool you will actually use on your IT team or for a hobby (for example: a static runbook viewer, a JSON/CSV formatter, a personal renewal tracker, or a tiny browser game). Complete all six milestones from start to finish:</p>
+      <ol>
+        <li><strong>Lean start + intent (B1–B2):</strong> Start with zero bloated rule packs; align with "restate in your own words."</li>
+        <li><strong>Verification entrypoint (B3–B4):</strong> Build one repeatable command that launches, drives, proves empirically, and keeps the artifact after cleanup.</li>
+        <li><strong>Language &amp; ambition (I1–I2):</strong> Use <code>/reframe</code> to sharpen at least 3 requirements and run one ambitious goal with baseline + proof.</li>
+        <li><strong>Your 3 elemental skills (I3–I6):</strong> Write short, real versions of your own <code>/design-principles</code>, <code>/project-goals</code>, and <code>/empirical-research</code>.</li>
+        <li><strong>Shift left &amp; prune (A1–A3):</strong> Fix at least one repeat mistake with a type, lint, or test proved to fail on the old bug; delete any workaround comments and redundant prose.</li>
+        <li><strong>Right-sized checks + mini eval (E1–E2):</strong> Pick 1–2 layers from the 7-layer map and test whether your own skill files genuinely beat a minimal baseline.</li>
+      </ol>
+      <p>When you finish, take the <a href="../assessment.html">Self-Assessment</a> to check every level from Beginner to Expert!</p>
+    </section>
+
+    <section class="checklist-card" aria-labelledby="checklist-heading">
+      <div class="checklist-header">
+        <h2 id="checklist-heading">Lesson E2 checklist</h2>
+        <span id="checklist-status" class="muted small">0 of 4 completed</span>
+      </div>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-check-id="e2-1"><span>I understand what an eval and an ablation test are — and why extra prose can hurt performance.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="e2-2"><span>I know the three ablation conditions (A full, B domain-only, C minimal) and why we pick a keep/drop rule first.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="e2-3"><span>I ran (or drafted) a mini ablation check on at least one of my own instruction files.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="e2-4"><span>I mapped out my capstone project using all four levels of the course.</span></label></li>
+      </ul>
+      <div class="checklist-footer">
+        <span class="muted small">Saved automatically in this browser.</span>
+        <button type="button" id="toggle-lesson-complete" class="btn-primary" aria-pressed="false">Mark lesson complete</button>
+      </div>
+    </section>
+
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="expert-01.html">
+        <span class="lesson-nav-dir">Previous</span>
+        <span class="lesson-nav-title">E1: Layered Checks</span>
+      </a>
+      <a class="next-link" href="../assessment.html">
+        <span class="lesson-nav-dir">Next</span>
+        <span class="lesson-nav-title">Final Self-Assessment</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Unofficial learning guide</strong> — not affiliated with or endorsed by Lauren Tan (@poteto). All quotes link directly to public primary sources.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../glossary.html">Glossary</a>
+        <a href="../templates.html">Templates</a>
+        <a href="../assessment.html">Assessment</a>
+        <a href="../sources.html">Sources</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>

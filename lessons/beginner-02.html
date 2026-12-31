@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B2: Align Intent First — Agent Engineering Course</title>
+  <meta name="description" content="Catch misunderstandings before the agent edits files by asking it to restate your goals and problem in its own words.">
+  <script>(function(){try{var t=localStorage.getItem('aec-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231a569b'/%3E%3Ctext%20x='32'%20y='42'%20text-anchor='middle'%20font-family='system-ui,sans-serif'%20font-size='30'%20font-weight='800'%20fill='%23ffffff'%3EAE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span>Agent Engineering</span>
+      </a>
+      <div class="header-controls">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../glossary.html">Glossary</a></li>
+            <li><a href="../templates.html">Templates</a></li>
+            <li><a href="../assessment.html">Assessment</a></li>
+            <li><a href="../sources.html">Sources</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" data-lesson-id="b2">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a> / Beginner / B2
+    </nav>
+
+    <div class="lesson-meta">
+      <span class="level-badge level-beginner">Beginner</span>
+      <span>Lesson B2 · 2 of 15</span>
+    </div>
+    <h1>Align Intent First: Restate in Your Own Words</h1>
+
+    <div class="goal-box">
+      <strong>Lesson goal</strong>
+      <p>Prevent wasted agent runs by catching misaligned goals before any code is written, using Lauren Tan's "restate in your own words" prompt and the companion <code>/sharpen</code> idea.</p>
+    </div>
+
+    <div class="prose">
+      <h2>Why agents confidently solve the wrong problem</h2>
+      <p>Coding agents rarely pause to say "I'm not sure what you meant." When a prompt leaves room for interpretation, the agent picks the most common interpretation and races off to edit five files. Ten minutes later, you discover it built a shiny solution to the wrong problem.</p>
+      <p>The fastest fix takes ten seconds before you start: make the agent mirror your goal back to you in plain words.</p>
+
+      <figure class="quote-card">
+        <blockquote>this has become one of my most used prompts recently:
+
+restate in your own words what you think my goals are and what the problem i'm trying to solve is</blockquote>
+        <figcaption>Lauren Tan (@poteto), Sep 29, 2026 — <a href="https://x.com/poteto/status/2104744961904394699">source on X</a></figcaption>
+      </figure>
+
+      <p>She later turned that one-sentence prompt into a reusable <a href="../glossary.html#skill"><strong>skill</strong></a> (a short saved instruction you can invoke with a slash command) named <code>/in-your-own-words</code> inside her public <code>pstack</code> plugin.</p>
+
+      <figure class="quote-card">
+        <blockquote>this is now a new skill /in-your-own-words in pstack 0.15.23!
+
+extremely useful to ensure that you and your agent are aligned on the goal and that it understands your intent clearly</blockquote>
+        <figcaption>Lauren Tan (@poteto), Oct 13, 2026 — <a href="https://x.com/poteto/status/2110047236369547621">source on X</a></figcaption>
+      </figure>
+
+      <figure class="quote-card">
+        <blockquote>Restate in your own words what you think the user's goals are and what problem they're trying to solve.</blockquote>
+        <figcaption>Verbatim from public pstack <code>/in-your-own-words</code> — <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/in-your-own-words/SKILL.md">GitHub source</a></figcaption>
+      </figure>
+
+      <h2>Pairing it with <code>/sharpen</code></h2>
+      <p>In her public <code>pstack</code> repo, a companion skill called <code>/sharpen</code> asks the agent to look closer before rewriting a request — specifically, its description says:</p>
+
+      <figure class="quote-card">
+        <blockquote>Make a task deeper, not bigger, then rewrite the prompt.</blockquote>
+        <figcaption>Verbatim from public pstack <code>/sharpen</code> — <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md">GitHub source</a></figcaption>
+      </figure>
+
+      <p>In plain English (paraphrasing that skill file): instead of piling on extra features, ask what an experienced pro would check, what raw input data matters, what concrete tools fit, and what objective check would prove it worked. In her Oct 16 project prompt, she combines both before work begins:</p>
+
+      <figure class="quote-card">
+        <blockquote>before you begin, use /sharpen + /in-your-own-words and confirm this prompt with me</blockquote>
+        <figcaption>Lauren Tan (@poteto), Oct 16, 2026 — <a href="https://x.com/poteto/status/2111133080526495985">source on X</a></figcaption>
+      </figure>
+
+      <h2>What to look for in the agent's restatement</h2>
+      <ul>
+        <li><strong>Scope mismatches:</strong> Did it assume a web server when you only wanted a double-clickable local file?</li>
+        <li><strong>Who it is for:</strong> Did it describe a tool for developers when your actual audience is non-technical helpdesk staff?</li>
+        <li><strong>Risky assumptions:</strong> Did it plan to overwrite your original CSV instead of writing a new output file?</li>
+        <li><strong>Missing success criteria:</strong> If it cannot say how it will know the job is done, you are not ready to code yet.</li>
+      </ul>
+    </div>
+
+    <div class="worked-example">
+      <span class="worked-example-label">Worked example</span>
+      <h3>Cleaning up a hardware inventory CSV export</h3>
+      <p>Jake writes: <em>"Clean up my laptop inventory CSV export so it's easier to use."</em></p>
+      <div class="compare-grid">
+        <div class="compare-box is-weak">
+          <strong>Without restating first</strong>
+          <p>The agent edits the file directly, deletes rows with blank purchase dates (losing 14 loaner laptops!), reformats serial numbers as numbers (stripping leading zeros), and hands back a "cleaned" CSV that breaks lookup later.</p>
+        </div>
+        <div class="compare-box is-strong">
+          <strong>With "restate in your own words"</strong>
+          <p>The agent replies: <em>"Goal: make the CSV readable for your IT team. I'm planning to drop rows with missing dates and normalize columns in place."</em> Jake immediately spots both mistakes in 5 seconds, corrects them ("keep every row, keep serials as text, write to a new file"), and only then says "go."</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="template-block">
+      <div class="template-header">
+        <span class="template-title">Restate in Your Own Words (Quick Check)</span>
+        <button type="button" class="copy-btn" data-copy-target="tpl-b2-1" aria-label="Copy Restate in Your Own Words prompt">Copy</button>
+      </div>
+      <pre><code id="tpl-b2-1">Before you make any changes, restate in your own words:
+1. What you think my goals are.
+2. What problem I am trying to solve.
+3. Any assumptions you are making about inputs, outputs, or constraints.
+
+Do not edit files yet. Wait for my confirmation.</code></pre>
+      <p class="template-note">Built directly from Lauren Tan's Sep 29 prompt and public <code>/in-your-own-words</code> skill. Use this before any task larger than a one-line fix.</p>
+    </div>
+
+    <div class="template-block">
+      <div class="template-header">
+        <span class="template-title">Sharpen + Confirm Before Coding</span>
+        <button type="button" class="copy-btn" data-copy-target="tpl-b2-2" aria-label="Copy Sharpen and Confirm prompt">Copy</button>
+      </div>
+      <pre><code id="tpl-b2-2">I want a deeper version of this task, not a bigger one.
+
+Task: [paste your rough request here]
+
+Before you begin:
+1. Restate in your own words what you think my goals are and what problem I am trying to solve.
+2. Name anything an experienced builder would check here that I did not ask for.
+3. Name the rawest real data or file we should inspect first, and what objective check will prove the result is right.
+4. Rewrite my prompt to be tighter and clearer, then wait for me to confirm it.</code></pre>
+      <p class="template-note">Paraphrased from the structure of public pstack <code>/sharpen</code> and <code>/in-your-own-words</code> — works in any coding agent without installing a plugin.</p>
+    </div>
+
+    <section class="checklist-card" aria-labelledby="checklist-heading">
+      <div class="checklist-header">
+        <h2 id="checklist-heading">Lesson B2 checklist</h2>
+        <span id="checklist-status" class="muted small">0 of 4 completed</span>
+      </div>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-check-id="b2-1"><span>I can ask an agent to restate my goal before it touches any files.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="b2-2"><span>I checked the restatement for hidden assumptions (audience, data loss, file format, scope).</span></label></li>
+        <li><label><input type="checkbox" data-check-id="b2-3"><span>I understand "deeper, not bigger" from <code>/sharpen</code> means clearer checks, not extra features.</span></label></li>
+        <li><label><input type="checkbox" data-check-id="b2-4"><span>I caught at least one assumption during a restate step before coding started.</span></label></li>
+      </ul>
+      <div class="checklist-footer">
+        <span class="muted small">Saved automatically in this browser.</span>
+        <button type="button" id="toggle-lesson-complete" class="btn-primary" aria-pressed="false">Mark lesson complete</button>
+      </div>
+    </section>
+
+    <section class="exercise-box" aria-labelledby="exercise-heading">
+      <h2 id="exercise-heading">Hands-on exercise</h2>
+      <p>Take one real, slightly messy wish from your IT team or hobby project (for example: "organize my downloads folder" or "make a page that tracks renewals"). Deliberately leave it vague and send the <strong>Restate in Your Own Words</strong> prompt above. Read what the agent assumed, correct at least two details, and notice how much cleaner the resulting plan is before a single file gets modified.</p>
+    </section>
+
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="beginner-01.html">
+        <span class="lesson-nav-dir">Previous</span>
+        <span class="lesson-nav-title">B1: Meet the Approach</span>
+      </a>
+      <a class="next-link" href="beginner-03.html">
+        <span class="lesson-nav-dir">Next</span>
+        <span class="lesson-nav-title">B3: Verification Is the Entrypoint</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Unofficial learning guide</strong> — not affiliated with or endorsed by Lauren Tan (@poteto). All quotes link directly to public primary sources.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../glossary.html">Glossary</a>
+        <a href="../templates.html">Templates</a>
+        <a href="../assessment.html">Assessment</a>
+        <a href="../sources.html">Sources</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>
