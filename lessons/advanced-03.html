@@ -75,6 +75,7 @@ agents love copying what already exists. a seemingly harmless comment explaining
       </figure>
 
       <p>In plain terms: if a comment explains a weird external bug you genuinely cannot change (like a browser quirk), keep it short and factual. If a comment explains a messy hack in <em>your own</em> code, delete the hack at its root cause — then delete the comment.</p>
+      <p>Notice who should run that audit: <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md"><code>/no-comments</code></a> hands the diff to a fresh read-only reviewer (<code>Comment Sicko</code>) rather than the agent that wrote the comments. As <a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/05-build-and-clean.md">pstack guide 05</a> puts it: <em>"Comments need their own pass, and not from the agent that wrote them. An author defends its comments the way you'd defend yours."</em> Without pstack, simply open a fresh chat session to audit comments on your diff.</p>
 
       <h2>2. Quick fixes considered harmful</h2>
       <p>Asking for "just the smallest, quickest patch" often backfires when working with agents:</p>
@@ -85,7 +86,7 @@ what seems like a harmless bandaid may lead to that pattern being copied by the 
         <figcaption>Lauren Tan (@poteto), Nov 14, 2026 — <a href="https://x.com/poteto/status/2121646643124809848">source on X</a></figcaption>
       </figure>
 
-      <p>Instead of saying "just wrap this crash in a quick try/catch," ask for the real root-cause fix — so the clean pattern is the one sitting in the file for the next agent to copy.</p>
+      <p>This warning is about <strong>bandaids and workarounds</strong> (like wrapping a crash in a quick <code>try/catch</code> or adding a sleep timer to hide a race), <strong>not</strong> about always doing big rewrites. The smallest change that fixes the <strong>root cause</strong> is still good — as pstack's <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-fix-root-causes/SKILL.md"><code>Fix Root Causes</code></a> skill says, <em>"Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate."</em></p>
 
       <h2>3. Unstructured prose is a liability</h2>
       <p>The exact same principle applies to big <code>AGENTS.md</code> files, architecture docs, and pasted rule collections. Every unnecessary paragraph crowds the <a href="../glossary.html#context-window"><strong>context window</strong></a> and can even lower output quality:</p>

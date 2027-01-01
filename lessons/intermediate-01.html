@@ -87,6 +87,16 @@
         <li><strong>Hard proof:</strong> <em>"Prove outputs match byte-for-byte on 100 generated edge-case inputs, measure real before/after timing on the same data, and if any case fails, show me the counterexample."</em></li>
       </ul>
 
+      <h2>Don't trust a speedup claim without checking it</h2>
+      <p>Performance numbers are easy to get wrong by accident — warm caches, silent errors, or skipped work can all fake a big win. Before trusting any "10x faster" claim, run five quick checks from public pstack's <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/benchmark-checklist/SKILL.md"><code>/benchmark-checklist</code></a>:</p>
+      <ol>
+        <li><strong>Wrong output or errors:</strong> Count failures and confirm outputs are still right — as the checklist warns, <em>"Rejections are often fast, and timeouts and retries are slow."</em></li>
+        <li><strong>Work actually inside the timed part:</strong> Confirm the real work ran inside the timer (not cached, skipped, or still running after timing stopped).</li>
+        <li><strong>Repeated alternating runs:</strong> <em>"Run each side at least 5 times, alternating (A, B, A, B, and so on) so warmup, lazy initialization, caches, and drift favor neither. Report the median and range."</em></li>
+        <li><strong>What limits the speed:</strong> Name the actual bottleneck (CPU, disk, network, parsing) so you know why the number moved.</li>
+        <li><strong>Whether it matters end to end:</strong> Measure the whole path a user actually waits on, not just one tiny helper — and call the verdict <code>inconclusive</code> if any key check could not run.</li>
+      </ol>
+
       <div class="callout">
         <span class="callout-title">Paraphrase of the playful Dec 12 "rageprompt" post</span>
         <p>In a playful, blunt post on <a href="https://x.com/poteto/status/2131783153215766591">Dec 12, 2026 on X</a> (we are paraphrasing here to leave out the profanity), Lauren Tan combined the whole philosophy into one high-energy prompt: demand that the agent prove its invariants or hand back a counterexample, turn every messy bug into a permanent property-based test, delete half the codebase without breaking anything, boot the real game to verify empirically instead of just saying "it works," and sprinkle in sharp expert terms for what you want. The humor works because the underlying habit is completely serious: big ambition plus zero tolerance for unverified claims.</p>

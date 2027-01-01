@@ -105,7 +105,47 @@
         </table>
       </div>
 
-      <p>In her public <code>pstack</code> repo, <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md"><code>/create-verification-skill</code></a> turns this into a saved recipe with six clear parts (paraphrased): how to launch cleanly, a quick health check ("doctor"), how to drive real user controls, what evidence to save, how to clean up processes you started without deleting the proof, and a small map of your app's key features.</p>
+      <p>In her public <code>pstack</code> repo, <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md"><code>/create-verification-skill</code></a> (described in <a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/06-verify-and-ship.md">pstack guide 06</a>) writes a skill with <code>Launch</code>, <code>Doctor</code> (a fast read-only health check confirming the app is up and fresh), <code>Drive</code>, <code>Evidence</code>, and <code>Cleanup</code> sections, a <code>Helpers</code> section for any executable scripts it ships, plus a separate <strong>feature map</strong> under <code>features/</code> indexing what the app does and what result proves each feature works.</p>
+
+      <h2>The two halves: a small control script + a Feature Map</h2>
+      <p>From <a href="https://x.com/poteto/status/2094457600259842065">pstack guide Pt. 1</a> (Aug 31, 2026) and her <a href="https://github.com/poteto/verification-skill-example">verification-skill-example</a> repo, a strong verification setup has two halves:</p>
+      <ul>
+        <li><strong>1. A small script or CLI that drives the app:</strong> Give the agent a tiny reusable utility (with <code>--help</code>, <code>--dry-run</code> for destructive actions, clear errors that say what to do instead, and JSON output) instead of letting it reinvent throwaway scripts every run.</li>
+        <li><strong>2. A <a href="../glossary.html#feature-map">Feature Map</a>:</strong> A compact, searchable folder of short markdown files ("materialized memory") under <code>features/</code> so an agent only opens the file for the feature it touched. <em>"Each file answers the same four questions: what exists, how a user reaches it, how to drive it with the harness, what usually lies."</em> (<a href="https://github.com/poteto/verification-skill-example">verification-skill-example</a>)</li>
+      </ul>
+
+      <figure class="quote-card">
+        <blockquote>we prefer to give agents tools rather than just markdown. For verification skills, this means creating a small CLI that scripts interaction and debugging of your app in a small, agent friendly utility.</blockquote>
+        <figcaption>Lauren Tan (@poteto), Aug 31, 2026 — <a href="https://x.com/poteto/status/2094457600259842065">source on X</a></figcaption>
+      </figure>
+
+      <p>A tiny hobbyist entry in <code>features/save-task.md</code> for a to-do app can be just a dozen lines:</p>
+      <div class="template-block">
+        <pre><code># Save a task
+
+## Sub-features
+- Add a task title, mark it done, keep it after reload.
+
+## How to get to it (user POV)
+- Open the app, type in "New task", click Add.
+
+## Driving it with verify-todo
+- `verify-todo add "Renew SSL cert"` then reload and screenshot.
+
+## Gotchas
+- A "Saved" toast alone is not proof; reload to confirm localStorage persisted.</code></pre>
+      </div>
+
+      <h2>State the finish condition up front</h2>
+      <p>From <a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/06-verify-and-ship.md">pstack guide 06</a>: put a concrete pass/fail <a href="../glossary.html#finish-condition">finish condition</a> in your first prompt — not a mood like "make it better." Then <strong>match the check to the change</strong>:</p>
+      <ul>
+        <li><strong>CLI change:</strong> runs the real command.</li>
+        <li><strong>UI change:</strong> walks the changed flow in the running app.</li>
+        <li><strong>Parser or migration:</strong> replays a saved input.</li>
+        <li><strong>Perf change:</strong> compares before and after profiles.</li>
+        <li><strong>Storage change:</strong> reads back the written value.</li>
+      </ul>
+      <p>If a check could not run, <code>"inconclusive"</code> is an honest answer — we revisit that in Lesson B4.</p>
 
       <p>Testing a user flow from start to finish like this is called an <a href="../glossary.html#end-to-end-test"><strong>end-to-end test</strong></a>.</p>
 

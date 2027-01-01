@@ -51,10 +51,11 @@
 
     <nav class="alpha-nav" aria-label="Jump to term letter">
       <a href="#ablation">A</a>
+      <a href="#build-the-lever">B</a>
       <a href="#canary-release">C</a>
       <a href="#deadlock-freedom">D</a>
       <a href="#empirical">E</a>
-      <a href="#formal-verification">F</a>
+      <a href="#feature-map">F</a>
       <a href="#graceful-degradation">G</a>
       <a href="#hermetic">H</a>
       <a href="#illegal-states-unrepresentable">I</a>
@@ -80,6 +81,10 @@
       <div class="glossary-entry" id="artifact">
         <dt>Artifact</dt>
         <dd>A saved piece of evidence produced by a real run — like a screenshot, video clip, log file, HTTP response, or output diff — that lets you verify work quickly without reading every line of code. Used in <a href="lessons/beginner-03.html">Lesson B3</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="build-the-lever">
+        <dt>Build the Lever</dt>
+        <dd>Doing the first unit of a repetitive job by hand to learn the recipe, then having the agent write a reusable script (or codemod) for the repeated work plus a checker that verifies every output. Used in <a href="lessons/advanced-02.html">Lesson A2</a>.</dd>
       </div>
       <div class="glossary-entry" id="canary-release">
         <dt>Canary release</dt>
@@ -141,9 +146,17 @@
         <dt>Eval (evaluation)</dt>
         <dd>A repeatable, scored test run on real tasks to measure whether a model, prompt, rule, or skill actually improves outcomes. Used in <a href="lessons/intermediate-03.html">Lesson I3</a> and <a href="lessons/expert-02.html">E2</a>.</dd>
       </div>
+      <div class="glossary-entry" id="feature-map">
+        <dt>Feature Map</dt>
+        <dd>A compact, searchable folder of short markdown files ("materialized memory") describing what an app's features do, how a user reaches them, how to drive them with a verification script, and known gotchas. Used in <a href="lessons/beginner-03.html">Lesson B3</a>.</dd>
+      </div>
+      <div class="glossary-entry" id="finish-condition">
+        <dt>Finish condition</dt>
+        <dd>A concrete pass/fail check stated up front (such as a real command output, reloaded UI state, or stored value read-back) that proves a task is done — unlike a vague goal or a time limit. Used in <a href="lessons/beginner-03.html">Lesson B3</a> and <a href="lessons/beginner-04.html">B4</a>.</dd>
+      </div>
       <div class="glossary-entry" id="formal-verification">
         <dt>Formal verification</dt>
-        <dd>Using mathematical tools to prove a rule holds across <em>every possible</em> input or sequence of steps — not just a handful of hand-picked test examples. Used in <a href="lessons/expert-01.html">Lesson E1</a>.</dd>
+        <dd>Using mathematical tools (like TLA+ or SMT solvers) to check whether a model or bounded code path satisfies a written specification under stated assumptions. It cannot guarantee bug-free code on its own — specs can miss what humans want or drift from real code — so pair it with running the real code. Used in <a href="lessons/expert-01.html">Lesson E1</a>.</dd>
       </div>
       <div class="glossary-entry" id="fuzzing">
         <dt>Fuzzing</dt>
@@ -209,6 +222,10 @@
         <dt>Property-based test</dt>
         <dd>A test that states a general rule (property) and lets the computer generate dozens or hundreds of random inputs to try to break it — instead of checking only 2–3 hand-written examples. Used in <a href="lessons/intermediate-01.html">Lesson I1</a>.</dd>
       </div>
+      <div class="glossary-entry" id="prototype">
+        <dt>Prototype</dt>
+        <dd>A quick, throwaway working sketch (or 2–3 small options behind a switcher) built to test a design idea with real code, screenshots, or measurements instead of guessing from an abstract plan. Used in <a href="lessons/intermediate-06.html">Lesson I6</a>.</dd>
+      </div>
       <div class="glossary-entry" id="refinement-type">
         <dt>Refinement type</dt>
         <dd>A type that attaches an extra constraint to a basic value — for example, not just "a number," but "a positive number between 1 and 100." Used in <a href="lessons/expert-01.html">Lesson E1</a>.</dd>
@@ -229,13 +246,17 @@
         <dt>Snapshot (golden) test</dt>
         <dd>A test that saves a verified "golden" output once and alerts you whenever a future code change produces a different output. Used in <a href="lessons/expert-01.html">Lesson E1</a>.</dd>
       </div>
+      <div class="glossary-entry" id="statechart">
+        <dt>Statechart</dt>
+        <dd>A visual state-machine diagram (often rendered in Mermaid) showing every mode or step a workflow can enter and how it moves between them, making it easier for humans to spot states that break their intent. Used in <a href="lessons/expert-01.html">Lesson E1</a>.</dd>
+      </div>
       <div class="glossary-entry" id="static-analysis">
         <dt>Static analysis</dt>
         <dd>Automated tools that inspect your code for bugs, type mismatches, unused files, or forbidden patterns <em>before</em> the program even runs. Used in <a href="lessons/advanced-01.html">Lesson A1</a>.</dd>
       </div>
       <div class="glossary-entry" id="tla-plus">
         <dt>TLA+</dt>
-        <dd>A formal modeling tool for checking workflows and state machines (steps that can happen in many orders) to find rare bugs like duplicate actions or deadlocks before writing production code. Used in <a href="lessons/expert-01.html">Lesson E1</a>.</dd>
+        <dd>A formal modeling tool for checking bounded workflows and state machines (steps that can happen in many orders) to find rare bugs like duplicate actions or deadlocks in a spec — paired with running real code to confirm findings. Used in <a href="lessons/expert-01.html">Lesson E1</a>.</dd>
       </div>
       <div class="glossary-entry" id="type">
         <dt>Type</dt>

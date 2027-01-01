@@ -98,7 +98,15 @@
           </tbody>
         </table>
       </div>
-      <p><strong>Blind grading tip:</strong> Hide which condition produced which output before scoring, use automated test checks first, and be ruthless about deleting text that fails to beat the smaller baseline. When two runs share a failure, turn that failure into a test or lint — not a new paragraph of prose!</p>
+      <p><strong>Blind grading tip:</strong> Hide which condition produced which output before scoring, use automated test checks first, and be ruthless about deleting text that fails to beat the smaller baseline. Also avoid telling the agent it is being tested — run an ordinary-looking task in a clean folder without words like "eval" or "candidate," because <a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/09-make-it-yours.md">pstack guide 09</a> warns: <em>"An agent that knows it's being evaluated behaves differently."</em> When two runs share a failure, turn that failure into a test or lint — not a new paragraph of prose!</p>
+
+      <h2>Earn trust before making loops autonomous</h2>
+      <p>Before letting any multi-step loop run on its own, borrow three habits from <em>Loops You Can Trust</em> (<a href="https://x.com/poteto/status/2069824386283319343">Jun 24, 2026 on X</a>):</p>
+      <ul>
+        <li><strong>Small verifiable units:</strong> Break big changes into small pieces that each check cheaply — after a giant UI migration still hid bugs in real use, Lauren Tan's takeaway was to <em>"catch defects at the lowest value stage. A failed check on one small component is cheap. A regression found after a giant migration lands is expensive."</em></li>
+        <li><strong>Every stage can stop the line:</strong> <em>"One key aspect of building trustworthy loops is that every stage can stop the line."</em> A failed repro, failed check, or risky finding should halt the run right there instead of feeding bad work to the next step.</li>
+        <li><strong>Earn trust first:</strong> Do the work by hand once so you know what good looks like, give the agent real tools and checks, and <em>"Make loops autonomous only after it earns your trust."</em></li>
+      </ul>
 
       <h2>Putting the three elemental skills together</h2>
       <p>Remember her <a href="https://x.com/poteto/status/2137630422595231887">Dec 28, 2026 post</a>: <em>"when you have enough, and you eval them, you will find that models become very capable at making decisions on your behalf"</em>. Once your repo has deterministic checks and your three tested skills (written by <strong>you</strong> in Lessons I4–I6), the autonomous loop becomes wonderfully calm:</p>

@@ -92,6 +92,26 @@ extremely useful to ensure that you and your agent are aligned on the goal and t
         <figcaption>Lauren Tan (@poteto), Oct 16, 2026 — <a href="https://x.com/poteto/status/2111133080526495985">source on X</a></figcaption>
       </figure>
 
+      <h2>Indirect prompting, voice brain-dumps, and goal vs. process</h2>
+      <p>In her <a href="https://x.com/poteto/status/2097732320606507506">pstack guide Pt. 2</a> (Sep 9, 2026), Lauren Tan calls restating an <strong>indirect prompt</strong> — drawing the problem out in the agent's own words instead of feeding it your assumptions:</p>
+
+      <figure class="quote-card">
+        <blockquote>One technique I like to use is the indirect prompt. Instead of telling the agent exactly what I want, I try to draw it out of the agent instead - in its own words.</blockquote>
+        <figcaption>Lauren Tan (@poteto), Sep 9, 2026 — <a href="https://x.com/poteto/status/2097732320606507506">source on X</a></figcaption>
+      </figure>
+
+      <p>Hold back your own guess first so you do not steer the agent toward a red herring — as <a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/10-recipes-and-pitfalls.md">pstack guide 10</a> puts it: <em>"Keep your own theory to yourself until the agent has stated its own."</em></p>
+      <p>If typing a neat prompt feels slow, try a <strong>voice brain-dump</strong> (<a href="https://x.com/poteto/status/2122774297840398639">Nov 17, 2026 on X</a>): talk through your workflow with voice dictation, and <em>"just before you send the message, ask it to restate it back to you in its own words to confirm it got what you said right."</em></p>
+      <p>When describing a workflow, separate the <strong>goal</strong> from the <strong>process</strong> (<a href="https://x.com/poteto/status/2123159537016533493">Nov 18, 2026 on X</a>): focus on the outcome you want rather than locking the agent into every manual step — as she writes, <em>"the goal is not to fill up a form, or to send an email. That's just a step in the process."</em></p>
+
+      <h2>Understand before you change</h2>
+      <p>Before asking an agent to edit unfamiliar code, start with <code>"don't change any code yet"</code> so the pass stays read-only (<a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/03-understand.md">pstack guide 03</a>), then ask three simple questions from <a href="https://x.com/poteto/status/2097732320606507506">pstack guide Pt. 2</a>:</p>
+      <ul>
+        <li><strong>How it works (<code>/how</code>):</strong> Trace what the code currently does at runtime.</li>
+        <li><strong>Why it is that way (<code>/why</code>):</strong> Check git history and past context — <em>"Code tells you what happens. It rarely tells you why someone wrote it that way."</em></li>
+        <li><strong>Teach me in plain words (<code>/teach</code>):</strong> Ask the agent to explain its reasoning and trade-offs simply — which also forces the agent to back up claims by actually reading the code instead of guessing.</li>
+      </ul>
+
       <h2>What to look for in the agent's restatement</h2>
       <ul>
         <li><strong>Scope mismatches:</strong> Did it assume a web server when you only wanted a double-clickable local file?</li>

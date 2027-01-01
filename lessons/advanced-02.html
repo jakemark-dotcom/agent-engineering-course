@@ -73,6 +73,13 @@ we aim to learn from each occurrence and improve our workflows so our bots don't
         <figcaption>Lauren Tan (@poteto), Oct 27, 2026 — <a href="https://x.com/poteto/status/2115133011352240581">source on X</a></figcaption>
       </figure>
 
+      <h2>Be the gardener: every weed becomes a rule</h2>
+      <figure class="quote-card">
+        <blockquote>with careful grooming it stays a garden. every weed you pull becomes a rule, so it can't grow back. without that, it's just whatever grew.</blockquote>
+        <figcaption>Lauren Tan (@poteto), Aug 20, 2026 — <a href="https://x.com/poteto/status/2090546476464451907">source on X</a></figcaption>
+      </figure>
+      <p>Spot-check files now and then for creeping hacks or lint suppressions, and turn each repeat weed into a check so it cannot grow back.</p>
+
       <h2>The <code>/correct</code> ladder</h2>
       <p>In her public <code>pstack</code> plugin, the <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md"><code>/correct</code></a> skill formalizes this into a crystal-clear sequence:</p>
 
@@ -106,6 +113,14 @@ we aim to learn from each occurrence and improve our workflows so our bots don't
 
       <h2>Why "prove the check fails on a real past mistake" matters</h2>
       <p>It is shockingly easy for an agent to write a lint rule or test that accidentally matches <em>nothing</em> (<a href="../glossary.html#vacuously-true">vacuously true</a>). Running the new check against the real old buggy code and watching it fail red proves the safety net actually catches the problem.</p>
+
+      <h2>Build the Lever for repetitive work</h2>
+      <p>When a job repeats across many files, configs, or rows, use <a href="../glossary.html#build-the-lever"><strong>Build the Lever</strong></a> from <em>Loops You Can Trust</em>:</p>
+      <figure class="quote-card">
+        <blockquote>pstack calls this Build the Lever. Do the first unit by hand to learn the recipe, then have the agent write a codemod for the mechanical parts and a checker that proves the output. A reviewer can read and rerun those tools.</blockquote>
+        <figcaption>Lauren Tan (@poteto), Jun 24, 2026 — <a href="https://x.com/poteto/status/2069824386283319343">source on X</a></figcaption>
+      </figure>
+      <p>Do one item manually first so you know the exact recipe, then have the agent write a reusable script for the repeated part and a checker that verifies every output — as she puts it, <em>"If a script can do it deterministically, use the script."</em></p>
     </div>
 
     <div class="worked-example">

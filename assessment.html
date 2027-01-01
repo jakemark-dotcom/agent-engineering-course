@@ -71,7 +71,7 @@
           <div class="option-list">
             <label class="option-label"><input type="radio" name="q-b2" value="a"><span>Ask it to restate your goals, the problem, and its assumptions — then wait for confirmation.</span></label>
             <label class="option-label"><input type="radio" name="q-b2" value="b"><span>Tell it to edit the original CSV in place right away to save time.</span></label>
-            <label class="option-label"><input type="radio" name="q-b2" value="c"><span>Ask it to add as many extra features as it thinks might be useful.</span></label>
+            <label class="option-label"><input type="radio" name="q-b2" value="c"><span>Share your detailed guess about the exact bug first so the agent starts editing right away.</span></label>
           </div>
           <div class="question-feedback" hidden></div>
         </fieldset>
@@ -108,7 +108,7 @@
           <div class="option-list">
             <label class="option-label"><input type="radio" name="q-i1" value="a"><span>Recording baseline outputs first and requiring identical outputs on real data plus generated edge cases (or a counterexample).</span></label>
             <label class="option-label"><input type="radio" name="q-i1" value="b"><span>Adding "please be very careful" at the end of the prompt.</span></label>
-            <label class="option-label"><input type="radio" name="q-i1" value="c"><span>Deleting your sample input files so the script looks simpler.</span></label>
+            <label class="option-label"><input type="radio" name="q-i1" value="c"><span>Running the script once on a single sample input and accepting the first speedup number it prints.</span></label>
           </div>
           <div class="question-feedback" hidden></div>
         </fieldset>
@@ -174,8 +174,8 @@
           <legend>A3. Why does <code>/correct</code> insist you "prove each check fails on a real past mistake"?</legend>
           <div class="option-list">
             <label class="option-label"><input type="radio" name="q-a3" value="a"><span>To confirm the check actually catches the bug instead of passing vacuously (checking nothing).</span></label>
-            <label class="option-label"><input type="radio" name="q-a3" value="b"><span>To make the test suite run slower so CI looks busier.</span></label>
-            <label class="option-label"><input type="radio" name="q-a3" value="c"><span>Because passing tests cannot be saved in git.</span></label>
+            <label class="option-label"><input type="radio" name="q-a3" value="b"><span>To measure how many milliseconds the check adds before deciding whether to keep it.</span></label>
+            <label class="option-label"><input type="radio" name="q-a3" value="c"><span>Because agents refuse to edit a file unless an existing test fails first.</span></label>
           </div>
           <div class="question-feedback" hidden></div>
         </fieldset>
@@ -183,9 +183,9 @@
         <fieldset class="question-card" data-question-id="q-a4" data-level="advanced" data-correct="b" data-lesson-href="lessons/advanced-03.html" data-lesson-label="A3: No Comments & No Prose" data-explanation="Agents copy whatever pattern sits in the files they open — so workaround comments and quick-fix hacks spread across the repo.">
           <legend>A4. Why can a "harmless quick fix" plus a workaround comment cause big trouble later with agents?</legend>
           <div class="option-list">
-            <label class="option-label"><input type="radio" name="q-a4" value="a"><span>Because comments slow down HTML rendering in browsers.</span></label>
+            <label class="option-label"><input type="radio" name="q-a4" value="a"><span>Because linters automatically turn every code comment into a build warning.</span></label>
             <label class="option-label"><input type="radio" name="q-a4" value="b"><span>Because future agents copy existing patterns and treat workaround comments as permission to add more hacks.</span></label>
-            <label class="option-label"><input type="radio" name="q-a4" value="c"><span>Because agents are legally forbidden from deleting comments.</span></label>
+            <label class="option-label"><input type="radio" name="q-a4" value="c"><span>Because future agents never read code comments, so the warning is wasted.</span></label>
           </div>
           <div class="question-feedback" hidden></div>
         </fieldset>
@@ -200,19 +200,19 @@
         <fieldset class="question-card" data-question-id="q-e1" data-level="expert" data-correct="c" data-lesson-href="lessons/expert-01.html" data-lesson-label="E1: Layered Checks" data-explanation="Mutation testing deliberately flips small parts of your code to verify your test suite actually fails when logic breaks.">
           <legend>E1. You want to know whether your test suite is actually strong enough to catch real logic bugs. Which technique tests the tests?</legend>
           <div class="option-list">
-            <label class="option-label"><input type="radio" name="q-e1" value="a"><span>Progressive disclosure</span></label>
-            <label class="option-label"><input type="radio" name="q-e1" value="b"><span>Canary release</span></label>
+            <label class="option-label"><input type="radio" name="q-e1" value="a"><span>Snapshot testing</span></label>
+            <label class="option-label"><input type="radio" name="q-e1" value="b"><span>Differential testing</span></label>
             <label class="option-label"><input type="radio" name="q-e1" value="c"><span>Mutation testing</span></label>
           </div>
           <div class="question-feedback" hidden></div>
         </fieldset>
 
-        <fieldset class="question-card" data-question-id="q-e2" data-level="expert" data-correct="a" data-lesson-href="lessons/expert-01.html" data-lesson-label="E1: Layered Checks" data-explanation="TLA+ formally explores possible state-machine orderings to uncover rare bugs like duplicate actions or deadlocks.">
+        <fieldset class="question-card" data-question-id="q-e2" data-level="expert" data-correct="a" data-lesson-href="lessons/expert-01.html" data-lesson-label="E1: Layered Checks" data-explanation="TLA+ formally explores bounded state-machine orderings to uncover rare bugs like duplicate actions or deadlocks in a spec — paired with running real code to confirm they are real.">
           <legend>E2. Your IT ticket-sync workflow sometimes creates duplicate tickets under weird retry orders. Which formal tool is suited to model that state machine?</legend>
           <div class="option-list">
             <label class="option-label"><input type="radio" name="q-e2" value="a"><span>TLA+</span></label>
-            <label class="option-label"><input type="radio" name="q-e2" value="b"><span>A CSS formatter</span></label>
-            <label class="option-label"><input type="radio" name="q-e2" value="c"><span>An extra paragraph in README.md</span></label>
+            <label class="option-label"><input type="radio" name="q-e2" value="b"><span>A static import-boundary linter</span></label>
+            <label class="option-label"><input type="radio" name="q-e2" value="c"><span>A snapshot test of one API response</span></label>
           </div>
           <div class="question-feedback" hidden></div>
         </fieldset>
@@ -232,7 +232,7 @@
           <div class="option-list">
             <label class="option-label"><input type="radio" name="q-e4" value="a"><span>Mechanical checks catch repeat mistakes, you stayed in the loop to refine your principles/goals, and you eval-ed them on real tasks.</span></label>
             <label class="option-label"><input type="radio" name="q-e4" value="b"><span>You downloaded someone else's unpublished skill pack from a third-party blog.</span></label>
-            <label class="option-label"><input type="radio" name="q-e4" value="c"><span>You removed all automated tests so the agent stops getting interrupted.</span></label>
+            <label class="option-label"><input type="radio" name="q-e4" value="c"><span>You wrote a long step-by-step plan in markdown and let the loop run overnight before trying one small unit by hand.</span></label>
           </div>
           <div class="question-feedback" hidden></div>
         </fieldset>

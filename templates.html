@@ -107,6 +107,18 @@ Before you begin:
 4. Rewrite my prompt to be tighter and clearer, then wait for me to confirm it.</code></pre>
         <p class="template-note">From <a href="lessons/beginner-02.html">Lesson B2: Align Intent First</a>.</p>
       </div>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Understand Before Changing (/how + /why + /teach Style) (B2)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-b2-3" aria-label="Copy Understand Before Changing prompt">Copy</button>
+        </div>
+        <pre><code id="lib-b2-3">Don't change any code yet. Help me understand [feature, file, or bug] first:
+1. How it works now: trace what runs at runtime and name the key files.
+2. Why it is that way: check git history or past notes (say clearly if nothing explains why).
+3. Teach me in plain English: explain the trade-offs and back every claim with real code you read.</code></pre>
+        <p class="template-note">From <a href="lessons/beginner-02.html">Lesson B2: Align Intent First</a>.</p>
+      </div>
     </section>
 
     <section id="cat-verify">
@@ -126,6 +138,42 @@ First, inspect the repo and report:
 - Evidence: what artifact will prove it worked (screenshots, output file, HTTP response, zero console errors).
 
 Then run the verification loop end-to-end once on our main feature, show me the proof artifact (do not delete it during cleanup), and stop any background server you started.</code></pre>
+        <p class="template-note">From <a href="lessons/beginner-03.html">Lesson B3: Verification Is the Entrypoint</a>.</p>
+      </div>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">State the Finish Condition Up Front (B3/B4)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-b3-2" aria-label="Copy State the Finish Condition prompt">Copy</button>
+        </div>
+        <pre><code id="lib-b3-2">Goal: [what should change in 1–2 sentences].
+
+Finish condition (pass/fail, matched to the change):
+- Check type: [CLI: run real command / UI: walk changed flow / Parser or migration: replay saved input / Perf: before-and-after profile / Storage: read back written value].
+- Proof to show me: [exact command, output, screenshot, or diff].
+
+If any check could not run, say "inconclusive" and name what remains unverified.</code></pre>
+        <p class="template-note">From <a href="lessons/beginner-03.html">Lesson B3</a> and <a href="lessons/beginner-04.html">Lesson B4</a>.</p>
+      </div>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Feature Map Entry Note (B3)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-b3-3" aria-label="Copy Feature Map Entry Note template">Copy</button>
+        </div>
+        <pre><code id="lib-b3-3"># [Feature Name]
+
+## Sub-features
+- [2–4 bullet points of what users can do]
+
+## How to get to it (user POV)
+- [Exact button, route, menu, or CLI command]
+
+## Driving it with [verify-script]
+- [Step-by-step command(s) plus the artifact to save]
+
+## Gotchas
+- [What usually lies — e.g. reload to confirm persistence, ignore cached toast]</code></pre>
         <p class="template-note">From <a href="lessons/beginner-03.html">Lesson B3: Verification Is the Entrypoint</a>.</p>
       </div>
 
@@ -164,6 +212,22 @@ Hard proof required (be empirical — no shortcuts):
 4. Show measured before vs. after numbers from the exact same command.
 
 Do not delete safety checks or drop features to hit the target.</code></pre>
+        <p class="template-note">From <a href="lessons/intermediate-01.html">Lesson I1: Delusional Prompts + Hard Verification</a>.</p>
+      </div>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Vet a Speedup Claim (/benchmark-checklist Lite) (I1)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-i1-2" aria-label="Copy Vet a Speedup Claim prompt">Copy</button>
+        </div>
+        <pre><code id="lib-i1-2">Before we trust this speedup claim ("[paste claim, e.g. export is 40% faster]"), check all 5 points with real run evidence:
+1. Wrong output or errors: count failures and confirm outputs still match.
+2. Timed region: confirm the real work actually ran inside the timer (no skipped work or warm-cache shortcut).
+3. Repeatability: run each side at least 5 times alternating (A, B, A, B...), reporting median and range.
+4. Limiter: name what actually limits the speed (CPU, disk, network, parsing).
+5. End-to-end impact: show whether it matters on the full path a user waits on.
+
+Return faster, slower, no measurable difference, or inconclusive — and name any check you could not run.</code></pre>
         <p class="template-note">From <a href="lessons/intermediate-01.html">Lesson I1: Delusional Prompts + Hard Verification</a>.</p>
       </div>
 
@@ -342,6 +406,19 @@ Steps:
 2. Name the 1–3 factual unknowns that matter most.
 3. Run a tiny isolated prototype or benchmark using realistic data to test those unknowns.
 4. Show me the raw results, any gotchas you hit, and a recommendation (Adopt / Reject / Defer). Clean up scratch files afterward or put them in a clearly temporary folder.</code></pre>
+        <p class="template-note">From <a href="lessons/intermediate-06.html">Lesson I6: /empirical-research</a>.</p>
+      </div>
+
+      <div class="template-block">
+        <div class="template-header">
+          <span class="template-title">Prototype 2–3 Options Before Picking (I6)</span>
+          <button type="button" class="copy-btn" data-copy-target="lib-i6-2" aria-label="Copy Prototype 2-3 Options prompt">Copy</button>
+        </div>
+        <pre><code id="lib-i6-2">Don't commit to the first design or polish a long text plan. Plan with code instead.
+
+Design question: [describe the UI interaction, layout, or feature shape].
+
+Build 2–3 small throwaway prototypes against real data (if this is UI work, put them behind a simple switcher). Drive each option, capture screenshots or real outputs side by side, and list the main trade-off of each so I can pick from evidence.</code></pre>
         <p class="template-note">From <a href="lessons/intermediate-06.html">Lesson I6: /empirical-research</a>.</p>
       </div>
     </section>

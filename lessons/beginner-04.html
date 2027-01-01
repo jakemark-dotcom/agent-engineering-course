@@ -80,13 +80,26 @@
         <li><strong>Inspecting the diff:</strong> A <a href="../glossary.html#diff"><strong>diff</strong></a> shows the exact lines added, changed, or deleted. Checking it confirms the agent did not quietly delete something important or leave debug junk behind.</li>
       </ul>
 
+      <p>Start by stating the <a href="../glossary.html#finish-condition">finish condition</a> up front and matching the check to the change (real command for CLI, walked flow for UI, replayed input for parsers or migrations, before/after profiles for perf, read-back for storage). As <a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/06-verify-and-ship.md">pstack guide 06</a> explains:</p>
+
+      <figure class="quote-card">
+        <blockquote>When the reply comes back, it should carry the exact commands and outputs. If a check couldn't run, a good reply says "inconclusive". A confident reply without evidence is a warning sign.</blockquote>
+        <figcaption>Verbatim from public pstack guide 06 — <a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/06-verify-and-ship.md">GitHub source</a></figcaption>
+      </figure>
+
+      <p>Treat <code>"inconclusive"</code> as an honest, useful verdict whenever a check could not actually run — it tells you what still needs eyes before you ship.</p>
+
       <h2>Why direct proof beats arguing agents</h2>
       <p>Some workflows spin up a second AI agent just to argue with or critique the first AI agent ("adversarial review"). Lauren Tan argues that spending those tokens on real evidence is much stronger — combining empirical checks with <a href="../glossary.html#formal-verification">formal verification</a> (which we will meet in Level 4).</p>
 
       <figure class="quote-card">
-        <blockquote>maybe a hot take but i now consider adversarial reviews mostly a waste of tokens. far better to use those tokens on empirical combined with formal verification.</blockquote>
+        <blockquote>maybe a hot take but i now consider adversarial reviews mostly a waste of tokens. far better to use those tokens on empirical combined with formal verification. i have updated pstack to use the interrogate skill less, and eventually i think i may remove it altogether
+
+i have found very little value with code review in the abstract, agents tend to just get lost in the nitpicks and yagnis</blockquote>
         <figcaption>Lauren Tan (@poteto), Nov 3, 2026 — <a href="https://x.com/poteto/status/2117437607940681849">source on X</a></figcaption>
       </figure>
+
+      <p>In plain English: abstract code review (agents debating code on paper without running it) tends to get lost in nitpicks and hypotheticals ("yagnis" — "you aren't gonna need it"), whereas checks backed by actually running the code still help because they catch real behavior bugs instead of trading opinions.</p>
 
       <p>Think of it like IT troubleshooting: you would not ask a second coworker to debate whether a firewall rule "looks right" when you can run one real connection test and look at the actual response. Real runs produce <a href="../glossary.html#deterministic"><strong>deterministic</strong></a> (consistent, repeatable) facts instead of opinions.</p>
     </div>

@@ -80,11 +80,11 @@ there is a tiny sliver of things that require agent judgment in the form of rule
         </li>
         <li class="layer-item">
           <div class="layer-item-head"><span>Layer 3 · Testing</span><span class="muted small">Behavior on examples</span></div>
-          <p>Prefer <a href="../glossary.html#end-to-end-test">end-to-end</a> and integration tests over brittle tiny tests; <a href="../glossary.html#snapshot-test"><strong>snapshot tests</strong></a> (saving a "golden" expected output and flagging any unexpected change); <a href="../glossary.html#property-based-test">property-based tests</a>; <a href="../glossary.html#fuzzing"><strong>fuzzing</strong></a> (bombarding an app with random malformed inputs to trigger crashes); <a href="../glossary.html#differential-test"><strong>differential tests</strong></a> (running old and new code on identical inputs to verify identical results); and <a href="../glossary.html#mutation-testing"><strong>mutation testing</strong></a> (deliberately injecting tiny bugs to check whether your tests actually catch them!).</p>
+          <p>High-quality unit tests still have their place — Lauren Tan notes <em>"i think high quality unit tests still have their place and will save you time and money! but yeah agents tend to write a lot of slop tests, so you will want to have some skills created to teach them to write better ones"</em> (<a href="https://x.com/poteto/status/2107520037666136125">Oct 6, 2026 on X</a>). Pair behavior-focused unit tests with <a href="../glossary.html#end-to-end-test">end-to-end</a> and integration tests; <a href="../glossary.html#snapshot-test"><strong>snapshot tests</strong></a> (saving a "golden" expected output and flagging any unexpected change); <a href="../glossary.html#property-based-test">property-based tests</a>; <a href="../glossary.html#fuzzing"><strong>fuzzing</strong></a> (bombarding an app with random malformed inputs to trigger crashes); <a href="../glossary.html#differential-test"><strong>differential tests</strong></a> (running old and new code on identical inputs to verify identical results); and <a href="../glossary.html#mutation-testing"><strong>mutation testing</strong></a> (deliberately injecting tiny bugs to check whether your tests actually catch them!).</p>
         </li>
         <li class="layer-item">
-          <div class="layer-item-head"><span>Layer 4 · Formal methods</span><span class="muted small">Proves across ALL inputs</span></div>
-          <p><a href="../glossary.html#formal-verification"><strong>Formal verification</strong></a> uses math to explore every possible step — not just a few examples. Tools mentioned in her post include <a href="../glossary.html#tla-plus"><strong>TLA+</strong></a> (a modeling tool for checking state machines and workflows for impossible bugs or deadlocks), proof assistants like Lean or Coq, and <a href="../glossary.html#smt-solver"><strong>SMT solvers</strong></a> like Z3 (automated math engines that check if any rule-breaking input can exist).</p>
+          <div class="layer-item-head"><span>Layer 4 · Formal methods</span><span class="muted small">Checks a spec within bounds</span></div>
+          <p><a href="../glossary.html#formal-verification"><strong>Formal verification</strong></a> uses math to check whether a model or bounded code path satisfies a written specification under stated assumptions. Tools mentioned in her post include <a href="../glossary.html#tla-plus"><strong>TLA+</strong></a> (a modeling tool for checking state machines and workflows for bugs or deadlocks in the spec), proof assistants like Lean or Coq, and <a href="../glossary.html#smt-solver"><strong>SMT solvers</strong></a> like Z3 (automated math engines that check if any rule-breaking input can exist) — plus <a href="../glossary.html#statechart"><strong><code>/statechart</code></strong></a> to draw states visually so you can check they match your intent.</p>
         </li>
         <li class="layer-item">
           <div class="layer-item-head"><span>Layer 5 · Runtime</span><span class="muted small">While running for real</span></div>
@@ -99,6 +99,13 @@ there is a tiny sliver of things that require agent judgment in the form of rule
           <p>Written rules, skills, prompts, and human review — reserved strictly for irreducible judgment calls no layer above can enforce.</p>
         </li>
       </ol>
+
+      <h2>Formal verification limits &amp; <code>/statechart</code></h2>
+      <figure class="quote-card">
+        <blockquote>it cannot guarantee your code is bug free, only that it matches the spec under certain assumptions, and the specs come from what people want, not math. as long as we build software for humans, nothing can prove that your spec is right, only you can judge.</blockquote>
+        <figcaption>Lauren Tan (@poteto), Nov 5, 2026 — <a href="https://x.com/poteto/status/2118416074601545968">source on X</a></figcaption>
+      </figure>
+      <p>Because a separate model is not your running code (<em>"the spec isn't your actual code so there's always a risk of drift"</em>), she pairs formal checks with running the real app (<em>"i tend to pair it with empirical verification (running the code) also to confirm it's real"</em> — <a href="https://x.com/poteto/status/2118416074601545968">Nov 5, 2026</a>). She also built <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/statechart/SKILL.md"><code>/statechart</code></a> to render state machines visually so you can check whether the flow matches your product intent: <em>"that's what /statechart is for, it lets you visually verify that it's correct since only you know what your product is supposed to do"</em> (<a href="https://x.com/poteto/status/2119606813767385164">Nov 9, 2026 on X</a>).</p>
 
       <h2>Do you need all 7 layers on a weekend project?</h2>
       <p><strong>No!</strong> A hobbyist IT builder does not need Lean proofs to build a checklist page. Pick the lightest layer that kills the real risks of your project — and know that tools like <code>TLA+</code> exist whenever a tricky multi-step workflow keeps breaking in weird orders (just as Lauren Tan wrote about using <a href="https://x.com/poteto/status/2117043478140276847">TLA+ for game state machines</a>).</p>
@@ -135,7 +142,7 @@ there is a tiny sliver of things that require agent judgment in the form of rule
             <tr>
               <td>4. Formal</td>
               <td><em>Skip (overkill)</em></td>
-              <td>Small TLA+ model of retry/sync state machine to rule out duplicate tickets</td>
+              <td>Small TLA+ model + <code>/statechart</code> of retry/sync state machine to catch duplicate-ticket paths in the spec, paired with real code runs</td>
             </tr>
             <tr>
               <td>5. Runtime</td>
@@ -182,7 +189,7 @@ Mark each layer as: Already Present, Add Next (high ROI), or Skip for Now (and w
         <span id="checklist-status" class="muted small">0 of 4 completed</span>
       </div>
       <ul class="checklist">
-        <li><label><input type="checkbox" data-check-id="e1-1"><span>I can explain in plain words the difference between testing (examples), fuzzing (random junk), and formal verification (all possible states).</span></label></li>
+        <li><label><input type="checkbox" data-check-id="e1-1"><span>I can explain in plain words the difference between testing (examples), fuzzing (random junk), and formal verification (checking a spec under stated assumptions, paired with real runs).</span></label></li>
         <li><label><input type="checkbox" data-check-id="e1-2"><span>I know what mutation testing checks (whether my tests catch deliberate bugs).</span></label></li>
         <li><label><input type="checkbox" data-check-id="e1-3"><span>I understand what "hermetic" builds mean (same result on any machine).</span></label></li>
         <li><label><input type="checkbox" data-check-id="e1-4"><span>I mapped my project to all 7 layers and picked at most 1–2 high-value additions.</span></label></li>
